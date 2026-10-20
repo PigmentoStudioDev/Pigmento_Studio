@@ -212,9 +212,39 @@
     },
     "cta": {
       "label": "Hablemos",
-      "title": "Agendemos una llamada y vemos por dónde empieza tu marca.",
+      "title": "Cuéntanos qué tienes en mente y vemos por dónde empieza tu marca.",
       "titleHighlight": "por dónde empieza tu marca",
-      "cta": "Agendar una llamada"
+      "form": {
+        "formLabel": "Formulario de contacto",
+        "name": "Nombre",
+        "namePlaceholder": "Ana Torres",
+        "email": "Correo",
+        "emailPlaceholder": "ana@empresa.com",
+        "topic": "Qué necesitas",
+        "message": "Mensaje",
+        "messagePlaceholder": "Cuéntanos del proyecto: qué es, para cuándo y qué te gustaría lograr.",
+        "remaining": "Quedan {count} caracteres",
+        "submit": "Escríbenos",
+        "sending": "Enviando",
+        "failure": "No pudimos enviar tu mensaje. Revisa tu conexión e inténtalo de nuevo.",
+        "successTitle": "Gracias, {name}",
+        "successText": "Recibimos tu mensaje. Te escribimos al correo que nos dejaste.",
+        "again": "Escribir otro mensaje",
+        "errors": {
+          "nameRequired": "Escribe tu nombre",
+          "emailRequired": "Escribe tu correo",
+          "emailInvalid": "Escribe un correo como nombre@empresa.com",
+          "messageRequired": "Cuéntanos en qué podemos ayudarte",
+          "messageShort": "Danos un poco más de detalle, al menos 20 caracteres"
+        },
+        "topics": {
+          "branding": "Branding",
+          "web": "Desarrollo web",
+          "motion": "Motion",
+          "marketing": "Marketing",
+          "other": "Otro"
+        }
+      }
     },
     "figures": {
       "items": {

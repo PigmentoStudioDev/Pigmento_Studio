@@ -212,9 +212,39 @@
     },
     "cta": {
       "label": "Get in touch",
-      "title": "Book a call and let's see where your brand starts.",
+      "title": "Tell us what you have in mind and let's see where your brand starts.",
       "titleHighlight": "where your brand starts",
-      "cta": "Book a call"
+      "form": {
+        "formLabel": "Contact form",
+        "name": "Name",
+        "namePlaceholder": "Ana Torres",
+        "email": "Email",
+        "emailPlaceholder": "ana@company.com",
+        "topic": "What you need",
+        "message": "Message",
+        "messagePlaceholder": "Tell us about the project: what it is, when you need it and what you want to achieve.",
+        "remaining": "{count} characters left",
+        "submit": "Get in touch",
+        "sending": "Sending",
+        "failure": "We couldn't send your message. Check your connection and try again.",
+        "successTitle": "Thanks, {name}",
+        "successText": "We got your message. We'll reply to the email you left us.",
+        "again": "Write another message",
+        "errors": {
+          "nameRequired": "Enter your name",
+          "emailRequired": "Enter your email",
+          "emailInvalid": "Enter an email like name@company.com",
+          "messageRequired": "Tell us how we can help",
+          "messageShort": "Add a little more detail, at least 20 characters"
+        },
+        "topics": {
+          "branding": "Branding",
+          "web": "Web development",
+          "motion": "Motion",
+          "marketing": "Marketing",
+          "other": "Other"
+        }
+      }
     },
     "figures": {
       "items": {

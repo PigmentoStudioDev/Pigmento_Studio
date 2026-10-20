@@ -21,6 +21,7 @@ import { FEATURED_CASE_PIECES, FEATURED_CASES_MAX, getFeaturedCases } from "../f
 import { HERO_PIECES } from "../hero";
 import { Marquee } from "@/design-system/components/molecules/Marquee/Marquee";
 import { getFinalCta } from "../cta";
+import { sendContact } from "../contact-action";
 import { getFaq } from "../faq";
 import { getFeaturedCases as readFeaturedCases, getFeaturedPieces, getWorkProjects } from "@/cms/projects";
 import { getSiteImage } from "@/cms/media";
@@ -314,7 +315,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
           invertido: oscura sobre claro y clara sobre oscuro — lo que la hace placa es
           el contraste, no un color fijo. */}
       <Section width="strip" spacing="loose" labelledBy={CTA_TITLE_ID}>
-        <FinalCta {...getFinalCta(tCta)} titleId={CTA_TITLE_ID} />
+        <FinalCta {...getFinalCta(tCta)} titleId={CTA_TITLE_ID} onSubmit={sendContact} />
       </Section>
 
     </main>
