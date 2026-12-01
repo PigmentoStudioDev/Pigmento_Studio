@@ -9,6 +9,10 @@ $band-block-size: 15em;
 /// pasa por detras de la barra; ponerla por encima la difuminaria a ella tambien.
 $band-z-index: 90;
 
+/// Lo que tarda en entrar o salir, en scroll: el alto de la franja. Asi la franja
+/// acompana a la pagina pixel a pixel en vez de saltar.
+$retreat-distance: $band-block-size;
+
 // Anclada ARRIBA, al reves que el efecto original, que cuelga del borde inferior.
 //
 // La inversion no toca ni un porcentaje: cada mascara se lee `to top`, asi que sus
@@ -23,7 +27,6 @@ $band-z-index: 90;
 // modulo lleva su hash — asi que el sintoma solo existe donde se comprueba.
 .band {
   position: fixed;
-  inset-block-start: 0;
   inset-inline-start: 0;
   z-index: $band-z-index;
   inline-size: 100%;
@@ -88,4 +91,86 @@ $band-z-index: 90;
   backdrop-filter: blur(1.5em);
   -webkit-mask: linear-gradient(to top, transparent 88%, black 100%);
   mask: linear-gradient(to top, transparent 88%, black 100%);
+}
+
+.edgeTop {
+  inset-block-start: 0;
+}
+
+.edgeBottom {
+  inset-block-end: 0;
+}
+
+// El espejo de abajo: las mismas cinco ventanas medidas `to bottom`, asi que el
+// desenfoque fuerte queda contra el borde inferior.
+.edgeBottom .layer1 {
+  -webkit-mask: linear-gradient(to bottom, transparent 50%, black 62.5% 75%, transparent 87.5%);
+  mask: linear-gradient(to bottom, transparent 50%, black 62.5% 75%, transparent 87.5%);
+}
+
+.edgeBottom .layer2 {
+  -webkit-mask: linear-gradient(to bottom, transparent 62.5%, black 75% 87.5%, transparent 100%);
+  mask: linear-gradient(to bottom, transparent 62.5%, black 75% 87.5%, transparent 100%);
+}
+
+.edgeBottom .layer3 {
+  -webkit-mask: linear-gradient(to bottom, transparent 75%, black 87.5% 100%);
+  mask: linear-gradient(to bottom, transparent 75%, black 87.5% 100%);
+}
+
+.edgeBottom .layer4 {
+  -webkit-mask: linear-gradient(to bottom, transparent 82%, black 92% 100%);
+  mask: linear-gradient(to bottom, transparent 82%, black 92% 100%);
+}
+
+.edgeBottom .layer5 {
+  -webkit-mask: linear-gradient(to bottom, transparent 88%, black 100%);
+  mask: linear-gradient(to bottom, transparent 88%, black 100%);
+}
+
+// Cada franja sale por su borde cuando la pagina llega a ese extremo, atada al scroll y
+// sin JS. Se DESPLAZA y no se funde: una opacidad por debajo de 1 en el padre abre una
+// raiz de backdrop y las cinco capas dejan de ver lo que tienen detras, asi que el
+// fundido se leeria como un corte. Sin soporte de scroll-timeline queda como estaba:
+// siempre visible.
+@supports (animation-timeline: scroll()) {
+  .edgeTop {
+    animation: blur-retreat-top linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 $retreat-distance;
+  }
+
+  .edgeBottom {
+    animation: blur-retreat-bottom linear both;
+    animation-timeline: scroll(root);
+    animation-range: calc(100% - #{$retreat-distance}) 100%;
+  }
+}
+
+@keyframes blur-retreat-top {
+  from {
+    translate: 0 -100%;
+  }
+
+  to {
+    translate: 0 0;
+  }
+}
+
+@keyframes blur-retreat-bottom {
+  from {
+    translate: 0 0;
+  }
+
+  to {
+    translate: 0 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edgeTop,
+  .edgeBottom {
+    animation: none;
+    transition: none;
+  }
 }

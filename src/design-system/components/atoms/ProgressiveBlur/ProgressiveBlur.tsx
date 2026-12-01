@@ -29,9 +29,21 @@ import styles from "./ProgressiveBlur.module.scss";
  */
 const LAYERS = [styles.layer1, styles.layer2, styles.layer3, styles.layer4, styles.layer5];
 
-export function ProgressiveBlur() {
+/**
+ * `top` difumina lo que pasa bajo la cabecera; `bottom` es su espejo, lo que entra por
+ * el borde inferior. Cada una se retira en su extremo de la pagina —arriba del todo no
+ * hay nada que difuminar bajo la barra, y al final no hay nada que entre por abajo—.
+ */
+export type ProgressiveBlurEdge = "top" | "bottom";
+
+const EDGE: Record<ProgressiveBlurEdge, string> = {
+  top: styles.edgeTop,
+  bottom: styles.edgeBottom,
+};
+
+export function ProgressiveBlur({ edge = "top" }: { edge?: ProgressiveBlurEdge }) {
   return (
-    <div aria-hidden="true" className={styles.band}>
+    <div aria-hidden="true" className={[styles.band, EDGE[edge]].join(" ")}>
       {LAYERS.map((layer) => (
         <div key={layer} className={[styles.layer, layer].join(" ")} />
       ))}

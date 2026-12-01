@@ -186,7 +186,8 @@ export default async function RootLayout({
               conforme se acerca al borde, para que la barra pueda ir sin fondo
               propio sobre un hero de video. Detras de ella tambien por z-index
               (90 contra 100) — encima la difuminaria a ella. */}
-          <ProgressiveBlur />
+          <ProgressiveBlur edge="top" />
+          <ProgressiveBlur edge="bottom" />
           <SiteHeader {...getNavigation(t, pieces)} />
           {children}
           {/* Chrome de pagina, como la cabecera: va aqui y no envuelto en un

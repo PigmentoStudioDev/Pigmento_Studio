@@ -152,13 +152,19 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/traba
       ) : null}
 
       {next ? (
-        <Section width="wide">
+        <Section width="strip" labelledBy="siguiente-proyecto">
           <ProjectNext
             overline={t("next")}
             title={next.title}
-            meta={next.discipline ? tWork(`disciplines.${next.discipline}`) : undefined}
+            summary={next.summary}
+            tags={[
+              ...(next.discipline ? [tWork(`disciplines.${next.discipline}`)] : []),
+              ...(next.year ? [String(next.year)] : []),
+            ]}
+            ctaLabel={tWork("viewCase")}
             href={`/trabajo/${next.slug}`}
             image={next.image}
+            titleId="siguiente-proyecto"
           />
         </Section>
       ) : null}

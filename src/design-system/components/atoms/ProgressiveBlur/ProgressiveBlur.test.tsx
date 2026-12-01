@@ -34,8 +34,10 @@ describe("ProgressiveBlur", () => {
   it("todas las mascaras van hacia arriba, que es lo que invierte el efecto", () => {
     const found = masks();
 
-    expect(found).toHaveLength(5);
-    found.forEach((mask) => expect(mask).toContain("to top"));
+    // Cinco de la franja de arriba, `to top`, y cinco del espejo de abajo, `to bottom`.
+    expect(found).toHaveLength(10);
+    found.slice(0, 5).forEach((mask) => expect(mask).toContain("to top"));
+    found.slice(5).forEach((mask) => expect(mask).toContain("to bottom"));
   });
 
   /**
@@ -60,6 +62,12 @@ describe("ProgressiveBlur", () => {
    */
   it("no intercepta el puntero", () => {
     expect(CSS).toMatch(/pointer-events:\s*none/);
+  });
+
+  /** Arriba del todo no hay nada bajo la barra que difuminar, y al final nada entra por abajo. */
+  it("cada franja se retira en su extremo de la pagina, atada al scroll", () => {
+    expect(CSS).toMatch(/\.edgeTop\s*\{[^}]*animation-range:\s*0 15em/);
+    expect(CSS).toMatch(/\.edgeBottom\s*\{[^}]*animation-range:\s*calc\(100% - 15em\) 100%/);
   });
 
   it("es decoracion: fuera del arbol de accesibilidad", async () => {

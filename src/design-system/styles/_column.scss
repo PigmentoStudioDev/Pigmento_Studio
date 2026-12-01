@@ -1,0 +1,33 @@
+@use 'sass:math';
+@use 'brand';
+@use '@carbon/react/scss/breakpoint';
+@use '@carbon/react/scss/spacing';
+
+/// La columna de texto del sitio es la de las PLACAS (la llamada final): la placa se
+/// separa del borde con `$plate-margin` y su texto entra `$plate-padding` mas. Lo que
+/// se alinea con ellas —el pie, las FAQ— sale de aqui y no de valores propios, o el
+/// primer retoque de la placa vuelve a descuadrar el resto.
+$plate-margin: spacing.$spacing-06;
+$plate-padding: spacing.$spacing-10;
+$plate-padding-compact: spacing.$spacing-06;
+
+/// Una superficie que es placa: separada del borde y con el texto en la columna.
+@mixin plate-inset {
+  margin-inline: $plate-margin;
+  padding-inline: $plate-padding;
+
+  @include breakpoint.breakpoint-down('lg') {
+    padding-inline: $plate-padding-compact;
+  }
+}
+
+/// Lleva a la columna de las placas, con el mismo techo que una Section `strip`.
+/// `padding-inline` cuando el fondo va a sangre (el pie); `margin-inline` cuando el
+/// borde o el filete tambien tienen que quedarse en la columna.
+@mixin text-column($property: padding-inline) {
+  #{$property}: calc(max(0px, (100% - #{brand.$container-full}) / 2) + #{$plate-margin} + #{$plate-padding});
+
+  @include breakpoint.breakpoint-down('lg') {
+    #{$property}: calc(#{$plate-margin} + #{$plate-padding-compact});
+  }
+}

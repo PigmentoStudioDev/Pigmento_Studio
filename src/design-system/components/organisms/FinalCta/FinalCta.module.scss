@@ -4,6 +4,7 @@
 @use '../../../styles/carbon-config';
 
 @use '../../../styles/brand' as brand;
+@use '../../../styles/column';
 @use '../../../styles/candy';
 @use '../../../styles/grain' as grain;
 @use '@carbon/react/scss/breakpoint';
@@ -13,7 +14,6 @@
 /// Lo que la placa deja ver de la pagina a cada lado. Coincide con el aire lateral de
 /// los otros bloques a sangre, asi que sus bordes caen en la misma linea vertical que
 /// el texto de la FAQ o del equipo — el margen no es un adorno, es la reticula.
-$panel-inline-margin: spacing.$spacing-06;
 
 // La placa. `background-color` y `color` salen del rol que publica el atributo: la
 // hoja global ya re-declaro los tokens dentro de este subarbol, asi que aqui se piden
@@ -26,8 +26,9 @@ $panel-inline-margin: spacing.$spacing-06;
 .panel {
   position: relative;
   isolation: isolate;
-  margin-inline: $panel-inline-margin;
-  padding: spacing.$spacing-12 spacing.$spacing-10;
+  @include column.plate-inset;
+
+  padding-block: spacing.$spacing-12;
   // Una placa, no una franja: sin esquina, era la unica superficie cuadrada entre
   // botones en pildora y tarjetas redondeadas. El grano es fondo, asi que lo recorta.
   border-radius: brand.$radius-plate;
@@ -60,6 +61,6 @@ $panel-inline-margin: spacing.$spacing-06;
 // Por debajo de `lg` el aire lateral de escritorio se come media columna.
 @include breakpoint.breakpoint-down('lg') {
   .panel {
-    padding: spacing.$spacing-10 spacing.$spacing-06;
+    padding-block: spacing.$spacing-10;
   }
 }

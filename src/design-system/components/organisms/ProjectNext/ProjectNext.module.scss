@@ -1,50 +1,55 @@
-// PRIMERO y sin excepcion: cada .module.scss es su propia unidad de compilacion,
-// asi que sin este partial este archivo carga Carbon sin configurar y emite el
-// literal 'IBM Plex Sans' que next/font no registra.
 @use '../../../styles/carbon-config';
 
 @use '../../../styles/brand' as brand;
-@use '../../../styles/type' as brandtype;
+@use '../../../styles/column';
 @use '@carbon/react/scss/breakpoint';
 @use '@carbon/react/scss/spacing';
-@use '@carbon/react/scss/theme';
 
-// El texto a la izquierda y la miniatura en un tercio a la derecha, sobre un filete.
+// En la columna de texto de las placas, como la llamada final y el pie que le siguen;
+// margen y no relleno para que los filetes de la cabecera tambien se queden dentro.
 .root {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: spacing.$spacing-06;
-  align-items: end;
-  padding-block-start: spacing.$spacing-05;
-  border-block-start: 1px solid theme.$border-subtle;
-  color: theme.$text-primary;
-  text-decoration: none;
+  @include column.text-column(margin-inline);
+}
 
-  @include breakpoint.breakpoint('md') {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+.header {
+  position: relative;
+}
+
+// Al final de la linea del titular, como en "Trabajo destacado": el titulo dice cual es
+// y el boton lleva a el. En movil baja a su propia linea.
+.cta {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+
+  @include breakpoint.breakpoint-down('md') {
+    position: static;
+    margin-block-start: spacing.$spacing-06;
   }
 }
 
-.root:focus-visible {
-  outline: 2px solid theme.$focus;
-  outline-offset: 2px;
+// Las dos mitades del reparto de StripHeader: etiquetas bajo la etiqueta, imagen bajo
+// la entradilla.
+.body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  // El mismo hueco que el reparto de StripHeader: la imagen arranca donde la entradilla.
+  gap: spacing.$spacing-05;
+
+  @include breakpoint.breakpoint-down('md') {
+    grid-template-columns: minmax(0, 1fr);
+    gap: spacing.$spacing-06;
+  }
 }
 
-.text {
+.tags {
   display: flex;
-  flex-direction: column;
-  gap: spacing.$spacing-04;
-}
-
-.overline,
-.meta {
-  @include brandtype.style('label');
-
-  color: theme.$text-secondary;
-}
-
-.title {
-  @include brandtype.style('title');
+  flex-wrap: wrap;
+  align-content: start;
+  gap: spacing.$spacing-03;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .frame {
@@ -54,7 +59,6 @@
   border-radius: brand.$radius-piece;
 }
 
-// Al pasar la miniatura se acerca un poco: dice que toda la fila es el enlace.
 .image {
   display: block;
   inline-size: 100%;
@@ -63,7 +67,7 @@
   transition: scale brand.$duration-base brand.$ease-default;
 }
 
-.root:hover .image {
+.frame:hover .image {
   scale: 1.03;
 }
 
