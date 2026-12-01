@@ -277,24 +277,19 @@
     "figures": {
       "items": {
         "projects": {
-          "value": "120",
-          "label": "Proyectos entregados",
-          "context": "Identidades, sitios, piezas de motion y campañas."
+          "value": "+550",
+          "label": "Proyectos realizados",
+          "context": "Identidades, empaques, sitios, piezas de motion y campañas."
+        },
+        "countries": {
+          "value": "9",
+          "label": "Países",
+          "context": "Marcas de distintas ciudades y países, con proyectos llevados a distancia."
         },
         "years": {
-          "value": "11",
-          "label": "Años de estudio",
-          "context": "El mismo equipo pequeño desde el primer proyecto."
-        },
-        "industries": {
-          "value": "14",
-          "label": "Industrias",
-          "context": "De alimentos y retail a software y servicios financieros."
-        },
-        "repeat": {
-          "value": "70%",
-          "label": "Clientes que repiten",
-          "context": "Siete de cada diez vuelven con un segundo proyecto."
+          "value": "11+",
+          "label": "Años de trayectoria",
+          "context": "Más de once años integrando branding, diseño digital, motion y marketing."
         }
       }
     },
@@ -433,14 +428,6 @@
     "clients": {
       "title": "Marcas",
       "description": "Marcas con las que trabajamos."
-    }
-  },
-  "pending": {
-    "action": "Volver al inicio",
-    "instagram": "Escribenos por Instagram",
-    "contact": {
-      "title": "Contacto",
-      "intro": "El formulario todavia no esta puesto. Mientras tanto, escribenos por Instagram y contestamos ahi."
     }
   },
   "proposal": {
@@ -1576,5 +1563,12 @@
     "awards": "Reconocimientos",
     "live": "Ver el sitio",
     "next": "Siguiente proyecto"
+  },
+  "contact": {
+    "metaTitle": "Contacto",
+    "label": "What’s next?",
+    "title": "Something great starts with a conversation.",
+    "titleHighlight": "a conversation",
+    "intro": "¿Tienes una idea, un proyecto o una marca lista para evolucionar? Nos encantará conocerla."
   }
 }

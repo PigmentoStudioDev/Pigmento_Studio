@@ -7,16 +7,16 @@ import type { FiguresProps } from "@/design-system/components/organisms/Figures/
  * rotulo que tenian —"Lo que deja el trabajo"— gastaba una strip entera en anunciar
  * cuatro numeros que ya se explican solos.
  *
- * TODO(copy): los numeros son PLACEHOLDER y los tiene que confirmar Pigmento. Una
- * cifra inventada en una web no es relleno como lo es un parrafo: es una afirmacion
- * sobre el estudio, y la primera persona que la lea en una reunion la va a repetir.
+ * Los numeros son los que dio Pigmento en "Textos web pigmento" (2026-12). Una cifra
+ * inventada en una web no es relleno como lo es un parrafo: es una afirmacion sobre el
+ * estudio, y la primera persona que la lea en una reunion la va a repetir.
  *
  * El contexto de cada una tampoco es decorado: es la condicion para que el numero
  * entre. "120 proyectos" no dice nada sin saber de que y desde cuando.
  */
 type Translate = (key: string) => string;
 
-const KEYS = ["projects", "years", "industries", "repeat"] as const;
+const KEYS = ["projects", "countries", "years"] as const;
 
 export function getFigures(t: Translate): FiguresProps {
   return {
