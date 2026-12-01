@@ -14,7 +14,8 @@
     "max": 800,
     "exemptFiles": {
       "design-system/preview/tokens.generated.ts": "generado por scripts/generate-preview-tokens.mjs. Su tamano lo decide cuantos tokens trae Carbon, no una decision nuestra: partirlo no arregla nada y el generador lo reescribe entero",
-      "payload-types.ts": "generado por `payload generate:types`. Su tamano lo decide cuantas colecciones hay; partirlo no arregla nada y el generador lo reescribe entero en cada cambio de config."
+      "payload-types.ts": "generado por `payload generate:types`. Su tamano lo decide cuantas colecciones hay; partirlo no arregla nada y el generador lo reescribe entero en cada cambio de config.",
+      "migrations/20261201_191152_services_and_service_locale_tool.ts": "2026-12-01, generado por `payload migrate:create`. Una tabla por cada lista y grupo localizado de services (81 CREATE TABLE): su tamano lo decide el esquema. Partirlo no arregla nada, y una migracion ya publicada no se edita a mano."
     }
   },
   "imports": {

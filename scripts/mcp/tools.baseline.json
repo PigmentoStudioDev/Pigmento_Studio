@@ -119,6 +119,36 @@
       ]
     },
     {
+      "name": "createServices",
+      "required": [
+        "description",
+        "slug",
+        "title"
+      ],
+      "props": [
+        "_status",
+        "closing",
+        "cta",
+        "depth",
+        "description",
+        "draft",
+        "fallbackLocale",
+        "faq",
+        "featured",
+        "hero",
+        "intro",
+        "locale",
+        "offer",
+        "philosophy",
+        "process",
+        "select",
+        "slug",
+        "tech",
+        "title",
+        "ways"
+      ]
+    },
+    {
       "name": "createTeamMembers",
       "required": [
         "group",
@@ -251,6 +281,22 @@
       ]
     },
     {
+      "name": "findServices",
+      "required": [],
+      "props": [
+        "depth",
+        "draft",
+        "fallbackLocale",
+        "id",
+        "limit",
+        "locale",
+        "page",
+        "select",
+        "sort",
+        "where"
+      ]
+    },
+    {
       "name": "findTeamMembers",
       "required": [],
       "props": [
@@ -275,6 +321,20 @@
       ],
       "props": [
         "chapters",
+        "locale",
+        "publish",
+        "slug"
+      ]
+    },
+    {
+      "name": "pigmento_set_service_locale",
+      "required": [
+        "content",
+        "locale",
+        "slug"
+      ],
+      "props": [
+        "content",
         "locale",
         "publish",
         "slug"
@@ -405,6 +465,35 @@
         "terms",
         "termsTitle",
         "validUntil",
+        "where"
+      ]
+    },
+    {
+      "name": "updateServices",
+      "required": [],
+      "props": [
+        "_status",
+        "closing",
+        "cta",
+        "depth",
+        "description",
+        "draft",
+        "fallbackLocale",
+        "faq",
+        "featured",
+        "hero",
+        "id",
+        "intro",
+        "locale",
+        "offer",
+        "overrideLock",
+        "philosophy",
+        "process",
+        "select",
+        "slug",
+        "tech",
+        "title",
+        "ways",
         "where"
       ]
     },

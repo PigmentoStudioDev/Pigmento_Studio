@@ -3,6 +3,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { getFeaturedCases as readFeaturedCases } from "@/cms/projects";
+import { getService } from "@/cms/services";
 import { getSiteImage } from "@/cms/media";
 import { Section } from "@/design-system/components/layout/Section/Section";
 import { Faq } from "@/design-system/components/organisms/Faq/Faq";
@@ -27,6 +28,7 @@ import {
   getServiceOffer,
   getServiceProcess,
   getServiceStatement,
+  resolveServiceContent,
   SERVICE_ANCHORS,
   SERVICE_PATHS,
   type ServiceKey,
@@ -60,11 +62,12 @@ const CTA_TITLE_ID = SERVICE_ANCHORS.contact;
 
 export async function serviceMetadata({ locale }: { locale: string }, key: ServiceKey): Promise<Metadata> {
   if (!hasLocale(routing.locales, locale)) return {};
-  const t = await getTranslations({ locale, namespace: `servicePages.${key}` });
+  const t = await getTranslations({ locale, namespace: "servicePages" });
+  const content = resolveServiceContent(await getService(key, locale), getServiceContent(t.raw, key));
 
   return {
-    title: t("title"),
-    description: t("description"),
+    title: content.title,
+    description: content.description,
     alternates: alternatesFor(SERVICE_PATHS[key], locale),
     robots: { index: false, follow: true },
   };
@@ -79,8 +82,9 @@ export async function ServicePage({ locale, service }: { locale: string; service
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
 
-  const [t, tCta, tFeaturedCase, tWork, bandImage, cases] = await Promise.all([
+  const [t, cms, tCta, tFeaturedCase, tWork, bandImage, cases] = await Promise.all([
     getTranslations("servicePages"),
+    getService(service, locale),
     getTranslations("home.cta"),
     getTranslations("home.featuredCase"),
     getTranslations("home.work"),
@@ -88,7 +92,7 @@ export async function ServicePage({ locale, service }: { locale: string; service
     readFeaturedCases(locale, FEATURED_CASE_PIECES, FEATURED_CASES_MAX, service),
   ]);
 
-  const content = getServiceContent(t.raw, service);
+  const content = resolveServiceContent(cms, getServiceContent(t.raw, service));
   const family = SERVICE_FAMILY[service];
   const video = SERVICE_VIDEO[service] ?? (bandImage ? { src: PLACEHOLDER_VIDEO, poster: bandImage.src } : null);
   const intro = getServiceIntro(content);

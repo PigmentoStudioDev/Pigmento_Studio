@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import en from "@/i18n/messages/en.json";
 import es from "@/i18n/messages/es.json";
-import { getServiceForm, SERVICE_KEYS, type ServicePageContent } from "./service-pages";
+import { getServiceForm, resolveServiceContent, SERVICE_KEYS, type ServicePageContent } from "./service-pages";
 
 /**
  * El copy de servicio vive en arrays que la pagina lee con `t.raw`, asi que una clave o
@@ -38,5 +38,20 @@ describe("paginas de servicio", () => {
 
     expect(ids(en)).toEqual(ids(es));
     expect(ids(es)?.[0]).toBe("marketing-1");
+  });
+});
+
+describe("resolveServiceContent", () => {
+  const messages = { title: "Mensajes", description: "d", hero: { title: "h" }, process: { phases: [], paragraphs: [] }, faq: { items: [] }, cta: { title: "c" } } as ServicePageContent;
+  const cms = { ...messages, title: "CMS" };
+
+  /** Sin documento la pagina sale de los mensajes: es el respaldo mientras no haya CMS cargado. */
+  it("sin documento del CMS la pagina sale de los mensajes", () => {
+    expect(resolveServiceContent(null, messages).title).toBe("Mensajes");
+  });
+
+  /** Con documento, el CMS manda: los mensajes no se leen para nada. */
+  it("con documento del CMS el CMS gana a los mensajes", () => {
+    expect(resolveServiceContent(cms, messages).title).toBe("CMS");
   });
 });

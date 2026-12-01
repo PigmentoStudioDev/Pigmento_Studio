@@ -12,6 +12,7 @@ import * as migration_20260924_225529_project_categories from './20260924_225529
 import * as migration_20260924_233622_team_members from './20260924_233622_team_members';
 import * as migration_20261201_172510_add_project_case_fields from './20261201_172510_add_project_case_fields';
 import * as migration_20261201_180834_set_chapters_locale_tool from './20261201_180834_set_chapters_locale_tool';
+import * as migration_20261201_191152_services_and_service_locale_tool from './20261201_191152_services_and_service_locale_tool';
 
 export const migrations = [
   {
@@ -82,6 +83,11 @@ export const migrations = [
   {
     up: migration_20261201_180834_set_chapters_locale_tool.up,
     down: migration_20261201_180834_set_chapters_locale_tool.down,
-    name: '20261201_180834_set_chapters_locale_tool'
+    name: '20261201_180834_set_chapters_locale_tool',
+  },
+  {
+    up: migration_20261201_191152_services_and_service_locale_tool.up,
+    down: migration_20261201_191152_services_and_service_locale_tool.down,
+    name: '20261201_191152_services_and_service_locale_tool'
   },
 ];
