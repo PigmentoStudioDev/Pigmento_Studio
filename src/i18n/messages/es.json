@@ -55,11 +55,11 @@
   },
   "home": {
     "hero": {
-      "eyebrow": "Diseño de marca y crecimiento",
-      "title": "Diseñamos marcas con visión de futuro.",
-      "titleHighlight": "visión de futuro",
-      "subtitle": "Estrategia, diseño y tecnología trabajando juntos para convertir ideas en marcas que crecen, evolucionan y perduran.",
-      "cta": "Empezar un proyecto"
+      "eyebrow": "Beyond the expected.",
+      "title": "Ideas que toman forma. Marcas que trascienden.",
+      "titleHighlight": "Marcas que trascienden.",
+      "subtitle": "Somos un estudio creativo independiente en Ciudad de México. Unimos estrategia, diseño y tecnología para construir marcas relevantes, experiencias digitales y nuevas oportunidades de crecimiento.",
+      "cta": "Let’s make something remarkable."
     },
     "manifesto": {
       "eyebrow": "Qué hacemos",
@@ -114,7 +114,7 @@
       "title": "Trabajo destacado",
       "titleHighlight": "destacado",
       "label": "Casos",
-      "intro": "Identidades, sitios, piezas de motion y campañas. Una muestra de lo que sale del estudio cuando el encargo se toma en serio.",
+      "intro": "Estrategia, identidad, digital y movimiento. Distintas disciplinas, una misma convicción: cada marca merece una mirada propia.",
       "cta": "Ver todo el trabajo",
       "cursor": "Ver caso",
       "previous": "Ver piezas anteriores",
@@ -139,30 +139,30 @@
     },
     "services": {
       "label": "Servicios",
-      "title": "Cuatro disciplinas que trabajan juntas.",
+      "title": "Marcas con una idea detrás y carácter en cada expresión.",
       "items": {
         "branding": {
-          "name": "Branding",
+          "name": "Branding y packaging",
           "title": "Una identidad que se sostiene",
-          "text": "Nombre, logotipo y sistema visual pensados para funcionar igual en una etiqueta que en una pantalla."
+          "text": "Estrategia de marca, naming, identidad visual y rebranding. Diseño de empaques, brandbooks y sistemas de señalética."
         },
         "web": {
-          "name": "Desarrollo web",
+          "name": "Diseño y desarrollo digital",
           "title": "Sitios que cargan y convierten",
-          "text": "Diseñados y desarrollados por el mismo equipo, rápidos desde el primer día y fáciles de editar después."
+          "text": "Diseño y desarrollo de sitios web, tiendas en línea y aplicaciones. Experiencia de usuario y diseño de interfaces UX/UI."
         },
         "motion": {
-          "name": "Motion",
+          "name": "Motion y animación",
           "title": "La marca en movimiento",
-          "text": "Animación de marca, video e interfaz para que la identidad se reconozca también cuando se mueve."
+          "text": "Identidad de marca en movimiento, motion graphics y videos explicativos. Animación para campañas, redes sociales y eventos."
         },
         "marketing": {
-          "name": "Marketing",
+          "name": "Campañas y marketing digital",
           "title": "Pauta con la marca dentro",
-          "text": "Campañas, contenido y pauta con el mismo sistema visual, medidos desde el lanzamiento."
+          "text": "Conceptos creativos, gestión de redes sociales y campañas de publicidad en Google Ads, Meta Ads, TikTok Ads, entre otras."
         }
       },
-      "intro": "Una marca no vive en una sola pieza. Por eso la identidad, el sitio, el movimiento y la pauta salen del mismo equipo y con el mismo criterio."
+      "intro": "Combinamos estrategia de marca, diseño y tecnología para crear identidades, empaques, experiencias digitales y campañas. Desde el primer concepto hasta su implementación."
     },
     "band": {
       "title": "Diseño con criterio, hecho en equipo."
@@ -295,36 +295,31 @@
       }
     },
     "process": {
-      "title": "Como trabajamos",
-      "titleHighlight": "trabajamos",
+      "title": "How we think.",
+      "titleHighlight": "think.",
       "label": "El proceso",
-      "intro": "Cinco fases, cada una con algo que recibes al terminarla. Sabes en que punto esta tu proyecto sin tener que preguntar.",
+      "intro": "Every great idea needs a direction.",
       "deliverableLabel": "Entregable",
       "phases": {
-        "diagnosis": {
-          "title": "Diagnostico",
-          "text": "Entendemos el negocio, el mercado y a quien le hablas. Salimos con el problema escrito, no con una lista de tareas.",
-          "deliverable": "Brief firmado por los dos"
+        "discover": {
+          "title": "Discover",
+          "lead": "Understanding comes first.",
+          "text": "Antes de diseñar, investigamos. Entendemos el negocio, su contexto, sus audiencias y las oportunidades que pueden definir su futuro."
         },
-        "strategy": {
-          "title": "Estrategia",
-          "text": "Que promete la marca, a quien y por que te van a creer. Es la decision de la que cuelga todo lo demas.",
-          "deliverable": "Plataforma de marca"
+        "define": {
+          "title": "Define",
+          "lead": "Strategy shapes creativity.",
+          "text": "Convertimos los hallazgos en una dirección clara. Definimos el posicionamiento, la narrativa y los principios que guiarán cada decisión creativa."
         },
-        "design": {
-          "title": "Diseno",
-          "text": "El sistema visual completo y las piezas que lo demuestran. Se revisa contigo antes de construir nada.",
-          "deliverable": "Sistema visual y manual"
+        "create": {
+          "title": "Create",
+          "lead": "Ideas become experiences.",
+          "text": "Transformamos la estrategia en identidades, plataformas, contenido y experiencias que expresan la esencia de cada marca."
         },
-        "build": {
-          "title": "Construccion",
-          "text": "Sitio, campanas o piezas de motion, hechas por el mismo equipo que las diseno. Lo que aprobaste en pantalla es lo que sale.",
-          "deliverable": "Proyecto en produccion"
-        },
-        "growth": {
-          "title": "Crecimiento",
-          "text": "Medimos lo que pasa despues del lanzamiento y ajustamos. Un proyecto sin esta fase se queda en una entrega bonita.",
-          "deliverable": "Informe mensual con los numeros"
+        "evolve": {
+          "title": "Evolve",
+          "lead": "Built for what comes next.",
+          "text": "Las marcas no son estáticas. Acompañamos su evolución mediante nuevas experiencias, campañas y estrategias que impulsan su crecimiento."
         }
       }
     },

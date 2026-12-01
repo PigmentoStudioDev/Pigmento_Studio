@@ -55,11 +55,11 @@
   },
   "home": {
     "hero": {
-      "eyebrow": "Brand design and growth",
-      "title": "We design brands with a vision for the future.",
-      "titleHighlight": "vision for the future",
-      "subtitle": "Strategy, design and technology working together to turn ideas into brands that grow, evolve and endure.",
-      "cta": "Start a project"
+      "eyebrow": "Beyond the expected.",
+      "title": "Ideas that take shape. Brands that endure.",
+      "titleHighlight": "Brands that endure.",
+      "subtitle": "We are an independent creative studio in Mexico City. We bring strategy, design and technology together to build relevant brands, digital experiences and new opportunities for growth.",
+      "cta": "Let’s make something remarkable."
     },
     "manifesto": {
       "eyebrow": "What we do",
@@ -114,7 +114,7 @@
       "title": "Featured work",
       "titleHighlight": "Featured",
       "label": "Cases",
-      "intro": "Identities, websites, motion pieces and campaigns. A sample of what leaves the studio when the brief is taken seriously.",
+      "intro": "Strategy, identity, digital and motion. Different disciplines, one shared conviction: every brand deserves a perspective of its own.",
       "cta": "See all work",
       "cursor": "View case",
       "previous": "Show previous pieces",
@@ -139,30 +139,30 @@
     },
     "services": {
       "label": "Services",
-      "title": "Four disciplines that work together.",
+      "title": "Brands with an idea behind them and character in every expression.",
       "items": {
         "branding": {
-          "name": "Branding",
+          "name": "Branding and packaging",
           "title": "An identity that holds up",
-          "text": "Name, logo and visual system built to work the same on a label as on a screen."
+          "text": "Brand strategy, naming, visual identity and rebranding. Packaging design, brandbooks and signage systems."
         },
         "web": {
-          "name": "Web development",
+          "name": "Digital design and development",
           "title": "Sites that load and convert",
-          "text": "Designed and built by the same team, fast from day one and easy to edit afterwards."
+          "text": "Design and development of websites, online stores and apps. User experience and UX/UI interface design."
         },
         "motion": {
-          "name": "Motion",
+          "name": "Motion and animation",
           "title": "The brand in motion",
-          "text": "Brand animation, video and interface, so the identity is still recognisable when it moves."
+          "text": "Brand identity in motion, motion graphics and explainer videos. Animation for campaigns, social media and events."
         },
         "marketing": {
-          "name": "Marketing",
+          "name": "Campaigns and digital marketing",
           "title": "Media with the brand inside",
-          "text": "Campaigns, content and paid media on the same visual system, measured from launch."
+          "text": "Creative concepts, social media management and advertising campaigns on Google Ads, Meta Ads, TikTok Ads and more."
         }
       },
-      "intro": "A brand never lives in a single piece. That is why identity, site, motion and media come from the same team, with the same judgment."
+      "intro": "We combine brand strategy, design and technology to create identities, packaging, digital experiences and campaigns. From the first concept to its implementation."
     },
     "band": {
       "title": "Design with judgement, made as a team."
@@ -295,36 +295,31 @@
       }
     },
     "process": {
-      "title": "How we work",
-      "titleHighlight": "we work",
+      "title": "How we think.",
+      "titleHighlight": "think.",
       "label": "The process",
-      "intro": "Five phases, each one with something you receive at the end of it. You know where your project stands without having to ask.",
+      "intro": "Every great idea needs a direction.",
       "deliverableLabel": "Deliverable",
       "phases": {
-        "diagnosis": {
-          "title": "Diagnosis",
-          "text": "We learn the business, the market and who you are talking to. We leave with the problem written down, not a task list.",
-          "deliverable": "A brief both sides sign"
+        "discover": {
+          "title": "Discover",
+          "lead": "Understanding comes first.",
+          "text": "Before we design, we research. We understand the business, its context, its audiences and the opportunities that can shape its future."
         },
-        "strategy": {
-          "title": "Strategy",
-          "text": "What the brand promises, to whom, and why they will believe you. Everything else hangs off this decision.",
-          "deliverable": "Brand platform"
+        "define": {
+          "title": "Define",
+          "lead": "Strategy shapes creativity.",
+          "text": "We turn findings into a clear direction. We define the positioning, the narrative and the principles that will guide every creative decision."
         },
-        "design": {
-          "title": "Design",
-          "text": "The full visual system and the pieces that prove it. Reviewed with you before anything gets built.",
-          "deliverable": "Visual system and guidelines"
+        "create": {
+          "title": "Create",
+          "lead": "Ideas become experiences.",
+          "text": "We turn strategy into identities, platforms, content and experiences that express the essence of each brand."
         },
-        "build": {
-          "title": "Build",
-          "text": "Site, campaigns or motion pieces, made by the same team that designed them. What you approved on screen is what ships.",
-          "deliverable": "Project in production"
-        },
-        "growth": {
-          "title": "Growth",
-          "text": "We measure what happens after launch and adjust. A project without this phase is just a handsome handover.",
-          "deliverable": "Monthly report with the numbers"
+        "evolve": {
+          "title": "Evolve",
+          "lead": "Built for what comes next.",
+          "text": "Brands are not static. We support their evolution through new experiences, campaigns and strategies that drive their growth."
         }
       }
     },
