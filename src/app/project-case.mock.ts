@@ -2,10 +2,10 @@ import type { Locale } from "@/i18n/routing";
 import type { ProjectCaseExtras } from "./project-case";
 
 /**
- * HACK: contenido de ejemplo para revisar la plantilla del caso antes de que el CMS
- * tenga los campos (decision de Karen, 2026-10-27: plantilla primero con mock). Solo
- * entra en desarrollo y se aplica a cualquier proyecto sobre su galeria real. Se borra
- * cuando la coleccion `projects` modele capitulos, cifras, cita y creditos.
+ * HACK: respaldo de desarrollo para la plantilla del caso. Solo entra en desarrollo y
+ * solo cubre los proyectos que aun no tienen capitulos en el CMS; cifras, cita y
+ * creditos no estan modelados todavia. Se borra cuando los 24 casos tengan capitulos
+ * cargados (trigger: el ultimo proyecto sin capitulos en el CMS).
  */
 const MOCK: Record<Locale, ProjectCaseExtras> = {
   es: {

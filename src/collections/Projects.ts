@@ -1,5 +1,6 @@
 import type { CollectionConfig } from 'payload';
 import { revalidateAfterChange, revalidateAfterDelete } from './revalidate';
+import { PROJECT_SECTORS } from './sectors';
 
 /**
  * El portfolio. Hasta ahora eran catorce PNG sueltos con sus medidas escritas a
@@ -82,6 +83,45 @@ export const Projects: CollectionConfig = {
     // Sin rich text: los organismos reciben cadenas planas y ese contrato es lo
     // que permite alimentarlos 1:1 desde el CMS.
     { name: 'summary', type: 'textarea', localized: true },
+
+    // Industria tal como la describe el caso (texto libre). Se ve en la ficha; el filtro usa `sector`.
+    { name: 'industry', type: 'text', localized: true, admin: { description: 'Industria, como la describe el caso. Se ve en la ficha.' } },
+
+    // Lista cerrada: el filtro de /trabajo agrupa por aqui, no por `industry`.
+    {
+      name: 'sector',
+      type: 'select',
+      options: PROJECT_SECTORS.map(({ key, label }) => ({ value: key, label })),
+      admin: { description: 'Sector para el filtro de /trabajo. Una sola opcion.' },
+    },
+
+    /**
+     * Capitulos de la ficha, en orden de lectura. Parrafos planos, sin rich text, igual que
+     * `summary`. Sin capitulos el caso cae al respaldo de desarrollo.
+     */
+    {
+      name: 'chapters',
+      type: 'array',
+      admin: { description: 'Introduccion (el reto), Desarrollo y Resultado. Un parrafo por fila.' },
+      fields: [
+        {
+          name: 'key',
+          type: 'select',
+          required: true,
+          options: [
+            { value: 'introduccion', label: { es: 'Introducción', en: 'Introduction' } },
+            { value: 'desarrollo', label: { es: 'Desarrollo', en: 'Development' } },
+            { value: 'resultado', label: { es: 'Resultado', en: 'Result' } },
+          ],
+        },
+        { name: 'title', type: 'text', required: true, localized: true },
+        {
+          name: 'paragraphs',
+          type: 'array',
+          fields: [{ name: 'text', type: 'textarea', required: true, localized: true }],
+        },
+      ],
+    },
 
     { name: 'cover', type: 'upload', relationTo: 'media', required: true },
     { name: 'gallery', type: 'array', fields: [{ name: 'image', type: 'upload', relationTo: 'media', required: true }] },

@@ -97,6 +97,7 @@ export interface WorkProject {
   discipline?: NonNullable<Project['discipline']>;
   year?: number;
   summary?: string;
+  sector?: NonNullable<Project['sector']>;
   image: ProjectPiece;
   /** Hasta tres imagenes mas del caso, para la vista en lista. Los videos no entran. */
   gallery?: ProjectPiece[];
@@ -122,6 +123,7 @@ export function toWorkProject(doc: Project): WorkProject | null {
     ...(doc.discipline ? { discipline: doc.discipline } : {}),
     ...(typeof doc.year === 'number' ? { year: doc.year } : {}),
     ...(doc.summary ? { summary: doc.summary } : {}),
+    ...(doc.sector ? { sector: doc.sector } : {}),
     image,
     ...(gallery.length > 0 ? { gallery } : {}),
   };
@@ -228,6 +230,12 @@ export async function getFeaturedCases(
  * Un proyecto completo para su pagina. Mismos campos que `WorkProject` mas la galeria
  * entera, sin tope: la pagina del caso es el lugar donde se ve todo.
  */
+export interface ProjectChapterDetail {
+  key: string;
+  title: string;
+  paragraphs: string[];
+}
+
 export interface ProjectDetail {
   slug: string;
   title: string;
@@ -235,6 +243,13 @@ export interface ProjectDetail {
   discipline?: NonNullable<Project['discipline']>;
   year?: number;
   summary?: string;
+  /** Industria en texto libre, como la describe el caso. Se ve en la ficha. */
+  industry?: string;
+  sector?: NonNullable<Project['sector']>;
+  /** Valores de `categories`: la pagina los traduce para la fila de servicios. */
+  categories: NonNullable<Project['categories']>;
+  /** Capitulos con texto. Un capitulo sin parrafos no se pinta. */
+  chapters: ProjectChapterDetail[];
   cover: ProjectPiece;
   gallery: ProjectPiece[];
 }
@@ -252,6 +267,14 @@ export function toProjectDetail(doc: Project): ProjectDetail | null {
     .map((entry) => toPiece(entry.image))
     .filter((p): p is ProjectPiece => p !== null);
 
+  const chapters = (doc.chapters ?? [])
+    .map((chapter) => ({
+      key: chapter.key,
+      title: chapter.title,
+      paragraphs: (chapter.paragraphs ?? []).map((row) => row.text ?? '').filter((text) => text.trim() !== ''),
+    }))
+    .filter((chapter) => chapter.paragraphs.length > 0);
+
   return {
     slug: doc.slug,
     title: doc.title,
@@ -259,6 +282,10 @@ export function toProjectDetail(doc: Project): ProjectDetail | null {
     ...(doc.discipline ? { discipline: doc.discipline } : {}),
     ...(typeof doc.year === 'number' ? { year: doc.year } : {}),
     ...(doc.summary ? { summary: doc.summary } : {}),
+    ...(doc.industry ? { industry: doc.industry } : {}),
+    ...(doc.sector ? { sector: doc.sector } : {}),
+    categories: doc.categories ?? [],
+    chapters,
     cover,
     gallery,
   };

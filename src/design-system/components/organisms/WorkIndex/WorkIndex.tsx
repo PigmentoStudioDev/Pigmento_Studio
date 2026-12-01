@@ -19,6 +19,8 @@ export interface WorkIndexItem {
   title: string;
   /** Clave de la disciplina, la que casa con una opcion del filtro. */
   discipline?: string;
+  /** Clave del sector (lista cerrada). Sin sector el proyecto solo sale con "Todos". */
+  sector?: string;
   image: { src: string; alt: string; width: number; height: number };
   gallery?: { src: string; alt: string; width: number; height: number }[];
 }
@@ -27,6 +29,8 @@ export interface WorkIndexProps {
   items: WorkIndexItem[];
   /** Las disciplinas con al menos un proyecto, ya traducidas. "Todos" lo pone el componente. */
   filters: WorkFilterOption[];
+  /** Los sectores con al menos un proyecto, ya traducidos. Se combinan con la disciplina. */
+  sectors: WorkFilterOption[];
   title: string;
   titleId: string;
   labels: {
@@ -36,6 +40,7 @@ export interface WorkIndexProps {
     viewSwitch: string;
     filterAll: string;
     filterLabel: string;
+    filterSectorLabel: string;
     filterResults: string;
   };
 }
@@ -63,12 +68,16 @@ function ListIcon() {
 
 const ALL = "all";
 
-export function WorkIndex({ items, filters, title, titleId, labels }: WorkIndexProps) {
+export function WorkIndex({ items, filters, sectors, title, titleId, labels }: WorkIndexProps) {
   const [view, setView] = useState<WorkView>("grid");
   const [filter, setFilter] = useState(ALL);
+  const [sector, setSector] = useState(ALL);
 
-  const visible = filter === ALL ? items : items.filter((item) => item.discipline === filter);
+  const visible = items.filter(
+    (item) => (filter === ALL || item.discipline === filter) && (sector === ALL || item.sector === sector),
+  );
   const options: WorkFilterOption[] = [{ value: ALL, label: labels.filterAll }, ...filters];
+  const sectorOptions: WorkFilterOption[] = [{ value: ALL, label: labels.filterAll }, ...sectors];
 
   return (
     <div className={styles.root}>
@@ -82,11 +91,23 @@ export function WorkIndex({ items, filters, title, titleId, labels }: WorkIndexP
         count={visible.length}
         labels={{ group: labels.filterLabel, results: labels.filterResults }}
       />
+      <WorkFilter
+        options={sectorOptions}
+        value={sector}
+        onChange={setSector}
+        count={visible.length}
+        readout={false}
+        labels={{ group: labels.filterSectorLabel, results: labels.filterResults }}
+      />
       {/* La clave remonta la vista al filtrar: el gesto de entrada de las filas se rearma. */}
       {view === "grid" ? (
-        <ProjectGrid key={filter} rows={buildWorkGridRows(visible)} labels={{ viewCase: labels.viewCase }} />
+        <ProjectGrid
+          key={`${filter}-${sector}`}
+          rows={buildWorkGridRows(visible)}
+          labels={{ viewCase: labels.viewCase }}
+        />
       ) : (
-        <ProjectList key={filter} items={visible} />
+        <ProjectList key={`${filter}-${sector}`} items={visible} />
       )}
       <div className={styles.bar} role="group" aria-label={labels.viewSwitch}>
         <span className={styles.heading}>

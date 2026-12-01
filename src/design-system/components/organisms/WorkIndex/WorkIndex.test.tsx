@@ -1,16 +1,16 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { axe } from "jest-axe";
 import { describe, expect, it } from "vitest";
 import { WorkIndex, type WorkIndexItem } from "./WorkIndex";
 
 const IMAGE = { src: "/portfolio/01.png", alt: "Portada", width: 520, height: 700 };
-const ITEMS: WorkIndexItem[] = ["Uno", "Dos", "Tres", "Cuatro"].map((title, index) => ({
-  slug: title.toLowerCase(),
-  title,
-  discipline: index < 2 ? "branding" : "web",
-  image: IMAGE,
-  gallery: [IMAGE, IMAGE],
-}));
+// Cruce completo: Uno y Dos son branding, Uno y Tres son alimentos. Cuatro es web y moda.
+const ITEMS: WorkIndexItem[] = [
+  { slug: "uno", title: "Uno", discipline: "branding", sector: "alimentos" },
+  { slug: "dos", title: "Dos", discipline: "branding", sector: "moda" },
+  { slug: "tres", title: "Tres", discipline: "web", sector: "alimentos" },
+  { slug: "cuatro", title: "Cuatro", discipline: "web", sector: "moda" },
+].map((item) => ({ ...item, image: IMAGE, gallery: [IMAGE, IMAGE] }));
 
 const PROPS = {
   items: ITEMS,
@@ -18,10 +18,27 @@ const PROPS = {
     { value: "branding", label: "Branding" },
     { value: "web", label: "Web" },
   ],
+  sectors: [
+    { value: "alimentos", label: "Alimentos" },
+    { value: "moda", label: "Moda" },
+  ],
   title: "Trabajo",
   titleId: "trabajo-titulo",
-  labels: { viewCase: "Ver caso", viewGrid: "Ver en cuadricula", viewList: "Ver en lista", viewSwitch: "Vista", filterAll: "Todos", filterLabel: "Filtrar", filterResults: "proyectos" },
+  labels: {
+    viewCase: "Ver caso",
+    viewGrid: "Ver en cuadricula",
+    viewList: "Ver en lista",
+    viewSwitch: "Vista",
+    filterAll: "Todos",
+    filterLabel: "Filtrar",
+    filterSectorLabel: "Sector",
+    filterResults: "proyectos",
+  },
 };
+
+const disciplineGroup = () => within(screen.getByRole("group", { name: "Filtrar" }));
+const sectorGroup = () => within(screen.getByRole("group", { name: "Sector" }));
+const hrefs = () => screen.getAllByRole("link").map((link) => link.getAttribute("href"));
 
 describe("WorkIndex", () => {
   it("arranca en cuadricula, con el selector marcando esa vista", () => {
@@ -56,21 +73,32 @@ describe("WorkIndex", () => {
   it("arranca con Todos marcado y todos los proyectos", () => {
     render(<WorkIndex {...PROPS} />);
 
-    expect(screen.getByRole("button", { name: "Todos" })).toHaveAttribute("aria-pressed", "true");
+    expect(disciplineGroup().getByRole("button", { name: "Todos" })).toHaveAttribute("aria-pressed", "true");
+    expect(sectorGroup().getByRole("button", { name: "Todos" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getAllByRole("link")).toHaveLength(ITEMS.length);
   });
 
   it("filtrar deja solo la disciplina elegida, actualiza el contador y Todos lo deshace", () => {
     render(<WorkIndex {...PROPS} />);
 
-    fireEvent.click(screen.getByRole("button", { name: "Web" }));
+    fireEvent.click(disciplineGroup().getByRole("button", { name: "Web" }));
 
-    expect(screen.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual(["/trabajo/tres", "/trabajo/cuatro"]);
+    expect(hrefs()).toEqual(["/trabajo/tres", "/trabajo/cuatro"]);
     expect(screen.getByText("(2)")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Todos" })).toHaveAttribute("aria-pressed", "false");
+    expect(disciplineGroup().getByRole("button", { name: "Todos" })).toHaveAttribute("aria-pressed", "false");
 
-    fireEvent.click(screen.getByRole("button", { name: "Todos" }));
+    fireEvent.click(disciplineGroup().getByRole("button", { name: "Todos" }));
     expect(screen.getAllByRole("link")).toHaveLength(ITEMS.length);
+  });
+
+  it("filtrar por sector deja solo sus proyectos y se combina con la disciplina", () => {
+    render(<WorkIndex {...PROPS} />);
+
+    fireEvent.click(sectorGroup().getByRole("button", { name: "Moda" }));
+    expect(hrefs()).toEqual(["/trabajo/dos", "/trabajo/cuatro"]);
+
+    fireEvent.click(disciplineGroup().getByRole("button", { name: "Web" }));
+    expect(hrefs()).toEqual(["/trabajo/cuatro"]);
   });
 
   it("el filtro se conserva al cambiar de vista", () => {

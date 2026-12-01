@@ -167,6 +167,8 @@ describe('toProjectDetail', () => {
       title: 'Calderoni',
       client: 'Timbal de Azúcar',
       discipline: 'web',
+      categories: [],
+      chapters: [],
       year: 2024,
       summary: 'El reto fue sostener catalogo y tienda.',
       cover: { src: '/c.jpg', alt: 'Portada', width: 2560, height: 1486 },
@@ -193,6 +195,30 @@ describe('toProjectDetail', () => {
     expect(detalle?.client).toBe('Calderoni');
     expect(detalle?.year).toBeUndefined();
     expect(detalle?.summary).toBeUndefined();
+  });
+
+  /**
+   * La ficha lee industria, sector, servicios y capitulos del CMS. Un capitulo sin
+   * parrafos con texto no se pinta: un encabezado sin cuerpo es un bloque vacio.
+   */
+  it('mapea industria, sector, servicios y solo los capitulos con texto', () => {
+    const detalle = toProjectDetail(
+      project({
+        cover,
+        gallery: [],
+        industry: 'Alimentos saludables',
+        sector: 'alimentos',
+        categories: ['branding', 'packaging'],
+        chapters: [
+          { key: 'introduccion', title: 'Introducción', paragraphs: [{ text: 'El reto.' }] },
+          { key: 'desarrollo', title: 'Desarrollo', paragraphs: [{ text: '   ' }] },
+        ],
+      }) as Project,
+    );
+    expect(detalle?.industry).toBe('Alimentos saludables');
+    expect(detalle?.sector).toBe('alimentos');
+    expect(detalle?.categories).toEqual(['branding', 'packaging']);
+    expect(detalle?.chapters).toEqual([{ key: 'introduccion', title: 'Introducción', paragraphs: ['El reto.'] }]);
   });
 });
 

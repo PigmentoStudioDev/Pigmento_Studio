@@ -14,7 +14,7 @@ import { getProjectBySlug, getProjectSlugs, getWorkProjects } from "@/cms/projec
 import { routing } from "@/i18n/routing";
 import { alternatesFor } from "@/app/seo";
 import { SERVICE_FAMILY } from "@/app/pigment";
-import { buildProjectCase, nextProject } from "@/app/project-case";
+import { buildProjectCase, nextProject, type ProjectCaseExtras } from "@/app/project-case";
 import { mockCaseExtras } from "@/app/project-case.mock";
 
 /**
@@ -66,13 +66,19 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/traba
   const t = await getTranslations("project");
   // Las disciplinas ya estan traducidas para el strip de la home; no se duplican.
   const tWork = await getTranslations("home.work");
-  const projectCase = buildProjectCase(project.gallery, mockCaseExtras(locale));
+  // El CMS manda en cuanto trae capitulos; el mock solo cubre en desarrollo los casos sin texto.
+  const extras: ProjectCaseExtras =
+    project.chapters.length > 0 ? { sector: project.industry, chapters: project.chapters } : mockCaseExtras(locale);
+  const projectCase = buildProjectCase(project.gallery, extras);
   const next = nextProject(await getWorkProjects(locale), slug);
 
   const facts = [
     { term: t("client"), value: project.client },
     ...(project.year !== undefined ? [{ term: t("year"), value: String(project.year) }] : []),
     ...(projectCase.sector ? [{ term: t("sector"), value: projectCase.sector }] : []),
+    ...(project.categories.length > 0
+      ? [{ term: t("services"), value: project.categories.map((category) => t(`categories.${category}`)).join(" · ") }]
+      : []),
     ...(projectCase.location ? [{ term: t("location"), value: projectCase.location }] : []),
   ];
   const disciplines = project.discipline
