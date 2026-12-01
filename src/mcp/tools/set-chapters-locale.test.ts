@@ -24,7 +24,7 @@ function fakeReq(initial: Row[] = [], status: Store['status'] = 'draft') {
   const find = vi.fn(async (_args: Record<string, unknown>) => ({
     docs: [{ id: 1, slug: 'mi-caso', _status: store.status, chapters: clone(store.chapters) }],
   }));
-  const update = vi.fn(async (args: { data: { chapters: Array<Record<string, unknown>> }; locale: ChapterLocale; draft: boolean }) => {
+  const update = vi.fn(async (args: { data: { chapters: Array<Record<string, unknown>>; _status?: Store['status'] }; locale: ChapterLocale; draft: boolean }) => {
     const { chapters: incoming, locale } = { chapters: args.data.chapters, locale: args.locale };
     store.chapters = incoming.map((row) => {
       const prev = store.chapters.find((c) => c.id === row.id);
@@ -35,7 +35,8 @@ function fakeReq(initial: Row[] = [], status: Store['status'] = 'draft') {
       });
       return { id: (row.id as string | undefined) ?? newId(), key: row.key as string, title, paragraphs };
     });
-    store.status = args.draft ? 'draft' : 'published';
+    // Como Payload: `draft` decide donde se guarda, el estado lo cambia solo `_status`.
+    store.status = args.data._status ?? store.status;
     return { id: 1 };
   });
   const req = { payload: { find, update }, user: { id: 1, collection: 'users' } } as unknown as PayloadRequest;
@@ -130,14 +131,17 @@ describe('pigmento_set_chapters_locale', () => {
     expect(store.chapters[0].title).toEqual({ es: 'El reto' });
   });
 
-  it('guarda como borrador por defecto y publica solo con publish', async () => {
-    const { req, update } = fakeReq(CASO, 'published');
+  /** Un caso nacido borrador se quedaba borrador con `publish`: la tool decia "published" y el sitio no lo veia. */
+  it('guarda como borrador por defecto y publica de verdad con publish', async () => {
+    const { req, update, store } = fakeReq(CASO, 'draft');
 
     await setChaptersLocale({ slug: 'mi-caso', locale: 'en', chapters: [intro('T', ['P1', 'P2'])] }, req);
     expect(update.mock.calls[0][0].draft).toBe(true);
+    expect(store.status).toBe('draft');
 
     await setChaptersLocale({ slug: 'mi-caso', locale: 'en', chapters: [intro('T', ['P1', 'P2'])], publish: true }, req);
     expect(update.mock.calls[1][0].draft).toBe(false);
+    expect(store.status).toBe('published');
   });
 
   it('corre como el usuario de la key y con overrideAccess false', async () => {

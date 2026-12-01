@@ -96,6 +96,15 @@ describe('pigmento_set_service_locale', () => {
     expect(update.mock.calls[0][0]).toMatchObject({ locale: 'en', draft: true, overrideAccess: false });
   });
 
+  /** Las cuatro paginas nacieron borrador y `publish` las dejaba asi: el estado tiene que ir en los datos. */
+  it('con publish deja la pagina publicada, no solo guardada fuera del borrador', async () => {
+    const { req, update } = fakeReq(docWith([row('p1', 'Uno', 'One')]));
+
+    await setServiceLocale({ ...args(['One']), publish: true }, req);
+
+    expect(update.mock.calls[0][0]).toMatchObject({ draft: false, data: { _status: 'published' } });
+  });
+
   /** Sin la pagina en el CMS no hay nada que mezclar: el error lo dice, no crea una pagina nueva. */
   it('devuelve not_found si no hay pagina con esa direccion', async () => {
     const { req, update } = fakeReq(undefined);
