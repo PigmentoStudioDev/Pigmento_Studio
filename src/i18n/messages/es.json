@@ -1505,6 +1505,16 @@
     "band": {
       "title": "Diseño con criterio, hecho en equipo.",
       "alt": "El equipo de Pigmento Studio"
+    },
+    "manifesto": {
+      "label": "01 — El estudio"
+    },
+    "clients": {
+      "label": "Clientes"
+    },
+    "close": {
+      "text": "¿Tienes una marca que merece este nivel de cuidado?",
+      "link": "Escríbenos"
     }
   },
   "project": {

@@ -1,0 +1,57 @@
+@use '../../../styles/carbon-config';
+
+@use '../../../styles/brand' as brand;
+@use '../../../styles/type' as brandtype;
+@use '@carbon/react/scss/breakpoint';
+@use '@carbon/react/scss/spacing';
+@use '@carbon/react/scss/theme';
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: 1px solid theme.$border-subtle;
+}
+
+.item {
+  border-block-end: 1px solid theme.$border-subtle;
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: spacing.$spacing-05;
+  padding-block: spacing.$spacing-05;
+  color: theme.$text-primary;
+  text-decoration: none;
+
+  &:hover .name {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid theme.$focus;
+    outline-offset: -2px;
+  }
+}
+
+.name {
+  @include brandtype.style('title');
+
+  min-inline-size: 0;
+}
+
+.discipline {
+  @include brandtype.style('about-label');
+
+  flex-shrink: 0;
+  color: theme.$text-secondary;
+}
+
+@include breakpoint.breakpoint-down('md') {
+  .row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

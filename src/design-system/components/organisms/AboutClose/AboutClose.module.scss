@@ -1,0 +1,33 @@
+@use '../../../styles/carbon-config';
+
+@use '../../../styles/type' as brandtype;
+@use '@carbon/react/scss/spacing';
+@use '@carbon/react/scss/theme';
+
+.root {
+  padding-inline: spacing.$spacing-06;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: spacing.$spacing-07;
+}
+
+.text {
+  @include brandtype.style('title');
+
+  max-inline-size: 48rem;
+  margin: 0;
+  color: theme.$text-primary;
+}
+
+.link {
+  @include brandtype.style('control-m');
+
+  color: theme.$text-primary;
+  text-decoration: underline;
+
+  &:focus-visible {
+    outline: 2px solid theme.$focus;
+    outline-offset: 2px;
+  }
+}

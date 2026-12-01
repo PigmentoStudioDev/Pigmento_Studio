@@ -1,0 +1,65 @@
+@use '../../../styles/carbon-config';
+
+@use '../../../styles/type' as brandtype;
+@use '@carbon/react/scss/breakpoint';
+@use '@carbon/react/scss/spacing';
+@use '@carbon/react/scss/theme';
+
+.root {
+  padding-inline: spacing.$spacing-06;
+  display: flex;
+  flex-direction: column;
+  gap: spacing.$spacing-12;
+}
+
+// La declaracion ocupa el ancho de la columna de texto de la pagina y no la pantalla:
+// a escala de titular, dejarla a todo el ancho la vuelve un cartel en vez de una frase.
+.statement {
+  @include brandtype.style('title');
+
+  max-inline-size: 60rem;
+  margin: 0;
+  color: theme.$text-primary;
+}
+
+// La etiqueta y la columna de texto comparten la rejilla de cuatro: la etiqueta se
+// queda en la primera y el cuerpo arranca en la tercera, con aire entre las dos.
+.columns {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: spacing.$spacing-05;
+  align-items: start;
+}
+
+.label {
+  @include brandtype.style('about-label');
+
+  grid-column: 1 / span 1;
+  margin: 0;
+  color: theme.$text-secondary;
+}
+
+.body {
+  grid-column: 3 / span 2;
+  display: flex;
+  flex-direction: column;
+  gap: spacing.$spacing-06;
+}
+
+.text {
+  @include brandtype.style('about-body');
+
+  max-inline-size: 36rem;
+  margin: 0;
+  color: theme.$text-primary;
+}
+
+@include breakpoint.breakpoint-down('md') {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .body {
+    grid-column: 1 / -1;
+  }
+}

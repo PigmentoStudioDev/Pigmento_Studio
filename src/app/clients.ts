@@ -1,4 +1,4 @@
-import type { ClientsProps } from "@/design-system/components/organisms/Clients/Clients";
+import type { ClientRow, ClientsProps } from "@/design-system/components/organisms/Clients/Clients";
 import type { WorkProject } from "@/cms/projects";
 
 /**
@@ -10,7 +10,8 @@ import type { WorkProject } from "@/cms/projects";
  */
 type Translate = (key: string) => string;
 
-export function getClients(t: Translate, tServices: Translate, projects: WorkProject[]): ClientsProps {
+/** Las filas de cliente sin el titulo de la seccion: una lista tipografica propia las usa directas. */
+export function getClientRows(tServices: Translate, projects: WorkProject[]): ClientRow[] {
   const seen = new Set<string>();
   const firsts = projects.filter((project) => {
     if (!project.client || seen.has(project.client)) return false;
@@ -18,13 +19,17 @@ export function getClients(t: Translate, tServices: Translate, projects: WorkPro
     return true;
   });
 
+  return firsts.map((project) => ({
+    name: project.client,
+    ...(project.discipline ? { discipline: tServices(`items.${project.discipline}.name`) } : {}),
+    href: `/trabajo/${project.slug}`,
+  }));
+}
+
+export function getClients(t: Translate, tServices: Translate, projects: WorkProject[]): ClientsProps {
   return {
     title: t("title"),
     description: t("description"),
-    clients: firsts.map((project) => ({
-      name: project.client,
-      ...(project.discipline ? { discipline: tServices(`items.${project.discipline}.name`) } : {}),
-      href: `/trabajo/${project.slug}`,
-    })),
+    clients: getClientRows(tServices, projects),
   };
 }

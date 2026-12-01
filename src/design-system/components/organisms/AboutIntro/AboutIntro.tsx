@@ -1,31 +1,27 @@
+import { ScrollReveal } from "../../layout/ScrollReveal/ScrollReveal";
 import styles from "./AboutIntro.module.scss";
 
 /**
- * La apertura de About: el titular en dos tonos —la segunda linea en gris— y las
- * columnas de parrafo bajo el, una por parrafo en la reticula de cuatro.
+ * La apertura de About: el titular a escala de cartel y, al lado, la frase que lo
+ * explica. Sin parrafos: el texto del estudio entra en el manifiesto, mas abajo.
  */
 export interface AboutIntroProps {
   title: string;
-  /** La segunda linea, en el tono secundario. */
   subtitle: string;
-  paragraphs: readonly string[];
   titleId?: string;
 }
 
-export function AboutIntro({ title, subtitle, paragraphs, titleId }: AboutIntroProps) {
+export function AboutIntro({ title, subtitle, titleId }: AboutIntroProps) {
   return (
     <div className={styles.root}>
-      <h1 id={titleId} className={styles.title}>
-        <span>{title}</span>
-        <span className={styles.subtitle}>{subtitle}</span>
-      </h1>
-      <div className={styles.columns}>
-        {paragraphs.map((text) => (
-          <p key={text} className={styles.text}>
-            {text}
-          </p>
-        ))}
-      </div>
+      <ScrollReveal by="lines">
+        <h1 id={titleId} className={styles.title}>
+          {title}
+        </h1>
+      </ScrollReveal>
+      <ScrollReveal by="block">
+        <p className={styles.subtitle}>{subtitle}</p>
+      </ScrollReveal>
     </div>
   );
 }

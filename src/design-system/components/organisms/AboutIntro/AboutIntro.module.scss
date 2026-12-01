@@ -5,58 +5,34 @@
 @use '@carbon/react/scss/spacing';
 @use '@carbon/react/scss/theme';
 
+// Obscura pone el titular a sangre de la pantalla en la primera linea y deja la frase
+// de apoyo abajo a la derecha: la misma composicion, en la escala de cima de la marca.
 .root {
-  // El mismo lateral que los organismos del resto de la pagina: el contenido de una
-  // tira a la siguiente arranca en la misma linea.
   padding-inline: spacing.$spacing-06;
   display: flex;
   flex-direction: column;
   gap: spacing.$spacing-07;
-  // El espacio de arriba deja respirar al titular bajo la cabecera fija.
   padding-block: 15svh spacing.$spacing-12;
 }
 
 .title {
-  @include brandtype.style('title');
+  @include brandtype.style('display');
 
-  display: flex;
-  flex-direction: column;
   margin: 0;
   color: theme.$text-primary;
 }
 
 .subtitle {
+  @include brandtype.style('lead');
+
+  align-self: flex-end;
+  max-inline-size: 28rem;
+  margin: 0;
   color: theme.$text-secondary;
 }
 
-// Cuatro columnas de las que solo se usan las dos primeras: el hueco de la derecha es
-// lo que hace que el texto no llegue al borde.
-.columns {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: spacing.$spacing-05;
-}
-
-.text {
-  @include brandtype.style('body');
-
-  grid-column: span 1;
-  margin: 0;
-  color: theme.$text-primary;
-
-  &:first-child {
-    grid-column: 1 / span 1;
-  }
-}
-
-@include breakpoint.breakpoint-down('lg') {
-  .columns {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @include breakpoint.breakpoint-down('md') {
-  .columns {
-    grid-template-columns: minmax(0, 1fr);
+  .subtitle {
+    align-self: flex-start;
   }
 }

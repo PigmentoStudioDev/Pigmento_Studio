@@ -1505,6 +1505,16 @@
     "band": {
       "title": "Design with judgement, made as a team.",
       "alt": "The Pigmento Studio team"
+    },
+    "manifesto": {
+      "label": "01 — The studio"
+    },
+    "clients": {
+      "label": "Clients"
+    },
+    "close": {
+      "text": "Have a brand that deserves this level of care?",
+      "link": "Get in touch"
     }
   },
   "project": {
