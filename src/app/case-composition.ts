@@ -23,13 +23,6 @@ import type {
 const LANDSCAPE_MIN = 1.2;
 const PORTRAIT_MAX = 0.9;
 
-/**
- * Cuantas piezas se apilan antes de pasar a la tira horizontal. Las referencias con
- * galeria larga paran en torno a ocho piezas en vertical y mandan el resto a un carril:
- * apilar mas convierte el caso en un rollo que nadie termina.
- */
-export const STACK_CAP = 8;
-
 type Orientation = "landscape" | "portrait" | "square";
 
 function orientation(piece: CasePiece): Orientation {
@@ -40,12 +33,6 @@ function orientation(piece: CasePiece): Orientation {
 }
 
 const framed = (piece: CasePiece, frame: CaseFrame) => ({ ...piece, frame });
-
-/** El marco de una pieza que va sola en la tira: su propia orientacion, sin recorte de mas. */
-export function stripFrame(piece: CasePiece): CaseFrame {
-  const kind = orientation(piece);
-  return kind === "landscape" ? "wide" : kind === "portrait" ? "portrait" : "square";
-}
 
 export function compose(pieces: CasePiece[]): CaseMediaGroup[] {
   const groups: CaseMediaGroup[] = [];

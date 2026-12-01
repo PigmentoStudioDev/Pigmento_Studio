@@ -1,0 +1,130 @@
+// PRIMERO y sin excepcion: cada .module.scss es su propia unidad de compilacion,
+// asi que sin este partial este archivo carga Carbon sin configurar y emite el
+// literal 'IBM Plex Sans' que next/font no registra.
+@use '../../../styles/carbon-config';
+
+@use 'sass:math';
+@use '../../../styles/brand' as brand;
+@use '../../../styles/column';
+@use '@carbon/react/scss/breakpoint';
+@use '@carbon/react/scss/spacing';
+
+/// Desde aqui la retícula de catorce columnas; debajo, una pila de una columna.
+$reel-breakpoint: 'lg';
+
+/// Proporciones de la referencia por forma (1406/938, 1002/564, 1002/668, 296/580).
+$frame-full: math.div(3, 2);
+$frame-offset: math.div(16, 9);
+$frame-triptych: math.div(296, 580);
+
+.root {
+  @include column.text-column(margin-inline);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: spacing.$spacing-10;
+  margin-block: 0;
+  padding: 0;
+  list-style: none;
+
+  @include breakpoint.breakpoint($reel-breakpoint) {
+    grid-template-columns: repeat(14, minmax(0, 1fr));
+    column-gap: spacing.$spacing-05;
+    row-gap: spacing.$spacing-13;
+  }
+}
+
+.row {
+  min-width: 0;
+}
+
+.pieces {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.piece {
+  min-width: 0;
+}
+
+.frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: brand.$radius-piece;
+}
+
+.media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.full .frame,
+.center .frame {
+  aspect-ratio: $frame-full;
+}
+
+.left .frame,
+.right .frame {
+  aspect-ratio: $frame-offset;
+}
+
+.triptych .frame {
+  aspect-ratio: $frame-triptych;
+}
+
+@include breakpoint.breakpoint($reel-breakpoint) {
+  .full {
+    grid-column: 1 / -1;
+  }
+
+  .left {
+    grid-column: 1 / span 10;
+  }
+
+  .right {
+    grid-column: 5 / span 10;
+  }
+
+  .center {
+    grid-column: 3 / span 10;
+  }
+
+  .triptych {
+    grid-column: 1 / span 11;
+
+    .pieces {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: spacing.$spacing-10;
+    }
+  }
+}
+
+// Movil: el triptico es un carril con el scroll nativo y ajuste a cada pieza, como la
+// galeria de la referencia por debajo de su breakpoint.
+.triptych {
+  .pieces {
+    grid-auto-flow: column;
+    grid-auto-columns: 28.6%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    column-gap: spacing.$spacing-05;
+  }
+
+  .piece {
+    scroll-snap-align: start;
+  }
+
+  @include breakpoint.breakpoint($reel-breakpoint) {
+    .pieces {
+      grid-auto-flow: row;
+      grid-auto-columns: auto;
+      overflow: visible;
+      scroll-snap-type: none;
+    }
+  }
+}

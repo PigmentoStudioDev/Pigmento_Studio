@@ -1,7 +1,9 @@
 import type { ProjectPiece, WorkProject } from "@/cms/projects";
 import type { Figure } from "@/design-system/components/organisms/Figures/Figures";
-import type { CaseFramedPiece, CaseMediaGroup } from "@/design-system/components/molecules/CaseMedia/CaseMedia";
-import { compose, STACK_CAP, stripFrame } from "./case-composition";
+import type { CaseMediaGroup } from "@/design-system/components/molecules/CaseMedia/CaseMedia";
+import type { ReelRow } from "@/design-system/components/organisms/CaseReel/CaseReel";
+import { compose } from "./case-composition";
+import { planReel } from "./case-reel";
 
 /**
  * El caso entero, en el orden de lectura que repiten las referencias de portfolio:
@@ -73,13 +75,9 @@ export interface ProjectCase {
   results: Figure[];
   quote: CaseQuote | undefined;
   credits: CaseCredit[];
-  /** Lo que sobra tras los capitulos, compuesto, hasta el tope de piezas apiladas. */
-  gallery: CaseMediaGroup[];
-  /** Lo que pasa del tope: va a la tira horizontal. */
-  strip: CaseFramedPiece[];
+  /** Lo que sobra tras los capitulos, en el ritmo de la galeria de la referencia. */
+  gallery: ReelRow[];
 }
-
-const pieceCount = (groups: CaseMediaGroup[]) => groups.reduce((n, group) => n + group.pieces.length, 0);
 
 export function buildProjectCase(gallery: ProjectPiece[], extras: ProjectCaseExtras = {}): ProjectCase {
   const used = new Set<number>();
@@ -106,14 +104,7 @@ export function buildProjectCase(gallery: ProjectPiece[], extras: ProjectCaseExt
     };
   });
 
-  const left = rest.slice(next);
-  let cut = 0;
-  while (cut < left.length && pieceCount(left.slice(0, cut + 1)) <= STACK_CAP) cut += 1;
-  const stacked = left.slice(0, cut);
-  const strip = left
-    .slice(cut)
-    .flatMap((group) => group.pieces)
-    .map((piece) => ({ ...piece, frame: stripFrame(piece) }));
+  const left = rest.slice(next).flatMap((group) => group.pieces);
 
   return {
     tagline: extras.tagline,
@@ -125,8 +116,7 @@ export function buildProjectCase(gallery: ProjectPiece[], extras: ProjectCaseExt
     results: extras.results ?? [],
     quote: extras.quote,
     credits: extras.credits ?? [],
-    gallery: stacked,
-    strip,
+    gallery: planReel(left),
   };
 }
 

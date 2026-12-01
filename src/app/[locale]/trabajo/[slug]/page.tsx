@@ -3,7 +3,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Section } from "@/design-system/components/layout/Section/Section";
-import { CaseGallery, CaseStrip } from "@/design-system/components/molecules/CaseMedia/CaseMedia";
+import { CaseReel } from "@/design-system/components/organisms/CaseReel/CaseReel";
 import { Figures } from "@/design-system/components/organisms/Figures/Figures";
 import { ProjectChapter } from "@/design-system/components/organisms/ProjectChapter/ProjectChapter";
 import { ProjectCredits } from "@/design-system/components/organisms/ProjectCredits/ProjectCredits";
@@ -127,14 +127,8 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/traba
       ) : null}
 
       {projectCase.gallery.length > 0 ? (
-        <Section width="wide">
-          <CaseGallery groups={projectCase.gallery} label={t("gallery")} />
-        </Section>
-      ) : null}
-
-      {projectCase.strip.length > 0 ? (
-        <Section width="full" spacingStart="none">
-          <CaseStrip pieces={projectCase.strip} label={t("gallery")} />
+        <Section width="full">
+          <CaseReel rows={projectCase.gallery} label={t("gallery")} />
         </Section>
       ) : null}
 

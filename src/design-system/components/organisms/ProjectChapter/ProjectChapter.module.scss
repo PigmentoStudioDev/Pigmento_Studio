@@ -3,6 +3,7 @@
 // literal 'IBM Plex Sans' que next/font no registra.
 @use '../../../styles/carbon-config';
 
+@use '../../../styles/column';
 @use '../../../styles/type' as brandtype;
 @use '@carbon/react/scss/breakpoint';
 @use '@carbon/react/scss/spacing';
@@ -22,6 +23,7 @@
 }
 
 .head {
+  @include column.text-column(margin-inline);
   display: flex;
   flex-direction: column;
   gap: spacing.$spacing-04;
@@ -38,6 +40,7 @@
 }
 
 .body {
+  @include column.text-column(margin-inline);
   display: flex;
   flex-direction: column;
   gap: spacing.$spacing-08;

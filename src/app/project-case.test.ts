@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { ProjectPiece, WorkProject } from "@/cms/projects";
-import { compose, STACK_CAP } from "./case-composition";
+import { compose } from "./case-composition";
 import { buildProjectCase, nextProject } from "./project-case";
 
 const wide = (n: number): ProjectPiece => ({ src: `/w${n}.jpg`, alt: `w${n}`, width: 1600, height: 900 });
@@ -20,8 +20,8 @@ describe("compose", () => {
 });
 
 describe("buildProjectCase", () => {
-  it("lo que ningun capitulo pidio va primero a los capitulos sin piezas, y lo que pasa del tope a la tira", () => {
-    const gallery = Array.from({ length: STACK_CAP + 6 }, (_, n) => wide(n));
+  it("lo que ningun capitulo pidio va primero a los capitulos sin piezas, y el resto entra en la galeria en orden", () => {
+    const gallery = Array.from({ length: 8 }, (_, n) => wide(n));
     const built = buildProjectCase(gallery, {
       chapters: [
         { key: "a", title: "A", paragraphs: [], media: [0, 0, 99] },
@@ -31,10 +31,10 @@ describe("buildProjectCase", () => {
 
     expect(built.chapters[0].media.flatMap((group) => group.pieces.map((piece) => piece.src))).toEqual(["/w0.jpg"]);
     expect(built.chapters[1].media.flatMap((group) => group.pieces.map((piece) => piece.src))).toEqual(["/w1.jpg"]);
-    expect(built.gallery.flatMap((group) => group.pieces)).toHaveLength(STACK_CAP);
-    expect(built.strip.map((piece) => piece.src)).toEqual(
-      gallery.slice(2 + STACK_CAP).map((piece) => piece.src),
+    expect(built.gallery.flatMap((row) => row.pieces.map((piece) => piece.src))).toEqual(
+      gallery.slice(2).map((piece) => piece.src),
     );
+    expect(built.gallery.map((row) => row.slot)).toEqual(["full", "left", "right", "triptych"]);
   });
 });
 

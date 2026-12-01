@@ -8,10 +8,6 @@
 @use '@carbon/react/scss/spacing';
 @use '@carbon/react/scss/theme';
 
-/// La altura de la tira: la de una pieza 16:9 a seis decimas de la ventana, que es lo
-/// que miden las referencias. Todas las de la tira la comparten y cada una pone su ancho.
-$strip-block-size: clamp(16rem, 34vw, 32rem);
-
 // Doce columnas y un medianil uniforme: las composiciones se escriben como tramos de
 // columnas, asi que todas alinean entre si aunque cambien de forma.
 .root {
@@ -126,29 +122,3 @@ $strip-block-size: clamp(16rem, 34vw, 32rem);
   }
 }
 
-// A sangre y con el margen de la pagina por dentro: la primera pieza alinea con el resto
-// del caso y la ultima se corta en el borde, que es lo que dice que hay mas.
-.strip {
-  display: flex;
-  gap: spacing.$spacing-05;
-  overflow-x: auto;
-  margin: 0;
-  padding: 0 spacing.$spacing-05;
-  scroll-padding-inline: spacing.$spacing-05;
-  list-style: none;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-
-.strip:focus-visible {
-  outline: 2px solid theme.$focus;
-  outline-offset: 2px;
-}
-
-// La altura manda y el marco pone el ancho: una vertical sale estrecha y una
-// horizontal ancha, todas en la misma linea de horizonte.
-.stripItem {
-  flex: none;
-  block-size: $strip-block-size;
-  scroll-snap-align: start;
-}

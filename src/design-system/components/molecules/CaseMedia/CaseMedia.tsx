@@ -63,9 +63,9 @@ const SIZES: Record<CaseMediaLayout, string> = {
   single: "(max-width: 42rem) 100vw, 50vw",
 };
 
-function Piece({ piece, sizes, className }: { piece: CaseFramedPiece; sizes: string; className?: string }) {
+function Piece({ piece, sizes }: { piece: CaseFramedPiece; sizes: string }) {
   return (
-    <li className={`${styles.item} ${FRAME[piece.frame]} ${className ?? ""}`}>
+    <li className={`${styles.item} ${FRAME[piece.frame]}`}>
       {piece.video ? (
         <CaseVideo className={styles.image} src={piece.src} label={piece.alt} width={piece.width} height={piece.height} />
       ) : (
@@ -110,28 +110,5 @@ export function CaseGallery({ groups, label }: CaseGalleryProps) {
         <CaseMedia key={index} group={group} label={label} />
       ))}
     </div>
-  );
-}
-
-export interface CaseStripProps {
-  pieces: CaseFramedPiece[];
-  label: string;
-}
-
-/**
- * Lo que pasa del tope de la galeria, en un carril horizontal con el scroll nativo: todas
- * a la misma altura y cada una a su orientacion. Se recorre con el dedo, el trackpad o
- * el teclado sin una linea de JS, y sin JS se ve igual.
- */
-export function CaseStrip({ pieces, label }: CaseStripProps) {
-  if (pieces.length === 0) return null;
-
-  return (
-    // Enfocable para que el teclado pueda desplazar el carril: sin foco no hay forma de llegar.
-    <ul className={styles.strip} aria-label={label} tabIndex={0}>
-      {pieces.map((piece, index) => (
-        <Piece key={`${piece.src}-${index}`} piece={piece} sizes="60vw" className={styles.stripItem} />
-      ))}
-    </ul>
   );
 }
