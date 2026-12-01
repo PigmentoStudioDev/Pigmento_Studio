@@ -215,6 +215,44 @@ export interface Project {
   categories?:
     ('branding' | 'packaging' | 'motion' | 'web' | 'ecommerce' | 'producto' | 'marketing' | 'redes')[] | null;
   summary?: string | null;
+  /**
+   * Industria, como la describe el caso. Se ve en la ficha.
+   */
+  industry?: string | null;
+  /**
+   * Sector para el filtro de /trabajo. Una sola opcion.
+   */
+  sector?:
+    | (
+        | 'gastronomia'
+        | 'alimentos'
+        | 'moda'
+        | 'retail'
+        | 'salud'
+        | 'tecnologia'
+        | 'educacion'
+        | 'entretenimiento'
+        | 'mascotas'
+        | 'inmobiliario'
+        | 'institucional'
+      )
+    | null;
+  /**
+   * Introduccion (el reto), Desarrollo y Resultado. Un parrafo por fila.
+   */
+  chapters?:
+    | {
+        key: 'introduccion' | 'desarrollo' | 'resultado';
+        title: string;
+        paragraphs?:
+          | {
+              text: string;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
   cover: number | Media;
   gallery?:
     | {
@@ -807,6 +845,21 @@ export interface ProjectsSelect<T extends boolean = true> {
   discipline?: T;
   categories?: T;
   summary?: T;
+  industry?: T;
+  sector?: T;
+  chapters?:
+    | T
+    | {
+        key?: T;
+        title?: T;
+        paragraphs?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        id?: T;
+      };
   cover?: T;
   gallery?:
     | T

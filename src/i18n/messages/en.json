@@ -133,6 +133,7 @@
       "viewSwitch": "View",
       "filterAll": "All",
       "filterLabel": "Filter by discipline",
+      "filterSectorLabel": "Filter by sector",
       "filterResults": "projects",
       "drag": "Drag"
     },
@@ -1569,7 +1570,18 @@
     "year": "Year",
     "gallery": "Gallery",
     "overline": "Case study",
-    "sector": "Sector",
+    "sector": "Industry",
+    "services": "Service",
+    "categories": {
+      "branding": "Branding",
+      "packaging": "Packaging",
+      "motion": "Motion",
+      "web": "Web design",
+      "ecommerce": "E-commerce",
+      "producto": "Digital product (UX/UI)",
+      "marketing": "Digital marketing",
+      "redes": "Social media"
+    },
     "location": "City",
     "results": "Results",
     "credits": "Credits",

@@ -30,6 +30,11 @@ export interface WorkFilterProps {
   onChange: (value: string) => void;
   /** Cuantos proyectos deja el filtro actual. */
   count: number;
+  /**
+   * Sin contador: un segundo filtro en la misma pagina no repite la cifra que ya lleva el
+   * primero. La bandeja se queda, con la opcion elegida.
+   */
+  readout?: boolean;
   labels: {
     /** Nombre accesible del grupo de opciones. */
     group: string;
@@ -70,7 +75,7 @@ function Chip({ option, inTray, register, onChoose }: ChipProps) {
   );
 }
 
-export function WorkFilter({ options, value, onChange, count, labels }: WorkFilterProps) {
+export function WorkFilter({ options, value, onChange, count, readout = true, labels }: WorkFilterProps) {
   const chipRefs = useRef(new Map<string, HTMLButtonElement>());
   const trayRef = useRef<HTMLDivElement>(null);
   const countRef = useRef<HTMLSpanElement>(null);
@@ -153,12 +158,14 @@ export function WorkFilter({ options, value, onChange, count, labels }: WorkFilt
   return (
     <div className={styles.root} role="group" aria-label={labels.group}>
       <div ref={trayRef} className={styles.tray}>
-        <span className={styles.readout} aria-live="polite">
-          <span ref={countRef} className={styles.count}>
-            {String(count).padStart(2, "0")}
+        {readout ? (
+          <span className={styles.readout} aria-live="polite">
+            <span ref={countRef} className={styles.count}>
+              {String(count).padStart(2, "0")}
+            </span>
+            <span className={styles.results}>{labels.results}</span>
           </span>
-          <span className={styles.results}>{labels.results}</span>
-        </span>
+        ) : null}
         {selected ? <Chip key={selected.value} option={selected} inTray register={register} onChoose={choose} /> : null}
       </div>
       {rest.map((option) => (

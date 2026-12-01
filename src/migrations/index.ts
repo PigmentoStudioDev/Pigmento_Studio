@@ -10,6 +10,7 @@ import * as migration_20260921_030438_mcp_tool_toggles from './20260921_030438_m
 import * as migration_20260921_155324_legal from './20260921_155324_legal';
 import * as migration_20260924_225529_project_categories from './20260924_225529_project_categories';
 import * as migration_20260924_233622_team_members from './20260924_233622_team_members';
+import * as migration_20261201_172510_add_project_case_fields from './20261201_172510_add_project_case_fields';
 
 export const migrations = [
   {
@@ -70,6 +71,11 @@ export const migrations = [
   {
     up: migration_20260924_233622_team_members.up,
     down: migration_20260924_233622_team_members.down,
-    name: '20260924_233622_team_members'
+    name: '20260924_233622_team_members',
+  },
+  {
+    up: migration_20261201_172510_add_project_case_fields.up,
+    down: migration_20261201_172510_add_project_case_fields.down,
+    name: '20261201_172510_add_project_case_fields'
   },
 ];

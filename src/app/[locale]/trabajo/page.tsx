@@ -3,6 +3,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { getWorkProjects } from "@/cms/projects";
+import { PROJECT_SECTORS } from "@/collections/sectors";
 import { alternatesFor } from "@/app/seo";
 import { Section } from "@/design-system/components/layout/Section/Section";
 import { WorkIndex, type WorkIndexItem } from "@/design-system/components/organisms/WorkIndex/WorkIndex";
@@ -48,15 +49,19 @@ export default async function Trabajo({ params }: PageProps<"/[locale]/trabajo">
     title: project.title,
     image: project.image,
     ...(project.discipline ? { discipline: project.discipline } : {}),
+    ...(project.sector ? { sector: project.sector } : {}),
     ...(project.gallery ? { gallery: project.gallery } : {}),
   }));
 
-  // Solo las disciplinas con proyectos, en el orden fijo del CMS: un filtro que da cero
+  // Solo las disciplinas y sectores con proyectos, en el orden fijo: un filtro que da cero
   // resultados es un callejon sin salida.
   const filters = DISCIPLINES.filter((key) => projects.some((project) => project.discipline === key)).map((key) => ({
     value: key,
     label: tWork(`disciplines.${key}`),
   }));
+  const sectors = PROJECT_SECTORS.filter(({ key }) => projects.some((project) => project.sector === key)).map(
+    ({ key, label }) => ({ value: key, label: label[locale] }),
+  );
 
   return (
     <main id="main">
@@ -64,6 +69,7 @@ export default async function Trabajo({ params }: PageProps<"/[locale]/trabajo">
         <WorkIndex
           items={items}
           filters={filters}
+          sectors={sectors}
           title={t("trabajo")}
           titleId={TITLE_ID}
           labels={{
@@ -73,6 +79,7 @@ export default async function Trabajo({ params }: PageProps<"/[locale]/trabajo">
             viewSwitch: tWork("viewSwitch"),
             filterAll: tWork("filterAll"),
             filterLabel: tWork("filterLabel"),
+            filterSectorLabel: tWork("filterSectorLabel"),
             filterResults: tWork("filterResults"),
           }}
         />
