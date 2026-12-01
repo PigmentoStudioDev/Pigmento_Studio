@@ -267,6 +267,20 @@
       ]
     },
     {
+      "name": "pigmento_set_chapters_locale",
+      "required": [
+        "chapters",
+        "locale",
+        "slug"
+      ],
+      "props": [
+        "chapters",
+        "locale",
+        "publish",
+        "slug"
+      ]
+    },
+    {
       "name": "pigmento_upload_media",
       "required": [
         "alt",

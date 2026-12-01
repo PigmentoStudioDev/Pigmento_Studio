@@ -666,6 +666,10 @@ export interface PayloadMcpApiKey {
   };
   'payload-mcp-tool'?: {
     /**
+     * Escribe los capitulos (introduccion, desarrollo, resultado) de un caso en un idioma, sin tocar el otro. Un idioma por llamada. Si el caso ya tiene capitulos, manda la misma estructura de claves y numero de parrafos. Sin publish, el cambio queda como borrador.
+     */
+    pigmentoSetChaptersLocale?: boolean | null;
+    /**
      * Sube un archivo a la coleccion media (R2) desde una URL https o en base64, con su alt en es y opcionalmente en. Devuelve el id, la url y las medidas: usa el id en cover o gallery de un proyecto. Antes de subir, busca en media si el archivo ya existe. Formatos: image/png, image/jpeg, image/webp, image/gif, video/mp4. Tope 15 MB.
      */
     pigmentoUploadMedia?: boolean | null;
@@ -1083,6 +1087,7 @@ export interface PayloadMcpApiKeysSelect<T extends boolean = true> {
   'payload-mcp-tool'?:
     | T
     | {
+        pigmentoSetChaptersLocale?: T;
         pigmentoUploadMedia?: T;
       };
   'payload-mcp-resource'?:
