@@ -47,6 +47,17 @@ metadatos. Reglas de los assets: \`pigmento://cms/media\`.
   a una persona es decision de esa persona, no se publica sin confirmarlo.
 - Sin nadie publicado, la seccion del equipo no se pinta.
 
+### Capitulos de un caso (projects.chapters) — escribir con pigmento_set_chapters_locale
+- \`chapters\` es un ARRAY NO localizado: cada capitulo tiene \`key\` (introduccion | desarrollo
+  | resultado), y \`title\` y los \`paragraphs[].text\` se localizan.
+- NO se escriben con \`updateProjects\`: el plugin rechaza el \`id\` de cada fila y, sin el, el
+  texto del otro idioma se pierde. Se escriben con \`pigmento_set_chapters_locale\`, UN idioma
+  por llamada. Pasa \`slug\`, \`locale\` y los capitulos completos en orden.
+- Si el caso ya tiene capitulos, manda la misma estructura: las mismas claves y el mismo
+  numero de parrafos por capitulo. Si el otro idioma ya tiene texto y la estructura cambia, la
+  tool rechaza la llamada: cambiarla borraria ese texto.
+- Sin \`publish\` el cambio queda como borrador; con \`publish: true\` se publica el caso.
+
 ### proposals — cotizaciones privadas
 - Contenido no publico. Su URL publica lleva un \`accessToken\` que acuña el SERVIDOR al
   crear: no lo mandes ni lo inventes; lo que mandes se ignora.

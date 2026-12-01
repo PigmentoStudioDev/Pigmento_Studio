@@ -2,6 +2,7 @@ import { mcpPlugin } from '@payloadcms/plugin-mcp';
 import { instructions } from './instructions';
 import { GUIA_URI, guia } from './resources/guia';
 import { MEDIA_URI, mediaRules } from './resources/media';
+import { setChaptersLocaleTool } from './tools/set-chapters-locale';
 import { uploadMediaTool } from './tools/upload-media';
 
 /**
@@ -72,7 +73,7 @@ export const MCP_COLLECTIONS = {
  * de scripts/mcp/tools.baseline.json — no la del sitio, que no le dice nada a
  * quien se conecta.
  */
-export const SERVER_INFO = { name: 'pigmento-cms', version: '4' };
+export const SERVER_INFO = { name: 'pigmento-cms', version: '5' };
 
 /**
  * 60 s es el default del plugin; se escribe para que cambiarlo sea un diff. Una
@@ -119,7 +120,7 @@ export const MCP_RESOURCES = [
   ),
 ];
 
-export const MCP_TOOLS = [uploadMediaTool];
+export const MCP_TOOLS = [setChaptersLocaleTool, uploadMediaTool];
 
 /**
  * La key, si viene en la URL como `?key=`. Claude web solo acepta una URL para

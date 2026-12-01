@@ -1,5 +1,6 @@
 import type { CollectionConfig } from 'payload';
-import { revalidateAfterChange, revalidateAfterDelete } from './revalidate';
+import { CHAPTER_KEYS } from './chapters';
+import { revalidateCaseAfterChange, revalidateCaseAfterDelete } from './revalidate';
 import { PROJECT_SECTORS } from './sectors';
 
 /**
@@ -30,8 +31,8 @@ export const Projects: CollectionConfig = {
   versions: { drafts: true },
 
   hooks: {
-    afterChange: [revalidateAfterChange()],
-    afterDelete: [revalidateAfterDelete()],
+    afterChange: [revalidateCaseAfterChange()],
+    afterDelete: [revalidateCaseAfterDelete()],
   },
 
   fields: [
@@ -109,9 +110,9 @@ export const Projects: CollectionConfig = {
           type: 'select',
           required: true,
           options: [
-            { value: 'introduccion', label: { es: 'Introducción', en: 'Introduction' } },
-            { value: 'desarrollo', label: { es: 'Desarrollo', en: 'Development' } },
-            { value: 'resultado', label: { es: 'Resultado', en: 'Result' } },
+            { value: CHAPTER_KEYS[0], label: { es: 'Introducción', en: 'Introduction' } },
+            { value: CHAPTER_KEYS[1], label: { es: 'Desarrollo', en: 'Development' } },
+            { value: CHAPTER_KEYS[2], label: { es: 'Resultado', en: 'Result' } },
           ],
         },
         { name: 'title', type: 'text', required: true, localized: true },
