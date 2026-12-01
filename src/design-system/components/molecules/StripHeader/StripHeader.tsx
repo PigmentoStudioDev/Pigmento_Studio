@@ -1,5 +1,5 @@
 import type { CycledCandyFamily } from "../../../theme/candy";
-import { Heading } from "../../atoms/Heading/Heading";
+import { Heading, type HeadingLevel } from "../../atoms/Heading/Heading";
 import { ScrollHighlight } from "../../layout/ScrollHighlight/ScrollHighlight";
 import { ScrollReveal } from "../../layout/ScrollReveal/ScrollReveal";
 import { SectionHead } from "../../layout/SectionHead/SectionHead";
@@ -71,6 +71,8 @@ export interface StripHeaderProps {
    * ni resalte. Mantiene el titulo en el DOM como h2 para el landmark.
    */
   quiet?: boolean;
+  /** El hueco del titular en el esquema. Solo cambia cuando el bloque ES la pagina. */
+  titleLevel?: HeadingLevel;
 }
 
 export function StripHeader({
@@ -83,6 +85,7 @@ export function StripHeader({
   highlightOnScroll = false,
   align = "split",
   quiet = false,
+  titleLevel = 2,
 }: StripHeaderProps) {
   if (quiet) {
     return (
@@ -104,7 +107,7 @@ export function StripHeader({
   const centered = align === "center";
   const heading = (
     <ScrollReveal>
-      <Heading level={2} size="heading" id={titleId} highlight={titleHighlight} highlightFamily={highlightFamily}>
+      <Heading level={titleLevel} size="heading" id={titleId} highlight={titleHighlight} highlightFamily={highlightFamily}>
         {title}
       </Heading>
     </ScrollReveal>

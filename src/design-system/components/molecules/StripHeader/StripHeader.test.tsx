@@ -31,6 +31,13 @@ describe("StripHeader", () => {
     expect(screen.getByRole("heading", { name: "Equipo" })).toHaveAttribute("id", "equipo");
   });
 
+  /** /contacto es la llamada final como pagina entera: su titular es el h1, no un h2 suelto. */
+  it("sube el titular a h1 cuando el bloque es la pagina", () => {
+    render(<StripHeader {...PROPS} titleLevel={1} />);
+
+    expect(screen.getByRole("heading", { level: 1, name: "Equipo" })).toBeInTheDocument();
+  });
+
   it("no tiene violaciones de accesibilidad", async () => {
     const { container } = render(<StripHeader {...PROPS} titleId="equipo" />);
 
