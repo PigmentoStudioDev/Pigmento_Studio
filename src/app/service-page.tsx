@@ -21,14 +21,12 @@ import { faqJsonLd } from "./faq";
 import { FEATURED_CASE_PIECES, FEATURED_CASES_MAX, getFeaturedCases } from "./featuredCases";
 import { alternatesFor } from "./seo";
 import {
-  getServiceContent,
   getServiceFaq,
   getServiceForm,
   getServiceIntro,
   getServiceOffer,
   getServiceProcess,
   getServiceStatement,
-  resolveServiceContent,
   SERVICE_ANCHORS,
   SERVICE_PATHS,
   type ServiceKey,
@@ -62,8 +60,9 @@ const CTA_TITLE_ID = SERVICE_ANCHORS.contact;
 
 export async function serviceMetadata({ locale }: { locale: string }, key: ServiceKey): Promise<Metadata> {
   if (!hasLocale(routing.locales, locale)) return {};
-  const t = await getTranslations({ locale, namespace: "servicePages" });
-  const content = resolveServiceContent(await getService(key, locale), getServiceContent(t.raw, key));
+  // El texto de la pagina vive en el CMS; sin documento publicado no hay pagina.
+  const content = await getService(key, locale);
+  if (!content) return {};
 
   return {
     title: content.title,
@@ -82,8 +81,7 @@ export async function ServicePage({ locale, service }: { locale: string; service
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
 
-  const [t, cms, tCta, tFeaturedCase, tWork, bandImage, cases] = await Promise.all([
-    getTranslations("servicePages"),
+  const [content, tCta, tFeaturedCase, tWork, bandImage, cases] = await Promise.all([
     getService(service, locale),
     getTranslations("home.cta"),
     getTranslations("home.featuredCase"),
@@ -92,7 +90,7 @@ export async function ServicePage({ locale, service }: { locale: string; service
     readFeaturedCases(locale, FEATURED_CASE_PIECES, FEATURED_CASES_MAX, service),
   ]);
 
-  const content = resolveServiceContent(cms, getServiceContent(t.raw, service));
+  if (!content) notFound();
   const family = SERVICE_FAMILY[service];
   const video = SERVICE_VIDEO[service] ?? (bandImage ? { src: PLACEHOLDER_VIDEO, poster: bandImage.src } : null);
   const intro = getServiceIntro(content);
