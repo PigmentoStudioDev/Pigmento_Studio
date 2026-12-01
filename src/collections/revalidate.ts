@@ -5,6 +5,8 @@ import type {
   PayloadRequest,
 } from 'payload';
 import { routing } from '@/i18n/routing';
+import { SERVICE_PATHS } from '@/app/service-pages';
+import { isServiceKey } from './service-keys';
 
 /**
  * El sitio se prerenderiza, asi que una edicion en el CMS no llega a nadie hasta el
@@ -83,6 +85,31 @@ export function revalidateCaseAfterDelete(): CollectionAfterDeleteHook {
   return ({ doc, req, context }) => {
     if (context.disableRevalidate) return doc;
     revalidateSite(caseRoutes([doc.slug]), reportTo(req, { slug: doc.slug }));
+    return doc;
+  };
+}
+
+/**
+ * Las rutas LITERALES de una pagina de servicio, por idioma: el inicio y la pagina. Mismo
+ * motivo que `caseRoutes`: Next cachea la entrada con el destino reescrito del proxy de idioma.
+ */
+export function serviceRoutes(slug: string | null | undefined): string[] {
+  if (!isServiceKey(slug)) return [];
+  return routing.locales.flatMap((locale) => [`/${locale}`, `/${locale}${SERVICE_PATHS[slug]}`]);
+}
+
+export function revalidateServiceAfterChange(): CollectionAfterChangeHook {
+  return ({ doc, req, context }) => {
+    if (context.disableRevalidate) return doc;
+    revalidateSite(serviceRoutes(doc.slug), reportTo(req, { slug: doc.slug }));
+    return doc;
+  };
+}
+
+export function revalidateServiceAfterDelete(): CollectionAfterDeleteHook {
+  return ({ doc, req, context }) => {
+    if (context.disableRevalidate) return doc;
+    revalidateSite(serviceRoutes(doc.slug), reportTo(req, { slug: doc.slug }));
     return doc;
   };
 }

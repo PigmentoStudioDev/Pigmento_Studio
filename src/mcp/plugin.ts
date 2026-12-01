@@ -3,6 +3,7 @@ import { instructions } from './instructions';
 import { GUIA_URI, guia } from './resources/guia';
 import { MEDIA_URI, mediaRules } from './resources/media';
 import { setChaptersLocaleTool } from './tools/set-chapters-locale';
+import { setServiceLocaleTool } from './tools/set-service-locale';
 import { uploadMediaTool } from './tools/upload-media';
 
 /**
@@ -30,6 +31,18 @@ export const MCP_COLLECTIONS = {
       '(una direccion es una direccion) y es unico. cover y gallery[].image son ids de media. ' +
       'Tiene borradores: crea con draft=true y deja que la persona publique. order menor ' +
       'primero; featured lo mete en el escaparate del menu y en el manifiesto.',
+  },
+  services: {
+    /**
+     * Sin `delete`: borrar una pagina de servicio es un 404 en una URL indexada. Una pagina nueva
+     * se crea en `es` y el otro idioma se escribe con pigmento_set_service_locale.
+     */
+    enabled: { find: true, create: true, update: true, delete: false },
+    description:
+      'Las cuatro paginas de servicio (branding, motion, marketing, web): una por slug, no se traduce. ' +
+      'Crea en es primero y deja que la persona publique. Los textos se localizan; cada lista de parrafos ' +
+      'es una lista de filas {text}. Para escribir un idioma sin tocar el otro usa pigmento_set_service_locale, ' +
+      'que conserva los ids de las filas.',
   },
   'team-members': {
     enabled: { find: true, create: true, update: true, delete: true },
@@ -73,7 +86,7 @@ export const MCP_COLLECTIONS = {
  * de scripts/mcp/tools.baseline.json — no la del sitio, que no le dice nada a
  * quien se conecta.
  */
-export const SERVER_INFO = { name: 'pigmento-cms', version: '5' };
+export const SERVER_INFO = { name: 'pigmento-cms', version: '6' };
 
 /**
  * 60 s es el default del plugin; se escribe para que cambiarlo sea un diff. Una
@@ -120,7 +133,7 @@ export const MCP_RESOURCES = [
   ),
 ];
 
-export const MCP_TOOLS = [setChaptersLocaleTool, uploadMediaTool];
+export const MCP_TOOLS = [setChaptersLocaleTool, setServiceLocaleTool, uploadMediaTool];
 
 /**
  * La key, si viene en la URL como `?key=`. Claude web solo acepta una URL para

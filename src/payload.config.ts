@@ -7,6 +7,7 @@ import sharp from 'sharp';
 import { Legal } from './collections/Legal';
 import { Media } from './collections/Media';
 import { Projects } from './collections/Projects';
+import { Services } from './collections/Services';
 import { TeamMembers } from './collections/TeamMembers';
 import { Proposals } from './collections/Proposals';
 import { Users } from './collections/Users';
@@ -47,7 +48,7 @@ export default buildConfig({
     importMap: { baseDir: path.resolve(dirname) },
   },
 
-  collections: [Users, Media, Projects, Proposals, Legal, TeamMembers],
+  collections: [Users, Media, Projects, Proposals, Legal, TeamMembers, Services],
 
   secret: process.env.PAYLOAD_SECRET || '',
 

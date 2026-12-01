@@ -13,8 +13,15 @@ describe('MCP_COLLECTIONS', () => {
    * version. El equipo se borra por aqui a proposito: retirar a quien deja el
    * estudio es la operacion mas comun de esa coleccion.
    */
-  it('expone media, projects, proposals, team-members y legal', () => {
-    expect(Object.keys(MCP_COLLECTIONS).sort()).toEqual(['legal', 'media', 'projects', 'proposals', 'team-members']);
+  it('expone media, projects, proposals, team-members, services y legal', () => {
+    expect(Object.keys(MCP_COLLECTIONS).sort()).toEqual([
+      'legal',
+      'media',
+      'projects',
+      'proposals',
+      'services',
+      'team-members',
+    ]);
     for (const slug of ['media', 'projects', 'proposals', 'team-members'] as const) {
       expect(MCP_COLLECTIONS[slug].enabled).toEqual({
         find: true,
@@ -23,6 +30,19 @@ describe('MCP_COLLECTIONS', () => {
         delete: true,
       });
     }
+  });
+
+  /**
+   * Borrar una pagina de servicio es un 404 en una URL indexada que el buscador ya conoce. Se
+   * crea y se edita por MCP; se borra en el panel.
+   */
+  it('services no se puede borrar por MCP', () => {
+    expect(MCP_COLLECTIONS.services.enabled).toEqual({
+      find: true,
+      create: true,
+      update: true,
+      delete: false,
+    });
   });
 
   /**

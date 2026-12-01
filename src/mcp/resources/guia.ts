@@ -86,6 +86,19 @@ metadatos. Reglas de los assets: \`pigmento://cms/media\`.
 - Tiene borradores y no se puede borrar por aqui. Publicar un legal es decision de la
   persona.
 
+### services — las paginas de servicio
+- Cuatro documentos, uno por \`slug\` (branding | motion | marketing | web). El slug es unico y no
+  se traduce. No hay borrado por MCP: una pagina indexada no se quita desde aqui.
+- Los textos se localizan (\`title\`, \`description\`, \`hero.title\`, parrafos, preguntas...). Cada
+  lista de parrafos es una lista de filas \`{ text }\`; las preguntas y las fases son filas con
+  sus campos.
+- Crea en \`es\` con \`draft: true\` y deja que la persona publique. Para el otro idioma usa
+  \`pigmento_set_service_locale\`: manda la pagina completa en plano y conserva los ids de las filas.
+- Si la pagina ya tiene listas, manda el mismo numero de filas en el mismo orden. Si el otro idioma
+  ya tiene texto y el numero cambia, la tool rechaza la llamada (\`structure_mismatch\`).
+- Las secciones opcionales (filosofia, forma de trabajar, tecnologia, casos, cierre) se pintan solo
+  si traen titulo. Sin \`publish\` el cambio queda como borrador.
+
 ## Lo que no existe
 - Usuarios: se dan de alta en el panel, no por aqui.
 - Globals de navegacion y pie: todavia no estan en el CMS.

@@ -17,8 +17,8 @@ import type { ServiceStatementProps } from "@/design-system/components/organisms
  * Cada seccion es opcional salvo hero, proceso, preguntas y llamada: motion no trae
  * filosofia, solo marketing trae forma de trabajar y cierre, solo web trae tecnologia.
  */
-export const SERVICE_KEYS = ["branding", "motion", "marketing", "web"] as const;
-export type ServiceKey = (typeof SERVICE_KEYS)[number];
+export { SERVICE_KEYS, isServiceKey, type ServiceKey } from "@/collections/service-keys";
+import type { ServiceKey } from "@/collections/service-keys";
 
 export const SERVICE_PATHS: Record<ServiceKey, string> = {
   branding: "/servicios/branding",
@@ -172,4 +172,9 @@ export function getServiceForm(
         : {}),
     },
   };
+}
+
+// HACK: sin documento en el CMS la pagina sale de los mensajes. Quitar `servicePages` de messages/*.json cuando las cuatro disciplinas tengan documento publicado en produccion.
+export function resolveServiceContent(cms: ServicePageContent | null, messages: ServicePageContent): ServicePageContent {
+  return cms ?? messages;
 }

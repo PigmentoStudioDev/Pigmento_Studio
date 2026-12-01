@@ -74,6 +74,7 @@ export interface Config {
     proposals: Proposal;
     legal: Legal;
     'team-members': TeamMember;
+    services: Service;
     'payload-mcp-api-keys': PayloadMcpApiKey;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -88,6 +89,7 @@ export interface Config {
     proposals: ProposalsSelect<false> | ProposalsSelect<true>;
     legal: LegalSelect<false> | LegalSelect<true>;
     'team-members': TeamMembersSelect<false> | TeamMembersSelect<true>;
+    services: ServicesSelect<false> | ServicesSelect<true>;
     'payload-mcp-api-keys': PayloadMcpApiKeysSelect<false> | PayloadMcpApiKeysSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -559,6 +561,206 @@ export interface TeamMember {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "services".
+ */
+export interface Service {
+  id: number;
+  /**
+   * La pagina de servicio. Una por disciplina; no se traduce.
+   */
+  slug: 'branding' | 'motion' | 'marketing' | 'web';
+  title: string;
+  description: string;
+  hero: {
+    eyebrow?: string | null;
+    title: string;
+  };
+  intro?: {
+    paragraphs?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    cta?: string | null;
+    ctaTarget?: string | null;
+  };
+  offer?: {
+    label?: string | null;
+    title?: string | null;
+    paragraphs?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    listLabel?: string | null;
+    items?:
+      | {
+          name: string;
+          title?: string | null;
+          paragraphs?:
+            | {
+                text: string;
+                id?: string | null;
+              }[]
+            | null;
+          services?:
+            | {
+                text: string;
+                id?: string | null;
+              }[]
+            | null;
+          id?: string | null;
+        }[]
+      | null;
+    closing?: {
+      title?: string | null;
+      text?: string | null;
+      cta?: string | null;
+    };
+  };
+  philosophy?: {
+    label?: string | null;
+    title?: string | null;
+    paragraphs?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    tagline?: string | null;
+  };
+  process?: {
+    label?: string | null;
+    title?: string | null;
+    paragraphs?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    resultLabel?: string | null;
+    note?: string | null;
+    phases?:
+      | {
+          name: string;
+          title?: string | null;
+          paragraphs?:
+            | {
+                text: string;
+                id?: string | null;
+              }[]
+            | null;
+          result?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  ways?: {
+    label?: string | null;
+    title?: string | null;
+    paragraphs?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    items?:
+      | {
+          title: string;
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  tech?: {
+    label?: string | null;
+    title?: string | null;
+    paragraphs?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  featured?: {
+    label?: string | null;
+    title?: string | null;
+    paragraphs?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  faq?: {
+    label?: string | null;
+    title?: string | null;
+    paragraphs?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    items?:
+      | {
+          question: string;
+          answer: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  cta: {
+    label?: string | null;
+    title: string;
+    titleHighlight?: string | null;
+    paragraphs?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    topic?: string | null;
+    topics?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    company?: string | null;
+    website?: string | null;
+    goal?: {
+      label?: string | null;
+      options?:
+        | {
+            text: string;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    hidePhone?: boolean | null;
+    name?: string | null;
+    message?: string | null;
+    submit?: string | null;
+  };
+  closing?: {
+    label?: string | null;
+    title?: string | null;
+    paragraphs?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    tagline?: string | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
  * API keys control which collections, resources, tools, and prompts MCP clients can access
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -613,6 +815,20 @@ export interface PayloadMcpApiKey {
      * Allow clients to delete projects.
      */
     delete?: boolean | null;
+  };
+  services?: {
+    /**
+     * Allow clients to find services.
+     */
+    find?: boolean | null;
+    /**
+     * Allow clients to create services.
+     */
+    create?: boolean | null;
+    /**
+     * Allow clients to update services.
+     */
+    update?: boolean | null;
   };
   teamMembers?: {
     /**
@@ -669,6 +885,10 @@ export interface PayloadMcpApiKey {
      * Escribe los capitulos (introduccion, desarrollo, resultado) de un caso en un idioma, sin tocar el otro. Un idioma por llamada. Si el caso ya tiene capitulos, manda la misma estructura de claves y numero de parrafos. Sin publish, el cambio queda como borrador.
      */
     pigmentoSetChaptersLocale?: boolean | null;
+    /**
+     * Escribe una pagina de servicio (branding, motion, marketing o web) en un idioma, sin tocar el otro. Un idioma por llamada. Si la pagina ya tiene listas (parrafos, fases, preguntas), manda el mismo numero de filas en el mismo orden. Sin publish, el cambio queda como borrador.
+     */
+    pigmentoSetServiceLocale?: boolean | null;
     /**
      * Sube un archivo a la coleccion media (R2) desde una URL https o en base64, con su alt en es y opcionalmente en. Devuelve el id, la url y las medidas: usa el id en cover o gallery de un proyecto. Antes de subir, busca en media si el archivo ya existe. Formatos: image/png, image/jpeg, image/webp, image/gif, video/mp4. Tope 15 MB.
      */
@@ -738,6 +958,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'team-members';
         value: number | TeamMember;
+      } | null)
+    | ({
+        relationTo: 'services';
+        value: number | Service;
       } | null)
     | ({
         relationTo: 'payload-mcp-api-keys';
@@ -1039,6 +1263,228 @@ export interface TeamMembersSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "services_select".
+ */
+export interface ServicesSelect<T extends boolean = true> {
+  slug?: T;
+  title?: T;
+  description?: T;
+  hero?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+      };
+  intro?:
+    | T
+    | {
+        paragraphs?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        cta?: T;
+        ctaTarget?: T;
+      };
+  offer?:
+    | T
+    | {
+        label?: T;
+        title?: T;
+        paragraphs?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        listLabel?: T;
+        items?:
+          | T
+          | {
+              name?: T;
+              title?: T;
+              paragraphs?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              services?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              id?: T;
+            };
+        closing?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+              cta?: T;
+            };
+      };
+  philosophy?:
+    | T
+    | {
+        label?: T;
+        title?: T;
+        paragraphs?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        tagline?: T;
+      };
+  process?:
+    | T
+    | {
+        label?: T;
+        title?: T;
+        paragraphs?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        resultLabel?: T;
+        note?: T;
+        phases?:
+          | T
+          | {
+              name?: T;
+              title?: T;
+              paragraphs?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              result?: T;
+              id?: T;
+            };
+      };
+  ways?:
+    | T
+    | {
+        label?: T;
+        title?: T;
+        paragraphs?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        items?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+              id?: T;
+            };
+      };
+  tech?:
+    | T
+    | {
+        label?: T;
+        title?: T;
+        paragraphs?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+      };
+  featured?:
+    | T
+    | {
+        label?: T;
+        title?: T;
+        paragraphs?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+      };
+  faq?:
+    | T
+    | {
+        label?: T;
+        title?: T;
+        paragraphs?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        items?:
+          | T
+          | {
+              question?: T;
+              answer?: T;
+              id?: T;
+            };
+      };
+  cta?:
+    | T
+    | {
+        label?: T;
+        title?: T;
+        titleHighlight?: T;
+        paragraphs?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        topic?: T;
+        topics?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        company?: T;
+        website?: T;
+        goal?:
+          | T
+          | {
+              label?: T;
+              options?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+            };
+        hidePhone?: T;
+        name?: T;
+        message?: T;
+        submit?: T;
+      };
+  closing?:
+    | T
+    | {
+        label?: T;
+        title?: T;
+        paragraphs?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        tagline?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-mcp-api-keys_select".
  */
 export interface PayloadMcpApiKeysSelect<T extends boolean = true> {
@@ -1060,6 +1506,13 @@ export interface PayloadMcpApiKeysSelect<T extends boolean = true> {
         create?: T;
         update?: T;
         delete?: T;
+      };
+  services?:
+    | T
+    | {
+        find?: T;
+        create?: T;
+        update?: T;
       };
   teamMembers?:
     | T
@@ -1088,6 +1541,7 @@ export interface PayloadMcpApiKeysSelect<T extends boolean = true> {
     | T
     | {
         pigmentoSetChaptersLocale?: T;
+        pigmentoSetServiceLocale?: T;
         pigmentoUploadMedia?: T;
       };
   'payload-mcp-resource'?:
