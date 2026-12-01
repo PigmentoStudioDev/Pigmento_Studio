@@ -355,6 +355,12 @@ $header-block-size: spacing.$spacing-10;
 /// Aire de la placa de la cabecera contra el borde de la ventana, arriba y a los lados.
 $header-inset: spacing.$spacing-06;
 
+/// Aire ENTRE secciones. Escala con el ancho como en las referencias (9-15vw entre
+/// secciones, 130-215px a 1440; docs: sistema-referencias R5-R7): un valor fijo en px
+/// se lee holgado en un portatil y apretado en un monitor grande. 10vw, con suelo en
+/// spacing-12 (96) y techo en spacing-13 (160): 144 a 1440 y 160 desde 1600.
+$section-space: clamp(#{spacing.$spacing-12}, 10vw, #{spacing.$spacing-13});
+
 /// Lo que el primer contenido de una pagina deja libre bajo la cabecera flotante: el
 /// aire de arriba, la placa y, debajo, el DOBLE de ese aire (24 : 64 : 48). Antes se
 /// sumaba solo el alto de la placa y el contenido quedaba a 8px de ella, que no

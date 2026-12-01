@@ -3,6 +3,8 @@
 // literal 'IBM Plex Sans' que next/font no registra.
 @use '../../../styles/carbon-config';
 
+@use '../../../styles/column';
+
 @use '../../../styles/candy';
 @use '../../../styles/highlight';
 @use '../../../styles/type' as brandtype;
@@ -42,6 +44,8 @@ $underline-offset: 0.1em;
 // vertical siga siendo visible — que hace falta, porque las piezas suben por encima
 // del texto.
 .root {
+  @include column.text-column(margin-inline);
+
   position: relative;
   // Contexto propio para que las piezas puedan ir por DEBAJO de la frase sin caerse
   // detras de la pagina.

@@ -3,10 +3,15 @@
 // literal 'IBM Plex Sans' que next/font no registra.
 @use '../../../styles/carbon-config';
 
+@use '../../../styles/column';
+
 @use '@carbon/react/scss/breakpoint';
 @use '@carbon/react/scss/spacing';
 
 .root {
+  // La columna del sitio: la seccion es `strip` y el texto entra donde el de todas.
+  @include column.text-column(margin-inline);
+
   display: flex;
   flex-direction: column;
   gap: spacing.$spacing-07;

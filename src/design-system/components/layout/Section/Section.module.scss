@@ -76,7 +76,7 @@
 }
 
 .spacingLoose {
-  padding-block: spacing.$spacing-11;
+  padding-block: brand.$section-space;
 }
 
 // Despues de los de arriba a proposito: misma especificidad, y el orden es lo que
@@ -94,7 +94,7 @@
 }
 
 .spacingStartLoose {
-  padding-block-start: spacing.$spacing-11;
+  padding-block-start: brand.$section-space;
 }
 
 .spacingEndNone {
@@ -110,7 +110,7 @@
 }
 
 .spacingEndLoose {
-  padding-block-end: spacing.$spacing-11;
+  padding-block-end: brand.$section-space;
 }
 
 // El color del tema se queda; solo se quita la capa de ruido. Detras de .root por

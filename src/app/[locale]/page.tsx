@@ -113,7 +113,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
           y los servicios: primero que hacemos, y el trabajo dos
           bloques mas abajo. Las cifras que colgaban de ella se fueron a /nosotros
           (reunion con Pigmento, 2026-10-22): son del estudio, no de la oferta. */}
-      <Section spacing="loose" width="wide">
+      <Section spacing="loose" width="strip">
         <Manifesto {...getManifesto(t, pieces)} />
       </Section>
 
@@ -136,9 +136,8 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
           reserva ahora para lo unico que lo necesita de verdad: ser FONDO de unas
           tarjetas blancas. */}
       <Section
-        width="wide"
+        width="strip"
         spacing="loose"
-        spacingEnd="default"
         labelledBy={SERVICES_TITLE_ID}
       >
         <Services {...getServices(tServices)} titleId={SERVICES_TITLE_ID} />

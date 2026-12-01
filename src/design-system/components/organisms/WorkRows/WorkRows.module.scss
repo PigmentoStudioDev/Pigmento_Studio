@@ -1,5 +1,7 @@
 @use '../../../styles/carbon-config';
 
+@use '../../../styles/column';
+
 @use '../../../styles/brand' as brand;
 @use '../../../styles/type' as brandtype;
 @use '@carbon/react/scss/breakpoint';
@@ -13,9 +15,10 @@ $piece-gap: spacing.$spacing-03;
 // El aire lateral lo pone el organismo: la seccion va a sangre (`full`). Al margen se
 // le descuenta el hueco del marco, que ya separa el titular de la primera fila.
 .header {
+  @include column.text-column(margin-inline);
+
   position: relative;
   margin-block-end: spacing.$spacing-09 - $piece-gap;
-  padding-inline: spacing.$spacing-06;
 }
 
 // En la linea del titular, al otro extremo: el titulo dice que es y el boton lleva al
@@ -24,7 +27,7 @@ $piece-gap: spacing.$spacing-03;
 .cta {
   position: absolute;
   inset-block-start: 0;
-  inset-inline-end: spacing.$spacing-06;
+  inset-inline-end: 0;
 
   @include breakpoint.breakpoint-down('md') {
     position: static;

@@ -1,5 +1,7 @@
 @use '../../../styles/carbon-config';
 
+@use '../../../styles/column';
+
 @use '../../../styles/a11y';
 @use '../../../styles/brand' as brand;
 @use '@carbon/react/scss/breakpoint';
@@ -37,8 +39,9 @@ $card-block-size-compact: 25rem;
 // ventana a proposito —esta en una seccion `full`— y la cabecera tiene que alinear
 // con el texto del resto de la pagina, no con las tarjetas.
 .header {
+  @include column.text-column(margin-inline);
+
   margin-block-end: spacing.$spacing-09;
-  padding-inline: spacing.$spacing-06;
 }
 
 .people {
