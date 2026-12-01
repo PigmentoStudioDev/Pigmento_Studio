@@ -152,7 +152,9 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/traba
       ) : null}
 
       {next ? (
-        <Section width="strip" labelledBy="siguiente-proyecto">
+        // El cierre de la ficha, en la misma strip oscura que cierra las demas paginas
+        // (la llamada final): separa el caso que acaba del que sigue sin otro filete.
+        <Section width="strip" spacing="loose" theme={{ light: "dark", dark: "dark" }} labelledBy="siguiente-proyecto">
           <ProjectNext
             overline={t("next")}
             title={next.title}

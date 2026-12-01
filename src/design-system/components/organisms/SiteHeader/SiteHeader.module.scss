@@ -96,7 +96,7 @@ $hidden-scale: 0.95;
   margin-inline: auto;
   max-inline-size: brand.$header-compact-inline-size;
   color: theme.$text-primary;
-  margin-block-start: spacing.$spacing-06;
+  margin-block-start: brand.$header-inset;
   // `max-inline-size` cierra en base y con la curva de salida; abre en una y media
   // desde `.isOpen`. `transform` y `scale` no entran en el reparto: son el gesto de
   // esconderse al bajar, que no es abrir ni cerrar nada.

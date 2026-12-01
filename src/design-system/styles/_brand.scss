@@ -352,6 +352,16 @@ $container-mega: 112.5rem;
 // a ojo cada vez.
 $header-block-size: spacing.$spacing-10;
 
+/// Aire de la placa de la cabecera contra el borde de la ventana, arriba y a los lados.
+$header-inset: spacing.$spacing-06;
+
+/// Lo que el primer contenido de una pagina deja libre bajo la cabecera flotante: el
+/// aire de arriba, la placa y, debajo, el DOBLE de ese aire (24 : 64 : 48). Antes se
+/// sumaba solo el alto de la placa y el contenido quedaba a 8px de ella, que no
+/// guarda relacion con nada de lo que tiene alrededor. Se usa como
+/// `calc(var(--pg-topbar-offset) + #{$header-clearance})`.
+$header-clearance: $header-inset + $header-block-size + $header-inset * 2;
+
 /// Alto de la barra de promos. Fina a proposito: es un aviso, no una seccion, y en
 /// movil cada pixel fijo arriba es uno menos para la pagina.
 $topbar-block-size: spacing.$spacing-07;

@@ -16,7 +16,7 @@
   display: flex;
   flex-direction: column;
   gap: spacing.$spacing-07;
-  padding-block-start: calc(brand.$header-block-size + var(--pg-topbar-offset) + spacing.$spacing-07);
+  padding-block-start: calc(var(--pg-topbar-offset) + #{brand.$header-clearance});
 }
 
 .top {
