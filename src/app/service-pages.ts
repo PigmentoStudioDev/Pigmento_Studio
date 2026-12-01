@@ -76,9 +76,6 @@ export const SERVICE_ANCHORS = { offer: "servicios", contact: "contacto" } as co
 
 const joinParagraphs = (paragraphs: string[] = []) => paragraphs.join("\n\n");
 
-export function getServiceContent(raw: (key: string) => unknown, key: ServiceKey): ServicePageContent {
-  return raw(key) as ServicePageContent;
-}
 
 export function getServiceIntro(content: ServicePageContent): ServiceStatementProps | null {
   if (!content.intro) return null;
@@ -174,7 +171,3 @@ export function getServiceForm(
   };
 }
 
-// HACK: sin documento en el CMS la pagina sale de los mensajes. Quitar `servicePages` de messages/*.json cuando las cuatro disciplinas tengan documento publicado en produccion.
-export function resolveServiceContent(cms: ServicePageContent | null, messages: ServicePageContent): ServicePageContent {
-  return cms ?? messages;
-}
