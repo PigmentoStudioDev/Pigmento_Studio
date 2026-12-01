@@ -191,7 +191,8 @@ export async function setChaptersLocale(args: SetChaptersArgs, req: PayloadReque
     await req.payload.update({
       collection: 'projects',
       id: doc.id,
-      data: { chapters: merged.chapters },
+      // `draft: false` solo dice donde guardar; sin `_status` un caso nacido borrador sigue borrador.
+      data: { chapters: merged.chapters, _status: draft ? 'draft' : 'published' },
       locale: args.locale,
       draft,
       depth: 0,

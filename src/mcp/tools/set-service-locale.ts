@@ -278,7 +278,8 @@ export async function setServiceLocale(args: SetServiceArgs, req: PayloadRequest
     await req.payload.update({
       collection: 'services',
       id: doc.id,
-      data: tree as Record<string, unknown>,
+      // `draft: false` solo dice donde guardar; sin `_status` un documento nacido borrador sigue borrador.
+      data: { ...(tree as Record<string, unknown>), _status: draft ? 'draft' : 'published' },
       locale: args.locale,
       draft,
       depth: 0,
