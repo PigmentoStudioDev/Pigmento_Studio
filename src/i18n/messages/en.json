@@ -327,45 +327,7 @@
       "title": "What they say",
       "titleHighlight": "they say",
       "label": "Clients",
-      "intro": "Clients who have been through this, in their own words.",
-      "items": {
-        "first": {
-          "quote": "We came in with a logo and a folder of loose photos. We left with a brand the sales team can use without asking us anything.",
-          "author": "Name Surname",
-          "role": "Role",
-          "company": "Company"
-        },
-        "second": {
-          "quote": "What I value most is that they said no to two of our ideas, and they were right about both.",
-          "author": "Name Surname",
-          "role": "Role",
-          "company": "Company"
-        },
-        "third": {
-          "quote": "The new site has been live six months and we have not had to ask for a single layout change.",
-          "author": "Name Surname",
-          "role": "Role",
-          "company": "Company"
-        },
-        "fourth": {
-          "quote": "They delivered on the date they gave us in the first meeting. That had never happened to me with a design vendor.",
-          "author": "Name Surname",
-          "role": "Role",
-          "company": "Company"
-        },
-        "fifth": {
-          "quote": "We came back with the second project before the first one was finished.",
-          "author": "Name Surname",
-          "role": "Role",
-          "company": "Company"
-        },
-        "sixth": {
-          "quote": "They understood the business on the first call. Everything after that was about how, not what.",
-          "author": "Name Surname",
-          "role": "Role",
-          "company": "Company"
-        }
-      }
+      "intro": "Clients who have been through this, in their own words."
     },
     "difference": {
       "title": "The difference",
