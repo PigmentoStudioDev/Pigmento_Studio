@@ -277,24 +277,19 @@
     "figures": {
       "items": {
         "projects": {
-          "value": "120",
-          "label": "Projects delivered",
-          "context": "Identities, sites, motion pieces and campaigns."
+          "value": "550+",
+          "label": "Projects completed",
+          "context": "Identities, packaging, websites, motion pieces and campaigns."
+        },
+        "countries": {
+          "value": "9",
+          "label": "Countries",
+          "context": "Brands from different cities and countries, with projects run remotely."
         },
         "years": {
-          "value": "11",
-          "label": "Years as a studio",
-          "context": "The same small team since the first project."
-        },
-        "industries": {
-          "value": "14",
-          "label": "Industries",
-          "context": "From food and retail to software and financial services."
-        },
-        "repeat": {
-          "value": "70%",
-          "label": "Clients who come back",
-          "context": "Seven in ten return with a second project."
+          "value": "11+",
+          "label": "Years of practice",
+          "context": "More than eleven years bringing together branding, digital design, motion and marketing."
         }
       }
     },
@@ -433,14 +428,6 @@
     "clients": {
       "title": "Brands",
       "description": "Brands we work with."
-    }
-  },
-  "pending": {
-    "action": "Back to the home page",
-    "instagram": "Message us on Instagram",
-    "contact": {
-      "title": "Contact",
-      "intro": "The form is not in place yet. In the meantime, message us on Instagram and we answer there."
     }
   },
   "proposal": {
@@ -1576,5 +1563,12 @@
     "awards": "Recognition",
     "live": "Visit the site",
     "next": "Next project"
+  },
+  "contact": {
+    "metaTitle": "Contact",
+    "label": "What’s next?",
+    "title": "Something great starts with a conversation.",
+    "titleHighlight": "a conversation",
+    "intro": "Have an idea, a project or a brand ready to evolve? We’d love to hear about it."
   }
 }

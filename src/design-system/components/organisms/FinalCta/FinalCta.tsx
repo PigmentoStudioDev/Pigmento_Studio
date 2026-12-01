@@ -1,7 +1,7 @@
 import type { CycledCandyFamily } from "../../../theme/candy";
 import { themeAttributes, type ThemeAssignment } from "../../../theme/zone";
 import { ContactForm, type ContactFormProps } from "../../molecules/ContactForm/ContactForm";
-import { StripHeader } from "../../molecules/StripHeader/StripHeader";
+import { StripHeader, type StripHeaderProps } from "../../molecules/StripHeader/StripHeader";
 import { PaperSurface } from "../../layout/PaperSurface/PaperSurface";
 import { ScrollReveal } from "../../layout/ScrollReveal/ScrollReveal";
 import styles from "./FinalCta.module.scss";
@@ -58,6 +58,8 @@ export interface FinalCtaProps {
   family?: CycledCandyFamily;
   /** La familia del resalte cuando la placa no lleva `family` (que ya la pone). */
   highlightFamily?: CycledCandyFamily;
+  /** 1 cuando la llamada es la pagina entera (/contacto) y no el cierre de otra. */
+  titleLevel?: StripHeaderProps["titleLevel"];
 }
 
 /** Destaca en los dos modos: oscura sobre la pagina clara, clara sobre la oscura. */
@@ -77,7 +79,7 @@ const FAMILY_CLASS: Record<CycledCandyFamily, string> = {
   lime: styles.familyLime,
 };
 
-export function FinalCta({ label, title, intro, titleHighlight, titleId, form, onSubmit, family, highlightFamily }: FinalCtaProps) {
+export function FinalCta({ label, title, intro, titleHighlight, titleId, form, onSubmit, family, highlightFamily, titleLevel }: FinalCtaProps) {
   return (
     // La placa publica su asignacion y la hoja global la aplica bajo el modo del
     // documento. Es el mismo contrato que usa la cabecera para adoptar el tema de lo
@@ -98,6 +100,7 @@ export function FinalCta({ label, title, intro, titleHighlight, titleId, form, o
         intro={intro}
         highlightFamily={family ?? highlightFamily}
         highlightOnScroll
+        titleLevel={titleLevel}
       />
 
       {/* El formulario llega como CAJA: partirlo por lineas desmontaria los campos. Ocupa
