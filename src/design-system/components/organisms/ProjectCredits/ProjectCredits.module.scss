@@ -3,12 +3,16 @@
 // literal 'IBM Plex Sans' que next/font no registra.
 @use '../../../styles/carbon-config';
 
+@use '../../../styles/column';
+
 @use '../../../styles/type' as brandtype;
 @use '@carbon/react/scss/breakpoint';
 @use '@carbon/react/scss/spacing';
 @use '@carbon/react/scss/theme';
 
 .root {
+  @include column.text-column;
+
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: spacing.$spacing-09;

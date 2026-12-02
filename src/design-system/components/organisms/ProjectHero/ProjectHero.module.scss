@@ -5,6 +5,7 @@
 
 @use '../../../styles/brand' as brand;
 @use '../../../styles/candy';
+@use '../../../styles/column';
 @use '../../../styles/type' as brandtype;
 @use '@carbon/react/scss/breakpoint';
 @use '@carbon/react/scss/spacing';
@@ -13,6 +14,8 @@
 // El aire de arriba descuenta la cabecera fija y la tira de avisos, como el hero de la
 // home: sin el, el rotulo y la vuelta al trabajo quedaban debajo de la barra.
 .root {
+  @include column.text-column;
+
   display: flex;
   flex-direction: column;
   gap: spacing.$spacing-07;

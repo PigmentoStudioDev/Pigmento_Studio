@@ -1,5 +1,7 @@
 @use '../../../styles/carbon-config';
 
+@use '../../../styles/column';
+
 @use '../../../styles/brand' as brand;
 @use '../../../styles/type' as brandtype;
 @use '@carbon/react/scss/breakpoint';
@@ -14,7 +16,7 @@ $cards-per-view: 1;
   display: flex;
   flex-direction: column;
   gap: spacing.$spacing-06;
-  padding-inline: spacing.$spacing-06;
+  @include column.text-column;
 }
 
 // Debajo de las tarjetas, en los extremos y con ancho tope: en pantallas grandes las

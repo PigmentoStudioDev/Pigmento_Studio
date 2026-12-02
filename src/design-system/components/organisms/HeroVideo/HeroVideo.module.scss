@@ -1,5 +1,7 @@
 @use '../../../styles/carbon-config';
 
+@use '../../../styles/column';
+
 @use '../../../styles/brand' as brand;
 @use '@carbon/react/scss/spacing';
 
@@ -17,7 +19,8 @@
   overflow: clip;
   block-size: 50svh;
   max-block-size: 50vh;
-  padding: spacing.$spacing-09;
+  padding-block: spacing.$spacing-09;
+  @include column.text-column;
 }
 
 // El video, al fondo. Sin z-index propio: es el primer hijo posicionado, asi que

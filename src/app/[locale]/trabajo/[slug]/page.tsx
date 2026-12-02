@@ -88,7 +88,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/traba
 
   return (
     <main id="main">
-      <Section width="wide" spacingStart="none" labelledBy="proyecto">
+      <Section width="strip" spacingStart="none" labelledBy="proyecto">
         <ProjectHero
           titleId="proyecto"
           title={project.title}
@@ -115,13 +115,13 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/traba
       ))}
 
       {projectCase.results.length > 0 ? (
-        <Section width="wide" labelledBy="resultados">
+        <Section width="strip" labelledBy="resultados">
           <Figures titleId="resultados" title={t("results")} figures={projectCase.results} />
         </Section>
       ) : null}
 
       {projectCase.quote ? (
-        <Section width="wide">
+        <Section width="strip">
           <ProjectQuote {...projectCase.quote} />
         </Section>
       ) : null}
@@ -139,7 +139,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/traba
       ) : null}
 
       {hasCredits ? (
-        <Section width="wide" labelledBy="creditos">
+        <Section width="strip" labelledBy="creditos">
           <ProjectCredits
             titleId="creditos"
             title={t("credits")}

@@ -125,7 +125,7 @@ export async function ServicePage({ locale, service }: { locale: string; service
       ) : null}
 
       {intro ? (
-        <Section width="strip" spacing="loose">
+        <Section width="strip" spacing="loose" spacingStart={video ? undefined : "clearance"}>
           <ServiceStatement {...intro} />
         </Section>
       ) : null}

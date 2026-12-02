@@ -1,21 +1,24 @@
 @use '../../../styles/carbon-config';
 
+@use '../../../styles/column';
+
 @use '../../../styles/brand' as brand;
 @use '../../../styles/type' as brandtype;
 @use '@carbon/react/scss/spacing';
 @use '@carbon/react/scss/theme';
 
-// Arriba del portafolio, bajo la cabecera fija: el espacio de arriba es el que antes
-// ponia cada vista.
+// Arriba del portafolio, bajo la cabecera fija: el primer contenido de la pagina
+// deja el mismo aire que el hero de cualquier otra.
 .root {
+  @include column.text-column;
+
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   // El conjunto a la derecha, como la referencia lo pone junto a la cabecera.
   justify-content: flex-end;
   gap: spacing.$spacing-04;
-  padding-block: 15svh spacing.$spacing-05;
-  padding-inline: spacing.$spacing-05;
+  padding-block: calc(var(--pg-topbar-offset) + #{brand.$header-clearance}) spacing.$spacing-05;
 }
 
 // La bandeja, con el rol invertido —oscura sobre claro y clara sobre oscuro—: lo que la

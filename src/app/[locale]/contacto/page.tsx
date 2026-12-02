@@ -43,7 +43,13 @@ export default async function Contacto({ params }: PageProps<"/[locale]/contacto
 
   return (
     <main id="main">
-      <Section width="strip" spacing="loose" theme={{ light: "dark", dark: "dark" }} labelledBy={TITLE_ID}>
+      <Section
+        width="strip"
+        spacing="loose"
+        spacingStart="clearance"
+        theme={{ light: "dark", dark: "dark" }}
+        labelledBy={TITLE_ID}
+      >
         <FinalCta
           {...cta}
           label={t("label")}

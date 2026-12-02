@@ -97,6 +97,12 @@
   padding-block-start: brand.$section-space;
 }
 
+// La primera seccion de una pagina queda bajo la cabecera flotante: su titular empieza
+// en el aire de la cabecera, no en el ritmo de entre secciones.
+.spacingStartClearance {
+  padding-block-start: calc(var(--pg-topbar-offset) + #{brand.$header-clearance});
+}
+
 .spacingEndNone {
   padding-block-end: 0;
 }

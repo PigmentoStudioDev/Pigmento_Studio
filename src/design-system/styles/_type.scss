@@ -65,7 +65,10 @@ $-styles: (
   //
   // El peso 500 va EN el estilo y no en quien lo usa: es un titular de cartel, y es
   // lo que lo distingue del display de contenedor. Sin caja alta desde 2026-09-24.
-  'display-bleed': (size: 10.5vw, height: 0.9, tracking: -0.05em, weight: 500),
+  // El tope en cqi es el ancho de la columna que la contiene (ver SiteFooter), que deja
+  // de crecer a 1920: por encima de ahi la linea sigue a 10.5vw y se sale por la derecha.
+  // Sin contenedor, cqi cae a svw y el tope no muerde.
+  'display-bleed': (size: min(10.5vw, 14.4cqi), height: 0.9, tracking: -0.05em, weight: 500),
 
   // Una PALABRA que no cabe en la ventana y la cruza con el scroll: el titular del
   // Showcase de locomotive (scroll.locomotive.ca), medido de su hoja. La mitad del

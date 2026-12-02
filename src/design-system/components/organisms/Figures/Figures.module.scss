@@ -3,6 +3,8 @@
 // literal 'IBM Plex Sans' que next/font no registra.
 @use '../../../styles/carbon-config';
 
+@use '../../../styles/column';
+
 @use '../../../styles/candy';
 @use '../../../styles/type' as brandtype;
 @use '@carbon/react/scss/spacing';
@@ -20,6 +22,8 @@ $figure-min-inline-size: 15rem;
 // El aire de arriba SI es suyo, y es la excepcion: separa a dos hermanos dentro de una
 // misma seccion, y eso no lo puede poner el contenedor, que solo conoce sus bordes.
 .root {
+  @include column.text-column;
+
   margin-block-start: spacing.$spacing-10;
 }
 

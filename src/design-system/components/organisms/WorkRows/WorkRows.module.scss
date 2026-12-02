@@ -162,14 +162,14 @@ $piece-gap: spacing.$spacing-03;
 }
 
 // Fijo desde el titular: el bloque entero se queda y las dos filas reparten lo que el
-// titular deja libre. El aire de arriba descuenta la barra de promos y la cabecera,
-// que son fijas y taparian el titulo al volver a subir.
+// titular deja libre. El aire de arriba es el de la cabecera (la misma medida que el hero
+// de cualquier pagina): la barra de promos y la cabecera son fijas y taparian el titulo.
 .root[data-rows-motion] .frame {
   position: sticky;
   inset-block-start: 0;
   box-sizing: border-box;
   block-size: 100svh;
-  padding-block: calc(var(--pg-topbar-offset) + #{brand.$header-block-size} + #{spacing.$spacing-05}) $piece-gap;
+  padding-block: calc(var(--pg-topbar-offset) + #{brand.$header-clearance}) $piece-gap;
   overflow: clip;
 }
 

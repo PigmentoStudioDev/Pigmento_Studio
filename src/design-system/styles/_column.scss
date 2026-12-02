@@ -21,13 +21,15 @@ $plate-padding-compact: spacing.$spacing-06;
   }
 }
 
+/// Medida de la columna, publicada una vez en `:root` (`--pg-column-inset`, en _app.scss)
+/// y no repetida en cada modulo: el calc con el techo de 1920 y su media query pesaban
+/// ~4kb de CSS por cada organismo que la incluia, y el presupuesto de CSS lo mide.
+$column-inset-desktop: calc(max(0px, (100% - #{brand.$container-full}) / 2) + #{$plate-margin} + #{$plate-padding});
+$column-inset-compact: calc(#{$plate-margin} + #{$plate-padding-compact});
+
 /// Lleva a la columna de las placas, con el mismo techo que una Section `strip`.
 /// `padding-inline` cuando el fondo va a sangre (el pie); `margin-inline` cuando el
 /// borde o el filete tambien tienen que quedarse en la columna.
 @mixin text-column($property: padding-inline) {
-  #{$property}: calc(max(0px, (100% - #{brand.$container-full}) / 2) + #{$plate-margin} + #{$plate-padding});
-
-  @include breakpoint.breakpoint-down('lg') {
-    #{$property}: calc(#{$plate-margin} + #{$plate-padding-compact});
-  }
+  #{$property}: var(--pg-column-inset);
 }

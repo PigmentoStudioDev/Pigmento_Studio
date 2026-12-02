@@ -26,6 +26,9 @@ $icon-inline-size: 0.74em;
 .root {
   // Fondo a sangre, contenido en la columna de texto de la llamada final que tiene encima.
   @include column.text-column;
+
+  // La linea del titular mide en cqi de este pie (ver `display-bleed` en _type.scss).
+  container-type: inline-size;
   background-color: theme.$background;
   color: theme.$text-primary;
 

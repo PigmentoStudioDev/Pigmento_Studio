@@ -45,7 +45,7 @@ export interface SectionProps {
    * trae su propio aire superior —el que se queda fijo y descuenta la cabecera—: con
    * los dos sumados, el titular quedaba flotando lejos del bloque de encima.
    */
-  spacingStart?: SectionSpacing;
+  spacingStart?: SectionSpacing | "clearance";
   /**
    * El aire de ABAJO cuando no es el de `spacing`. Para el organismo cuyo contenido ya
    * termina en su propio aire, como la corona de tarjetas bajo sus controles.
@@ -80,11 +80,12 @@ const SPACING: Record<SectionSpacing, string> = {
   loose: styles.spacingLoose,
 };
 
-const SPACING_START: Record<SectionSpacing, string> = {
+const SPACING_START: Record<SectionSpacing | "clearance", string> = {
   none: styles.spacingStartNone,
   compact: styles.spacingStartCompact,
   default: styles.spacingStartDefault,
   loose: styles.spacingStartLoose,
+  clearance: styles.spacingStartClearance,
 };
 
 const SPACING_END: Record<SectionSpacing, string> = {

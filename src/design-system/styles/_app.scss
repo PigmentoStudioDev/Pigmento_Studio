@@ -6,7 +6,9 @@
 // algo fuera de preview/, va en este archivo.
 
 @use './brand' as brand;
+@use './column';
 @use './candy';
+@use '@carbon/react/scss/breakpoint';
 @use '@carbon/react/scss/spacing';
 @use '@carbon/react/scss/type';
 @use '@carbon/react/scss/theme';
@@ -47,6 +49,16 @@
   --pg-ease-follow: #{brand.$ease-follow};
   --pg-ease-exit: #{brand.$ease-exit};
   --pg-ease-reveal: #{brand.$ease-reveal};
+
+  // La columna de texto del sitio (ver _column.scss): una medida para todos los
+  // organismos, que la leen con var() en vez de repetir el calc.
+  --pg-column-inset: #{column.$column-inset-desktop};
+}
+
+@include breakpoint.breakpoint-down('lg') {
+  :root {
+    --pg-column-inset: #{column.$column-inset-compact};
+  }
 }
 
 // Con el cursor propio a la vista, el del sistema se esconde. Lo marca useCustomCursor
