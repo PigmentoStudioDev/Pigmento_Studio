@@ -22,6 +22,12 @@ $centered-measure: 60ch;
   border-block-start: 1px solid theme.$border-subtle;
 }
 
+// La entradilla siempre en la derecha, haya rotulo o no: sin el, caia a la izquierda
+// y esa cabecera era la unica con el texto en otra columna.
+.band > :last-child {
+  grid-column: -2 / -1;
+}
+
 .label {
   @include brandtype.style('label');
 

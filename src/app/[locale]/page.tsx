@@ -123,7 +123,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
           contenedor de 1920 dejarian de leerse como algo que pasa por delante. Sin
           tema asignado: sigue al modo del sitio, como el resto de strips. */}
       <Section width="full" spacing="loose" labelledBy={WORK_TITLE_ID}>
-        <WorkRows {...getWork(tWork, projects)} titleId={WORK_TITLE_ID} highlightFamily="periwinkle" />
+        <WorkRows {...getWork(tWork, projects)} titleId={WORK_TITLE_ID} highlightFamily="pink" />
       </Section>
 
       {/* ACTO III — la oferta y como se trabaja. Empieza aqui: quien acaba de ver las
@@ -212,7 +212,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         theme={{ light: "dark", dark: "dark" }}
         labelledBy={CTA_TITLE_ID}
       >
-        <FinalCta {...getFinalCta(tCta, locale)} titleId={CTA_TITLE_ID} highlightFamily="tangerine" onSubmit={sendContact} />
+        <FinalCta {...getFinalCta(tCta, locale)} titleId={CTA_TITLE_ID} highlightFamily="pink" onSubmit={sendContact} />
       </Section>
 
     </main>

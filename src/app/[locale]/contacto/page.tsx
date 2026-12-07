@@ -52,7 +52,7 @@ export default async function Contacto({ params }: PageProps<"/[locale]/contacto
           intro={t("intro")}
           titleId={TITLE_ID}
           titleLevel={1}
-          highlightFamily="tangerine"
+          highlightFamily="pink"
           onSubmit={sendContact}
         />
       </Section>

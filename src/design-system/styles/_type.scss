@@ -88,7 +88,7 @@ $-styles: (
   // Fluidas las dos cimas y fijas las tallas de lectura, que es la linea correcta:
   // un cuerpo de texto que escala con la ventana cambia de medida de lectura en cada
   // pantalla, y la medida de lectura es lo unico que no deberia moverse.
-  'heading': (size: clamp(2rem, 5.6vw, 5.25rem), height: 1, tracking: -0.03em, weight: 400),
+  'heading': (size: clamp(2rem, 0.979rem + 4.19vw, 4.75rem), height: 1, tracking: -0.03em, weight: 400),
 
   // Una DECLARACION: frase de varias lineas, no rotulo. Entre la entradilla y
   // 'heading' quedaba x2.7 sin nada, y una frase de cuatro lineas a 84px no cabe en un
@@ -117,6 +117,11 @@ $-styles: (
   // contra la ventana, con la misma TRAMPA (declarar `container-type: inline-size`). La
   // tarjeta del menu usaba 'heading', que a 1440 de ventana daba 80px dentro de una
   // columna de 380 y partia "Ultimo caso publicado" en tres lineas de cartel.
+  // El nombre de una tarjeta a sangre de pagina (servicios, valores): un escalon por
+  // encima de la entradilla. Antes usaba 'lead' y empataba con ella, el testimonio y
+  // los campos del formulario a 30px.
+  'subtitle': (size: clamp(1.5rem, 1.314rem + 0.762vw, 2rem), height: 1.1, tracking: -0.02em, weight: 400),
+
   'card-title': (size: clamp(1.5rem, 9cqi, 2.5rem), height: 1.05, tracking: -0.025em, weight: 400),
 
   // El cuerpo grande que acompana a un display. No es texto corrido y por eso su
@@ -125,7 +130,7 @@ $-styles: (
   //
   // Fluida de 22 (390) a 30 (1024): fija en 30, en movil quedaba a 2px del titular
   // (32) y la jerarquia desaparecia. zapiensdesign.com baja su display a 0.6.
-  'lead': (size: clamp(1.375rem, 1.07rem + 1.26vw, 1.875rem), height: 1.1, tracking: -0.02em, weight: 400),
+  'lead': (size: clamp(1.25rem, 1.157rem + 0.381vw, 1.5rem), height: 1.25, tracking: -0.02em, weight: 400),
 
   // El unico de la escala pensado para LEER seguido, y el unico con interlineado de
   // lectura. Todo lo demas se mira antes de leerse.
@@ -143,7 +148,7 @@ $-styles: (
   //
   // En movil baja a 18 y no a 16, por lo mismo: sigue un escalon por encima del
   // cuerpo de interfaz, y un escalon por debajo de la entradilla movil (22).
-  'body': (size: clamp(1.125rem, 1.05rem + 0.32vw, 1.25rem), height: 1.5, tracking: -0.01em, weight: 400),
+  'body': (size: clamp(1rem, 0.954rem + 0.19vw, 1.125rem), height: 1.5, tracking: -0.01em, weight: 400),
 
   // El nombre de un proyecto DENTRO de su imagen en el indice de trabajo: mas grande que
   // 'body' porque es lo unico que dice la pieza, y sin tracking porque sobre foto el
@@ -166,7 +171,14 @@ $-styles: (
   'case-title': (size: 2.5rem, height: 1.2, tracking: -0.01em, weight: 400),
   'case-body': (size: 0.875rem, height: 1.2857, tracking: -0.01em, weight: 400),
 
-  // El metadato: chip de seccion, distintivo, contador.
+  // Escala del 2026-12-07, cuarta justa (1.333) sobre un cuerpo de 18 en escritorio y
+  // 16 en movil, interpolada de 390 a 1440: 76 / 32 / 24 / 18 / 14. Antes eran nueve
+  // tamanos sueltos (81, 30, 24, 20, 18, 16, 13) y la home se leia como varios sitios.
+  // La referencia es zapiensdesign.com: pocos tamanos, la jerarquia la hace el color.
+  //
+  // El metadato: chip de seccion, distintivo, contador. En la sans desde la escala
+  // nueva; lo de abajo es la razon que tuvo la mono.
+  //
   //
   // La familia es lo que hace el trabajo, no el tamano. Contra un cuerpo de 16 la
   // diferencia de tamano es de solo x1.23 — indistinguible por si sola — pero en
@@ -176,7 +188,7 @@ $-styles: (
   // En caja baja desde 2026-09-24, decision de Karen: ninguna caja alta en el sitio,
   // y el gate de type-contract lo vigila. El tracking positivo existia para separar
   // mayusculas, asi que vuelve a cero, como en los controles.
-  'label': (size: 0.8125rem, height: 1, tracking: 0, weight: 500, family: 'mono'),
+  'label': (size: 0.875rem, height: 1.2, tracking: -0.01em, weight: 400),
 
   // Etiquetas de control — boton, conmutador de menu. En la sans desde 2026-12-07
   // (unificacion con zapiensdesign.com): la mono en una pastilla se leia como otro
@@ -199,9 +211,9 @@ $-styles: (
   //
   // El interlineado 1 es de los tres, y no es cosmetico: es la caja de 1em que
   // roll.surface() da por supuesta para calcular el recorte.
-  'control-s': (size: 1rem, height: 1, tracking: 0, weight: 500),
-  'control-m': (size: 1.125rem, height: 1, tracking: 0, weight: 500),
-  'control-l': (size: 1.25rem, height: 1, tracking: 0, weight: 500)
+  'control-s': (size: 0.875rem, height: 1, tracking: 0, weight: 500),
+  'control-m': (size: 1rem, height: 1, tracking: 0, weight: 500),
+  'control-l': (size: 1.125rem, height: 1, tracking: 0, weight: 500)
 );
 
 /// Aplica un estilo de la escala de marca.

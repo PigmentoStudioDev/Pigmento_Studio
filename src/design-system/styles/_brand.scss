@@ -399,9 +399,9 @@ $control-icon-size: spacing.$spacing-06;
 /// Son literales, y viven aqui porque aqui es donde un literal es la definicion:
 /// repiten a proposito los tamanos de 'control-s|m|l' de la escala de tipo. Esa
 /// igualdad ES el contrato — si un dia se mueve un cuerpo, se mueve su pareja.
-$control-inline-s: 1rem;
-$control-inline-m: 1.125rem;
-$control-inline-l: 1.25rem;
+$control-inline-s: 0.875rem;
+$control-inline-m: 1rem;
+$control-inline-l: 1.125rem;
 
 /// Pildora EXACTA de un control de tamano medio, derivada de su alto igual que
 /// $radius-header lo esta del de la barra.
