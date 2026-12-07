@@ -99,7 +99,7 @@ export function WorkRows({
             {/* Arriba y no al final de las filas: el bloque entero se queda fijo mientras
                 pasan, y un boton al final solo se veria cuando ya se ha terminado. */}
             <div className={styles.cta}>
-              <Button href={ctaHref} size="lg" icon="arrow-up-right">
+              <Button href={ctaHref} size="lg" icon="arrow">
                 {ctaLabel}
               </Button>
             </div>

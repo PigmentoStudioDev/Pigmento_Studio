@@ -14,10 +14,11 @@
 
   display: inline-flex;
   align-items: center;
-  padding-inline: spacing.$spacing-02;
-  // Pildora, como el resto de controles y etiquetas: a 2px se leia como una caja
-  // cuadrada junto a los botones.
-  border-radius: brand.$radius-full;
+  // La misma pastilla que SectionChip: eran dos pastillas de 13 y 32px de alto con el
+  // mismo texto mono dentro, y se leian como dos sistemas.
+  block-size: brand.$chip-block-size;
+  padding-inline: spacing.$spacing-04;
+  border-radius: brand.$radius-chip;
   white-space: nowrap;
 }
 

@@ -56,7 +56,7 @@ export function ProjectCredits({ titleId, title, credits, awardsTitle, awards, l
         ) : null}
         {live ? (
           <div className={styles.live}>
-            <Button href={live.href} emphasis="primary" icon="arrow">
+            <Button href={live.href} emphasis="primary" size="lg" icon="arrow-up-right">
               {live.label}
             </Button>
           </div>
