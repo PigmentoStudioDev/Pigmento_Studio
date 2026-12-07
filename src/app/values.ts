@@ -14,7 +14,10 @@ const KEYS = ["direct", "tested", "sameTable", "criteria", "measured"] as const;
 
 export function getValues(t: Translate): ValueStackProps {
   return {
+    label: t("label"),
     title: t("title"),
+    titleHighlight: t("titleHighlight"),
+    intro: t("intro"),
     values: KEYS.map((key) => ({ title: t(`cards.${key}.title`), text: t(`cards.${key}.text`) })),
     cta: { label: t("cta"), href: "/nosotros" },
   };

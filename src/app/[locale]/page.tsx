@@ -159,7 +159,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
           propio hueco en el arco y con los dos paddings la pagina se partia ahi
           (decision de Karen, 2026-10-26). */}
       <Section width="measure" spacing="loose" labelledBy={VALUES_TITLE_ID}>
-        <ValueStack {...getValues(tValues)} titleId={VALUES_TITLE_ID} />
+        <ValueStack {...getValues(tValues)} titleId={VALUES_TITLE_ID} highlightFamily="periwinkle" />
       </Section>
 
       {/* Lo que dice el estudio, quien lo confirma y, en la tira, para quien se hizo.

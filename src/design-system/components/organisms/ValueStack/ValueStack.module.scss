@@ -10,19 +10,39 @@
   padding-inline: spacing.$spacing-06;
 }
 
-.sectionLine {
+// La cabecera del hero, como servicios y resenas: chip, titular, entradilla y el
+// atajo al equipo apilados al centro.
+.header {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: center;
   gap: spacing.$spacing-05;
-  margin-block-end: spacing.$spacing-07;
+  margin-block-end: spacing.$spacing-11;
+  text-align: center;
 }
 
-.sectionTitle {
-  @include brandtype.style('lead');
+.title {
+  --pg-reveal-step: #{brand.$duration-quarter};
 
-  margin: 0;
-  font-weight: inherit;
+  text-wrap: balance;
+}
+
+.title h2 {
+  max-inline-size: 18ch;
+}
+
+.intro {
+  --pg-reveal-offset: calc(8 * #{brand.$stagger-slice});
+
+  text-wrap: balance;
+}
+
+.intro p {
+  max-inline-size: 48ch;
+
+  @include breakpoint.breakpoint-down('md') {
+    @include brandtype.style('body');
+  }
 }
 
 .link {

@@ -78,6 +78,7 @@
       "close": " that moves people to act."
     },
     "values": {
+      "label": "Process",
       "title": "How we do it",
       "titleHighlight": "do it",
       "intro": "Five decisions that do not change from project to project. They are in the order you will notice them: who you talk to, how calls get made, how it gets built and how it gets measured.",
