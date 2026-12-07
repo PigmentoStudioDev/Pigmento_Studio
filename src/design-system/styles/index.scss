@@ -45,6 +45,7 @@
 @use '@carbon/styles/scss/components/icon-indicator/tokens' as token-icon-indicator;
 
 // Chrome de pagina. Al final: necesita los modulos de token ya cargados.
+@use './brand' as brand;
 @use './app';
 
 @include theme.add-component-tokens(token-button.$button-tokens);
@@ -121,6 +122,7 @@
   @include theme.theme(themes.$white, pigmento.$overrides-light);
 
   --pg-on-dark: 0;
+  --pg-dot-faint: #{brand.$dot-faint-light};
 }
 
 // Claro elevado, y las secciones que piden tono `raised` en modo claro.
@@ -134,6 +136,7 @@
   @include theme.theme(themes.$g10, pigmento.$overrides-light);
 
   --pg-on-dark: 0;
+  --pg-dot-faint: #{brand.$dot-faint-light};
 }
 
 // Oscuro base, y las secciones que piden tono oscuro en cada modo.
@@ -143,6 +146,7 @@
   @include theme.theme(themes.$g100, pigmento.$overrides-dark);
 
   --pg-on-dark: 1;
+  --pg-dot-faint: #{brand.$dot-faint-dark};
 }
 
 // Oscuro elevado, y las secciones que piden tono `raised` en modo oscuro. La otra
@@ -152,4 +156,5 @@
   @include theme.theme(themes.$g90, pigmento.$overrides-dark);
 
   --pg-on-dark: 1;
+  --pg-dot-faint: #{brand.$dot-faint-dark};
 }
