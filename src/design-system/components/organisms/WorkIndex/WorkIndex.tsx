@@ -77,8 +77,23 @@ export function WorkIndex({ items, filters, sectors, title, titleId, labels }: W
   const visible = items.filter(
     (item) => (filter === ALL || item.discipline === filter) && (sector === ALL || item.sector === sector),
   );
-  const options: WorkFilterPanelOption[] = [{ value: ALL, label: labels.filterAll }, ...filters];
-  const sectorOptions: WorkFilterPanelOption[] = [{ value: ALL, label: labels.filterAll }, ...sectors];
+  // Cada opcion cuenta lo que dejaria junto a lo elegido en el OTRO grupo.
+  const inSector = items.filter((item) => sector === ALL || item.sector === sector);
+  const inDiscipline = items.filter((item) => filter === ALL || item.discipline === filter);
+  const options: WorkFilterPanelOption[] = [
+    { value: ALL, label: labels.filterAll, count: inSector.length },
+    ...filters.map((option) => ({
+      ...option,
+      count: inSector.filter((item) => item.discipline === option.value).length,
+    })),
+  ];
+  const sectorOptions: WorkFilterPanelOption[] = [
+    { value: ALL, label: labels.filterAll, count: inDiscipline.length },
+    ...sectors.map((option) => ({
+      ...option,
+      count: inDiscipline.filter((item) => item.sector === option.value).length,
+    })),
+  ];
 
   return (
     <div className={styles.root}>
