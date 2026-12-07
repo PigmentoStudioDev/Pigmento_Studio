@@ -14,6 +14,11 @@ import styles from "./WorkFilterPanel.module.scss";
 export interface WorkFilterPanelOption {
   value: string;
   label: string;
+  /**
+   * Cuantos proyectos deja esta opcion junto a lo elegido en los otros grupos. En cero
+   * la opcion se apaga: elegirla dejaria la rejilla vacia, un callejon sin salida.
+   */
+  count?: number;
 }
 
 export interface WorkFilterPanelGroup {
@@ -44,7 +49,7 @@ export function WorkFilterPanel({ groups, allValue, onChange, labels }: WorkFilt
   return (
     <details className={styles.root}>
       <summary className={styles.summary}>
-        <span>{labels.summary}</span>
+        <span className={styles.summaryLabel}>{labels.summary}</span>
         <span className={styles.icon} aria-hidden="true">
           <span className={styles.iconBar} />
           <span className={styles.iconBar} />
@@ -55,19 +60,26 @@ export function WorkFilterPanel({ groups, allValue, onChange, labels }: WorkFilt
         {groups.map((group) => (
           <fieldset key={group.name} className={styles.group}>
             <legend className={styles.legend}>{group.legend}</legend>
-            {group.options.map((option) => (
-              <label key={option.value} className={styles.option}>
-                <input
-                  className={styles.radio}
-                  type="radio"
-                  name={`${NAME_PREFIX}${group.name}`}
-                  value={option.value}
-                  checked={group.value === option.value}
-                  onChange={(event: ChangeEvent<HTMLInputElement>) => onChange(group.name, event.target.value)}
-                />
-                <span>{option.label}</span>
-              </label>
-            ))}
+            {group.options.map((option) => {
+              const checked = group.value === option.value;
+              return (
+                <label key={option.value} className={styles.option}>
+                  <input
+                    className={styles.radio}
+                    type="radio"
+                    name={`${NAME_PREFIX}${group.name}`}
+                    value={option.value}
+                    checked={checked}
+                    // La elegida nunca se apaga: tiene que poder verse y deshacerse.
+                    disabled={!checked && option.count === 0}
+                    onChange={(event: ChangeEvent<HTMLInputElement>) => onChange(group.name, event.target.value)}
+                  />
+                  <span className={styles.marker} aria-hidden="true" />
+                  <span>{option.label}</span>
+                  {option.count !== undefined ? <span className={styles.count}>({option.count})</span> : null}
+                </label>
+              );
+            })}
           </fieldset>
         ))}
 

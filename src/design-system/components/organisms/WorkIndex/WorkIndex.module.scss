@@ -14,7 +14,8 @@
   @include a11y.visually-hidden;
 }
 
-// El panel bajo la cabecera fija, a todo el ancho de la rejilla y con su mismo margen.
+// El panel bajo la cabecera fija, con el margen de la rejilla; el techo de las strips
+// lo pone el propio panel.
 .filters {
   padding-block: 15svh spacing.$spacing-03;
   padding-inline: spacing.$spacing-05;
