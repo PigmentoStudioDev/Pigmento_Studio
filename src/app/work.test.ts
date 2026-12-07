@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { WorkProject } from '@/cms/projects';
-import { getWork } from './work';
+import { getWork, getWorkCases } from './work';
 
 const t = (key: string) => key;
 
@@ -42,5 +42,23 @@ describe('getWork', () => {
 
     expect(rows.flat().length).toBeGreaterThan(0);
     expect(rows[0][0].client).toBe('placeholderClient 01');
+  });
+});
+
+describe('getWorkCases', () => {
+  const withGallery = (n: number): WorkProject => ({
+    ...project(n),
+    gallery: [
+      { src: `/p${n}-a.jpg`, width: 100, height: 100 },
+      { src: `/p${n}-b.jpg`, width: 100, height: 100 },
+    ],
+  });
+
+  /** Un caso con portada sola dejaba dos columnas vacias: van primero los completos. */
+  it('prefiere los casos con tres piezas y enlaza a su pagina', () => {
+    const { cases } = getWorkCases(t, [project(1), withGallery(2), project(3), withGallery(4)]);
+
+    expect(cases.map((c) => c.client).slice(0, 2)).toEqual(['Cliente real 2', 'Cliente real 4']);
+    expect(cases[0]).toMatchObject({ href: '/trabajo/proyecto-2', images: [{ src: '/p2.jpg' }, { src: '/p2-a.jpg' }, { src: '/p2-b.jpg' }] });
   });
 });

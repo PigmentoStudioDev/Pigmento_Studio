@@ -1,5 +1,6 @@
 import type { WorkProject } from "@/cms/projects";
 import type { WorkPiece, WorkRowsProps } from "@/design-system/components/organisms/WorkRows/WorkRows";
+import type { WorkCase, WorkCasesProps } from "@/design-system/components/organisms/WorkCases/WorkCases";
 
 /**
  * El strip de trabajo destacado. Vive en app/ por lo mismo que el resto del contenido.
@@ -80,5 +81,51 @@ export function getWork(t: Translate, projects: WorkProject[]): WorkRowsProps {
     // TODO(rutas): /trabajo todavia no existe.
     ctaHref: "/trabajo",
     rows: ROW_LENGTHS.map((length, row) => Array.from({ length }, (_, i) => piece(starts[row] + i))),
+  };
+}
+
+/** Cuantos casos caben en la home: una muestra, el archivo entero esta en /trabajo. */
+const FEATURED_CASES = 4;
+const PIECES_PER_CASE = 3;
+
+function caseFromProject(t: Translate, project: WorkProject): WorkCase {
+  return {
+    client: project.client,
+    ...(project.discipline ? { discipline: t(`disciplines.${project.discipline}`) } : {}),
+    href: `/trabajo/${project.slug}`,
+    images: [project.image, ...(project.gallery ?? [])].slice(0, PIECES_PER_CASE),
+  };
+}
+
+/** Sin proyectos publicados (base de desarrollo), los marcadores de tres en tres. */
+function placeholderCase(t: Translate, caseIndex: number): WorkCase {
+  const first = placeholder(t, caseIndex * PIECES_PER_CASE);
+
+  return {
+    client: first.client,
+    ...(first.discipline ? { discipline: first.discipline } : {}),
+    href: "/trabajo",
+    images: Array.from({ length: PIECES_PER_CASE }, (_, i) => IMAGES[(caseIndex * PIECES_PER_CASE + i) % IMAGES.length]),
+  };
+}
+
+export function getWorkCases(t: Translate, projects: WorkProject[]): WorkCasesProps {
+  // Solo casos con las tres piezas: uno con portada sola deja dos columnas vacias.
+  // Si no llegan a cuatro se completa en orden, mejor un hueco que una home sin trabajo.
+  const complete = projects.filter((project) => 1 + (project.gallery?.length ?? 0) >= PIECES_PER_CASE);
+  const chosen = [...complete, ...projects.filter((project) => !complete.includes(project))].slice(0, FEATURED_CASES);
+  const cases = projects.length
+    ? chosen.map((project) => caseFromProject(t, project))
+    : Array.from({ length: FEATURED_CASES }, (_, i) => placeholderCase(t, i));
+
+  return {
+    title: t("title"),
+    titleHighlight: t("titleHighlight"),
+    label: t("label"),
+    intro: t("intro"),
+    ctaLabel: t("cta"),
+    ctaHref: "/trabajo",
+    caseLabel: t("viewCase"),
+    cases,
   };
 }
