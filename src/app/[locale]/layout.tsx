@@ -3,6 +3,9 @@ import Script from "next/script";
 import type { Metadata } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { ContactPanel } from "@/design-system/components/organisms/ContactPanel/ContactPanel";
+import { getFinalCta } from "../cta";
+import { sendContact } from "../contact-action";
 import { CustomCursor } from "@/design-system/components/layout/CustomCursor/CustomCursor";
 import { PageTransition } from "@/design-system/components/layout/PageTransition/PageTransition";
 import { SmoothScroll } from "@/design-system/components/layout/SmoothScroll/SmoothScroll";
@@ -123,6 +126,8 @@ export default async function RootLayout({
   const legals = await getLegalLinks(locale);
   const tFooter = await getTranslations("footer");
   const tMeta = await getTranslations("metadata");
+  const tCta = await getTranslations("home.cta");
+  const { form } = getFinalCta(tCta, locale);
 
   return (
     <html
@@ -182,6 +187,16 @@ export default async function RootLayout({
               navegacion: montarla dentro de una ruta la destruiria con la pagina que tapa. */}
           <PageTransition pigments={TRANSITION_PIGMENTS} />
           <SiteHeader {...getNavigation(t, pieces)} />
+          {/* El "Hablemos" de cualquier pagina abre este panel en vez de llevar a /contacto. */}
+          <ContactPanel
+            path="/contacto"
+            label={tCta("label")}
+            title={tCta("title")}
+            intro={tCta("intro")}
+            closeLabel={tCta("close")}
+            form={form}
+            onSubmit={sendContact}
+          />
           {children}
           {/* Chrome de pagina, como la cabecera: va aqui y no envuelto en un
               Section. Un <footer> dentro de <section> deja de ser el landmark

@@ -4,7 +4,6 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { Section } from "@/design-system/components/layout/Section/Section";
-import { FinalCta } from "@/design-system/components/organisms/FinalCta/FinalCta";
 import { Manifesto } from "@/design-system/components/organisms/Manifesto/Manifesto";
 import { Services } from "@/design-system/components/organisms/Services/Services";
 import { Testimonials } from "@/design-system/components/organisms/Testimonials/Testimonials";
@@ -13,8 +12,6 @@ import { Marquee } from "@/design-system/components/molecules/Marquee/Marquee";
 import { WorkRows } from "@/design-system/components/organisms/WorkRows/WorkRows";
 import { HeroStatement } from "@/design-system/components/organisms/HeroStatement/HeroStatement";
 import { getHero } from "../hero";
-import { getFinalCta } from "../cta";
-import { sendContact } from "../contact-action";
 import { getFeaturedPieces, getWorkProjects } from "@/cms/projects";
 import { getTeamMembers } from "@/cms/team";
 import { getManifesto } from "../manifesto";
@@ -55,7 +52,6 @@ import { CLIENT_LOGOS } from "../client-logos";
 const VALUES_TITLE_ID = "valores";
 const WORK_TITLE_ID = "trabajo";
 const SERVICES_TITLE_ID = "servicios";
-const CTA_TITLE_ID = "contacto";
 
 // Titulo y descripcion los hereda del layout; lo propio de la home es su canonical y
 // la pareja de idiomas, que el layout no puede saber por ruta.
@@ -93,7 +89,6 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   const tWork = await getTranslations("home.work");
   const tServices = await getTranslations("home.services");
   const tTestimonials = await getTranslations("home.testimonials");
-  const tCta = await getTranslations("home.cta");
   const testimonials = getTestimonials(tTestimonials);
 
   return (
@@ -102,7 +97,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
           centro) sigue en el design system por si la comparativa vuelve: montarlo es
           volver a importarlo aqui. */}
       <Section width="full" spacing="none">
-        <HeroStatement {...getHero(tHero, `#${CTA_TITLE_ID}`)} highlightFamily="pink" />
+        <HeroStatement {...getHero(tHero, "/contacto")} highlightFamily="pink" />
       </Section>
 
       {/* La tira de clientes va aqui, debajo del hero, como en bunch, peak y mammut, y
@@ -201,19 +196,8 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
           FAQPage en JSON-LD (reunion con Pigmento, 2026-10-22). Las de la home no se
           marcan aqui sin verse: el marcado tiene que describir contenido visible. */}
 
-      {/* La ultima llamada, pegada al pie. La placa se despega de la pagina con el rol
-          invertido: oscura sobre claro y clara sobre oscuro — lo que la hace placa es
-          el contraste, no un color fijo. */}
-{/* La strip entera negra en los dos modos (decision de Karen, 2026-10-26); la
-          placa de dentro no se toca. */}
-      <Section
-        width="strip"
-        spacing="loose"
-        theme={{ light: "dark", dark: "dark" }}
-        labelledBy={CTA_TITLE_ID}
-      >
-        <FinalCta {...getFinalCta(tCta, locale)} titleId={CTA_TITLE_ID} highlightFamily="pink" onSubmit={sendContact} />
-      </Section>
+      {/* La llamada final ya no es una strip: el "Hablemos" abre el panel de contacto
+          (ContactPanel, en el layout). */}
 
     </main>
   );
