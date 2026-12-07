@@ -138,9 +138,10 @@
       "viewList": "Ver en lista",
       "viewSwitch": "Vista",
       "filterAll": "Todos",
-      "filterLabel": "Filtrar por disciplina",
-      "filterSectorLabel": "Filtrar por sector",
-      "filterResults": "proyectos",
+      "filterSummary": "Filtrar",
+      "filterClear": "Limpiar",
+      "filterDiscipline": "Disciplina",
+      "filterSector": "Sector",
       "drag": "Arrastrar"
     },
     "services": {

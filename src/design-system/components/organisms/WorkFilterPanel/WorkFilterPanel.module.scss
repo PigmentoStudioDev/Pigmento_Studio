@@ -1,0 +1,170 @@
+@use '../../../styles/carbon-config';
+
+@use '../../../styles/a11y';
+@use '../../../styles/brand' as brand;
+@use '../../../styles/rule';
+@use '../../../styles/type' as brandtype;
+@use '@carbon/react/scss/breakpoint';
+@use '@carbon/react/scss/spacing';
+@use '@carbon/react/scss/theme';
+
+// El panel abre hacia abajo empujando la rejilla, como alla: no tapa ningun proyecto.
+.root {
+  @include rule.dotted(block-end);
+
+  // El contenido abre a su alto natural; donde no hay interpolate-size, abre de golpe.
+  &::details-content {
+    overflow: clip;
+    block-size: 0;
+    interpolate-size: allow-keywords;
+    // La salida es mas corta y con la curva de salida: lo que se cierra no se mira.
+    transition:
+      block-size brand.$duration-half brand.$ease-exit,
+      content-visibility brand.$duration-half brand.$ease-exit allow-discrete;
+  }
+
+  &[open]::details-content {
+    block-size: auto;
+    transition:
+      block-size brand.$duration-base brand.$ease-panel,
+      content-visibility brand.$duration-base brand.$ease-panel allow-discrete;
+  }
+}
+
+.summary {
+  @include brandtype.style('control-m');
+  @include rule.dotted(block-start);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: spacing.$spacing-05;
+  padding-block: spacing.$spacing-05;
+  list-style: none;
+  cursor: pointer;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid theme.$focus;
+    outline-offset: -2px;
+  }
+}
+
+// El mas de alla: dos rayas, y la vertical se apaga al abrir para dejar el menos.
+.icon {
+  position: relative;
+  flex-shrink: 0;
+  inline-size: brand.$filter-icon-size;
+  block-size: brand.$filter-icon-size;
+}
+
+.iconBar {
+  position: absolute;
+  inset: 50% 0 auto;
+  block-size: 1px;
+  translate: 0 -50%;
+  background-color: currentcolor;
+  transition: rotate brand.$duration-half brand.$ease-default;
+}
+
+.iconBar:last-child {
+  rotate: 90deg;
+}
+
+.root[open] .iconBar:last-child {
+  rotate: 0deg;
+}
+
+.content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: spacing.$spacing-07 spacing.$spacing-10;
+  padding-block: spacing.$spacing-03 spacing.$spacing-07;
+}
+
+// En escritorio cada grupo corre en columnas de pocas filas: los sectores son una
+// docena y en una sola columna el panel empujaba la rejilla fuera de la pantalla. La
+// leyenda no es celda de la rejilla: el fieldset la pinta aparte, encima.
+.group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: spacing.$spacing-03;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  @include breakpoint.breakpoint('md') {
+    display: grid;
+    grid-template-rows: repeat(#{brand.$filter-group-rows}, auto);
+    grid-auto-flow: column;
+    justify-items: start;
+    gap: spacing.$spacing-03 spacing.$spacing-09;
+  }
+}
+
+// Visible, al reves que alla: con dos grupos, sin su nombre no se sabe que filtra cada uno.
+.legend {
+  @include brandtype.style('label');
+
+  margin-block-end: spacing.$spacing-03;
+  padding: 0;
+  color: theme.$text-secondary;
+}
+
+.radio {
+  @include a11y.visually-hidden;
+}
+
+// Gris lo que no esta elegido y tinta lo que si, sin caja ni marca: el color es el estado.
+// El secundario y no el placeholder: es texto que se lee y tiene que llegar a AA.
+.option {
+  @include brandtype.style('body');
+
+  color: theme.$text-secondary;
+  cursor: pointer;
+  transition: color brand.$duration-tint brand.$ease-tint;
+
+  &:hover,
+  &:has(.radio:checked) {
+    color: theme.$text-primary;
+  }
+
+  &:has(.radio:focus-visible) {
+    outline: 2px solid theme.$focus;
+    outline-offset: 2px;
+  }
+}
+
+.clear {
+  @include brandtype.style('body');
+
+  align-self: flex-end;
+  margin-inline-start: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: theme.$text-primary;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid theme.$focus;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root::details-content,
+  .root[open]::details-content,
+  .iconBar,
+  .option {
+    transition: none;
+  }
+}
