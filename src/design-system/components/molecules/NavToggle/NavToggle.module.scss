@@ -68,27 +68,38 @@
   inset-inline: 0;
   block-size: 1px;
   background-color: currentcolor;
-  transition: transform brand.$duration-half brand.$ease-default;
+  transition:
+    transform brand.$duration-half brand.$ease-default,
+    opacity brand.$duration-quarter brand.$ease-default;
 }
 
-// Las dos rayas centradas en la altura de mayuscula de la etiqueta, como el aspa: a 2
-// y 6 quedaban medio pixel por debajo de "Menu".
-.isClosed .bar:first-child {
-  transform: translateY(1.5px);
+// Tres rayas y no dos: con dos el par se leia descolgado bajo "Menu" aunque midiera
+// centrado. Cada 4px y con la del medio en el centro de la altura de mayuscula de la
+// etiqueta (3.5 sobre la caja de 8), que es tambien donde se cruza el aspa.
+.isClosed .bar:nth-child(1) {
+  transform: translateY(-0.5px);
 }
 
-.isClosed .bar:last-child {
-  transform: translateY(5.5px);
+.isClosed .bar:nth-child(2) {
+  transform: translateY(3.5px);
 }
 
-// En aspa: las dos barras se juntan en el centro y giran en sentidos opuestos. A
-// largo entero el aspa mide lo que la altura de mayuscula de la etiqueta (16 / raiz 2),
-// y 3.5 y no 4 la centra en esa altura: a 75% y en 4 quedaba chica y medio pixel baja.
-.isOpen .bar {
+.isClosed .bar:nth-child(3) {
+  transform: translateY(7.5px);
+}
+
+// En aspa: las de los extremos se juntan en el centro y giran en sentidos opuestos; la
+// del medio se apaga. A largo entero el aspa mide la altura de mayuscula (16 / raiz 2).
+.isOpen .bar:nth-child(1) {
   transform: translateY(3.5px) rotate(-45deg);
 }
 
-.isOpen .bar:last-child {
+.isOpen .bar:nth-child(2) {
+  transform: translateY(3.5px);
+  opacity: 0;
+}
+
+.isOpen .bar:nth-child(3) {
   transform: translateY(3.5px) rotate(45deg);
 }
 
