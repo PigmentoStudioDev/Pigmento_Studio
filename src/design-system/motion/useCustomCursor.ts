@@ -12,16 +12,17 @@ import {
   rotationFromDelta,
 } from "./cursor";
 import { loadMotion, loadScrambleText, whenIdle } from "./gsap";
-import { BRAND_EASE, duration, FOLLOW_EASE } from "./tokens";
+import { BRAND_EASE, duration } from "./tokens";
 import { whenPageReady } from "./pageReady";
 
 /**
  * El cursor propio: la flecha del portfolio de Karen y, encima, las variantes que
  * pide cada bloque por atributo.
  *
- * Los dos gestos son los de sus referencias, con gsap: la flecha sigue con un
- * `quickTo` y gira hacia donde se mueve con un lerp en el ticker; la pastilla sigue
- * con el suyo y cambia de texto con ScrambleText.
+ * La flecha y la pastilla van pegadas al puntero, sin retraso, como el cursor de
+ * zapiensdesign.com (decision de Karen, 2026-12-07): el runtime de Framer escribe la
+ * posicion del evento tal cual en el fotograma siguiente. Lo que sigue animado es el
+ * giro hacia donde se mueve (lerp en el ticker) y el texto con ScrambleText.
  *
  * **Toma el tema de lo que tiene debajo.** En el portfolio la flecha cambiaba de color
  * leyendo su propio atributo de seccion; aqui lee el mismo contrato que la cabecera
@@ -97,18 +98,11 @@ export function useCustomCursor<T extends HTMLElement>() {
 
         const html = document.documentElement;
 
-        // La flecha llega un pelo tarde y frena, que es lo que la hace sentirse objeto
-        // y no puntero: media. La pastilla va un paso por detras: tres cuartos. Un
-        // desfase escrito como multiplo del paso, para que los dos sigan sonando juntos.
-        // Con la curva de SEGUIR: se reapuntan en cada movimiento, y con la de marca
-        // cada reapunte arrancaba lento y el cursor no llegaba nunca.
-        const pointerTo = { duration: duration("half"), ease: FOLLOW_EASE };
-        const followerTo = { duration: duration("quarter", 3), ease: FOLLOW_EASE };
-
-        const pointerX = gsap.quickTo(pointer, "x", pointerTo);
-        const pointerY = gsap.quickTo(pointer, "y", pointerTo);
-        const followerX = gsap.quickTo(follower, "x", followerTo);
-        const followerY = gsap.quickTo(follower, "y", followerTo);
+        // Sin tween: con uno, el cursor llegaba siempre tarde a donde ya estaba la mano.
+        const pointerX = gsap.quickSetter(pointer, "x", "px");
+        const pointerY = gsap.quickSetter(pointer, "y", "px");
+        const followerX = gsap.quickSetter(follower, "x", "px");
+        const followerY = gsap.quickSetter(follower, "y", "px");
 
         // La libreta temprana ya no hace falta: los manejadores de abajo apuntan la
         // posicion ellos mismos y ademas mueven las capas.
