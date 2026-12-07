@@ -49,7 +49,8 @@
   position: absolute;
   // Negativo: abraza el control desde fuera sin comerle tamano.
   inset: calc(#{brand.$radius-01} * -1);
-  border-radius: brand.$radius-full;
+  // El escalon siguiente al de la placa: el anillo va 2px por fuera y la esquina crece.
+  border-radius: brand.$radius-06;
   pointer-events: none;
   transition: box-shadow brand.$duration-quarter brand.$ease-focus;
 }
@@ -66,7 +67,9 @@
 // como que el control responde y no como que el boton salta.
 .bg {
   grid-area: 1 / 1;
-  border-radius: brand.$radius-full;
+  // La esquina del boton de icono y no la pildora (Karen, 2026-12-07): la pildora era
+  // la unica forma redonda del sitio entre tarjetas y piezas de esquina blanda.
+  border-radius: brand.$radius-control-square;
   transition:
     scale brand.$duration-half brand.$ease-default,
     background-color brand.$duration-tint brand.$ease-tint,
