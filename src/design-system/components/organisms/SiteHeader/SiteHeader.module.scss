@@ -216,16 +216,10 @@ $hidden-scale: 0.95;
 
 // Sin margin-inline: auto — ahora la centra el grid, y dejarlo la volveria a
 // descentrar sumando su reparto al de la columna.
-// Los filetes verticales del pie: la marca en su propia columna entre el menu y las
-// acciones. Se quedan a spacing-02 del canto, lo mismo que entra la placa al hacer
-// scroll, para no asomar nunca por fuera de ella.
 .home {
   display: inline-flex;
   align-items: center;
-  align-self: stretch;
-  margin-block: spacing.$spacing-02;
-  padding-inline: spacing.$spacing-06;
-  border-inline: 1px solid theme.$border-subtle;
+  padding-inline: spacing.$spacing-03;
   color: inherit;
   text-decoration: none;
   cursor: pointer;
