@@ -43,4 +43,14 @@ describe("pageReady", () => {
     run();
     expect(html()).not.toHaveAttribute(PAGE_STATUS);
   });
+
+  it("?preloader lo fuerza aunque ya se haya visto en la sesion", () => {
+    sessionStorage.setItem(PRELOADER_SEEN_KEY, "1");
+    window.history.replaceState(null, "", "/?preloader");
+
+    new Function(pageStatusScript())();
+
+    expect(html()).toHaveAttribute(PAGE_STATUS, "loading");
+    window.history.replaceState(null, "", "/");
+  });
 });

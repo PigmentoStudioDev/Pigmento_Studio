@@ -283,9 +283,10 @@ $z-page-transition: 115;
 /// cabecera desaparece justo encima del menu, que es donde mas se usa.
 $z-cursor: 300;
 
-/// Cuanto sube el logo del preloader mientras el panel se retira. Va por detras del
-/// borde, asi que el borde lo alcanza y lo corta.
-$preloader-lift: 20svh;
+/// Lado de la pila de portadas del preloader (Stack Loader de Hyperiux: 6.5vw acotado).
+$preloader-stack-size: clamp(4rem, 6.5vw, 18rem);
+/// Hueco entre palabras y pila cuando se apilan en columna: deja sitio a la pila desplegada.
+$preloader-stack-gap: 33svh;
 
 /// Alto de una foto en la tira del hero: un tercio de pantalla, pero acotado.
 ///

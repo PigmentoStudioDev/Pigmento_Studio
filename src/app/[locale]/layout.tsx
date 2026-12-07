@@ -179,7 +179,7 @@ export default async function RootLayout({
           {/* No pinta nada: cambia como se desplaza la pagina entera. Va antes que
               todo lo demas para que el scroll ya este suavizado cuando el primer
               bloque se registre a el. */}
-          <Preloader />
+          <Preloader images={pieces.filter((piece) => !piece.video)} start="Pigmento" end="Studio" />
           <SmoothScroll />
           {/* El cursor del sitio. Cambia de forma por el atributo `data-cursor` de lo
               que tiene debajo, asi que ningun bloque tiene que montarlo ni conocerlo. */}
