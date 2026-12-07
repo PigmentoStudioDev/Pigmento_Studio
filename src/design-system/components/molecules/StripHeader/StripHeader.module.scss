@@ -44,6 +44,7 @@ $centered-measure: 60ch;
 
 // Varios parrafos de entradilla (los textos del cliente traen dos o tres): el aire
 // entre ellos es el de una linea en blanco, no el de un bloque nuevo.
+// El ScrollReveal va con `inner`: partido el grupo entero, este gap caia entre cada renglon.
 .introGroup {
   display: flex;
   flex-direction: column;
