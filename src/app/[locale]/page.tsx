@@ -129,8 +129,15 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
           reserva ahora para lo unico que lo necesita de verdad: ser FONDO de unas
           tarjetas blancas. */}
       {/* A ancho completo como Trabajo destacado: en un contenedor propio sus bordes
-          caian 35px mas adentro y la pagina se leia como dos sitios pegados. */}
-      <Section width="full" spacing="loose" labelledBy={SERVICES_TITLE_ID}>
+          caian 35px mas adentro y la pagina se leia como dos sitios pegados. En la
+          capa `raised` (decision de Karen, 2026-12-07): una separacion ligera del
+          trabajo, y las tarjetas, en $layer-01, quedan blancas sobre el gris. */}
+      <Section
+        width="full"
+        spacing="loose"
+        theme={{ light: "raised", dark: "raised" }}
+        labelledBy={SERVICES_TITLE_ID}
+      >
         <Services {...getServices(tServices, projects, shownSlugs)} titleId={SERVICES_TITLE_ID} />
       </Section>
 
