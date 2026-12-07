@@ -456,10 +456,8 @@ $control-inline-l: 1.125rem;
 /// y un valor enorme que el navegador recorta deja de poder interpolarse — la
 /// transicion no se ve hasta que el declarado baja del recorte, y ahi salta.
 ///
-/// Solo existe la 'm' porque solo la 'm' tiene consumidor. El boton se queda en
-/// $radius-full a proposito: su anillo de foco vive en un ::after desplazado hacia
-/// fuera, y el recorte le da la concentricidad gratis en vez de pedir un radio
-/// distinto por tamano.
+/// Solo existe la 'm' porque solo la 'm' tiene consumidor. Button y NavToggle ya no
+/// son pildora: llevan $radius-control-square, la esquina del resto del sitio.
 $radius-control-m: math.div($control-block-m, 2);
 
 /// Radio de un control CUADRADO — el boton de icono.
