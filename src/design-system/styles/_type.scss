@@ -164,7 +164,7 @@ $-styles: (
   'about-label': (size: 0.875rem, height: 1, tracking: 0, weight: 500),
   'about-body': (size: 0.875rem, height: 1.4, tracking: -0.01em, weight: 500),
 
-  'project-name': (size: 1.875rem, height: 1, tracking: 0, weight: 500),
+  'project-name': (size: clamp(2rem, 1.6rem + 1.25vw, 3rem), height: 1, tracking: -0.02em, weight: 500),
 
   // El caso partido, calcado de zapiensdesign.com: titular 40/48 y texto 14/18, los
   // dos con tracking -1%. La familia sigue siendo la del sitio.
