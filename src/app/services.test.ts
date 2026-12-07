@@ -1,26 +1,21 @@
 import { describe, expect, it } from 'vitest';
-import type { WorkProject } from '@/cms/projects';
+import type { ServicePageContent } from './service-pages';
 import { getServices } from './services';
 
 const t = (key: string) => key;
 
-const project = (slug: string, discipline: WorkProject['discipline']): WorkProject => ({
-  slug,
-  title: slug,
-  client: slug,
-  discipline,
-  image: { src: `/${slug}.jpg`, alt: '', width: 100, height: 100 },
-});
+const page = (claim: string, names: string[]) =>
+  ({ hero: { title: claim }, offer: { items: names.map((name) => ({ name, paragraphs: [] })) } }) as unknown as ServicePageContent;
 
 describe('getServices', () => {
-  /** La misma foto en Trabajo destacado y en Servicios se lee como relleno. */
-  it('cada disciplina toma su primer proyecto que no sale ya en Trabajo destacado', () => {
-    const projects = [project('a', 'branding'), project('b', 'branding'), project('w', 'web')];
-    const { services } = getServices(t, projects, ['a', 'w']);
-    const image = (key: string) => services.find((s) => s.key === key)?.image?.src;
+  /** La home no reescribe la oferta: frase y placas son las de la pagina del servicio. */
+  it('toma la frase y lo que se contrata de la pagina de cada disciplina', () => {
+    const { services } = getServices(t, { web: page('Experiencias que funcionan.', ['Tiendas en linea', 'Diseno UX/UI']) });
+    const web = services.find((s) => s.key === 'web');
+    const motion = services.find((s) => s.key === 'motion');
 
-    expect(image('branding')).toBe('/b.jpg');
-    expect(image('web')).toBe('/w.jpg');
-    expect(image('motion')).toBeUndefined();
+    expect(web).toMatchObject({ claim: 'Experiencias que funcionan.', deliverables: ['Tiendas en linea', 'Diseno UX/UI'] });
+    expect(motion?.claim).toBeUndefined();
+    expect(motion?.deliverables).toEqual([]);
   });
 });

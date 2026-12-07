@@ -1,44 +1,32 @@
 import type { ServicesProps } from "@/design-system/components/organisms/Services/Services";
-import type { WorkProject } from "@/cms/projects";
+import type { ServiceKey, ServicePageContent } from "./service-pages";
 import { SERVICE_FAMILY } from "./pigment";
 
 /**
  * El strip de servicios. Vive en app/ por lo mismo que el resto del contenido.
  *
- * Los destinos son los del menu: el dia que cambie una ruta, cambia en los dos sitios
- * o en ninguno. La clave de cada servicio es tambien la de su icono.
+ * La frase y lo que se contrata salen de la pagina de cada disciplina en el CMS (su hero
+ * y las lineas de su oferta): la home no escribe otra version de la oferta. El texto
+ * corto es el de la home, que ya resume la disciplina en una frase.
  */
 type Translate = (key: string) => string;
 
-const SERVICES = ["branding", "web", "motion", "marketing"] as const;
+const SERVICES = ["branding", "web", "motion", "marketing"] as const satisfies readonly ServiceKey[];
 
-// El solido de cada servicio: el sello de una identidad, la pantalla de una web, la
-// esfera que gira y los escalones que suben.
+export type ServiceContents = Partial<Record<ServiceKey, ServicePageContent | null>>;
 
-/**
- * La portada de cada disciplina es la del primer proyecto suyo en el orden del CMS que
- * no salga ya en Trabajo destacado: la misma foto dos veces seguidas se lee como relleno.
- * Si todos los suyos ya salen, se repite antes que dejar la tarjeta sin foto.
- */
-function coverFor(key: (typeof SERVICES)[number], projects: WorkProject[], shown: ReadonlySet<string>) {
-  const own = projects.filter((project) => project.discipline === key);
-  const project = own.find((candidate) => !shown.has(candidate.slug)) ?? own[0];
-  return project ? { src: project.image.src, width: project.image.width, height: project.image.height } : undefined;
-}
-
-export function getServices(t: Translate, projects: WorkProject[] = [], shown: readonly string[] = []): ServicesProps {
-  const used = new Set(shown);
-
+export function getServices(t: Translate, contents: ServiceContents = {}): ServicesProps {
   return {
     title: t("title"),
     services: SERVICES.map((key) => {
-      const image = coverFor(key, projects, used);
+      const page = contents[key];
       return {
         key,
         name: t(`items.${key}.name`),
+        ...(page?.hero.title ? { claim: page.hero.title } : {}),
         text: t(`items.${key}.text`),
         family: SERVICE_FAMILY[key],
-        ...(image ? { image } : {}),
+        deliverables: page?.offer?.items.map((item) => item.name) ?? [],
       };
     }),
   };

@@ -10,107 +10,85 @@
 @use '@carbon/react/scss/spacing';
 @use '@carbon/react/scss/theme';
 
-// El mismo margen que Trabajo destacado: las dos secciones van a ancho completo y
-// sus bordes caen en la misma linea.
+// Medidas de zapiensdesign.com/services, tomadas del mirror a 1190: doce columnas con
+// gutter de 8; el indice en las tres primeras, el texto en la 4-7 y las placas en la
+// 9-12, con la 8 vacia de aire entre las dos.
 .root {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: spacing.$spacing-03;
   padding-inline: spacing.$spacing-06;
+
+  @include breakpoint.breakpoint-down('md') {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
-.sectionLine {
+// Pegado bajo la cabecera, como el suyo (top 128 bajo una barra de 60 + aire).
+.index {
+  grid-column: 1 / 4;
+  align-self: start;
+  position: sticky;
+  inset-block-start: calc(#{brand.$header-block-size} + 2 * #{spacing.$spacing-07});
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: spacing.$spacing-05;
-  margin-block-end: spacing.$spacing-07;
+  flex-direction: column;
+  gap: spacing.$spacing-06;
+
+  @include breakpoint.breakpoint-down('md') {
+    position: static;
+    grid-column: 1 / -1;
+    margin-block-end: spacing.$spacing-07;
+  }
 }
 
-.sectionTitle {
+.indexTitle {
   @include brandtype.style('lead');
 
   margin: 0;
   font-weight: inherit;
 }
 
-.list {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+.indexList {
+  display: flex;
+  flex-direction: column;
   gap: spacing.$spacing-03;
   margin: 0;
   padding: 0;
   list-style: none;
-
-  @include breakpoint.breakpoint-down('lg') {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  // En movil es un carril que se pasa con el dedo, una tarjeta y un trozo de la
-  // siguiente a la vista para que se lea que hay mas.
-  @include breakpoint.breakpoint-down('md') {
-    grid-template-columns: none;
-    grid-auto-columns: 80%;
-    grid-auto-flow: column;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
 }
 
-// Tarjeta neutra: la foto arriba a sangre de la tarjeta y el texto empujado abajo,
-// como en zapiens. El radio es el de las piezas de imagen de la pagina.
-.item {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border-radius: brand.$radius-piece;
-  background-color: theme.$layer-01;
-  scroll-snap-align: start;
-}
-
-.frame {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  aspect-ratio: 1 / 1;
-}
-
-.drift {
-  position: absolute;
-  inset: 0 0 auto;
-  block-size: brand.$work-case-drift-block;
-}
-
-.image {
-  object-fit: cover;
-}
-
-.body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: spacing.$spacing-07;
-  padding: spacing.$spacing-06;
-}
-
-.head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: spacing.$spacing-04;
-}
-
-.index {
+// 14 y gris, como su indice; el que se lee pasa a primer plano y muestra su color.
+.indexLink {
   @include brandtype.style('label');
 
   display: inline-flex;
   align-items: center;
   gap: spacing.$spacing-03;
   color: theme.$text-secondary;
+  text-decoration: none;
+  transition: color brand.$duration-tint brand.$ease-tint;
+
+  &:hover,
+  &[aria-current='true'] {
+    color: theme.$text-primary;
+  }
+
+  &:focus-visible {
+    outline: 2px solid theme.$focus;
+    outline-offset: 2px;
+  }
 }
 
 .swatch {
   display: inline-block;
-  inline-size: spacing.$spacing-03;
-  block-size: spacing.$spacing-03;
+  inline-size: spacing.$spacing-02;
+  block-size: spacing.$spacing-02;
+  opacity: 0;
+  transition: opacity brand.$duration-tint brand.$ease-tint;
+}
+
+.indexLink[aria-current='true'] .swatch {
+  opacity: 1;
 }
 
 .swatchPeriwinkle {
@@ -129,17 +107,94 @@
   @include candy.surface('lime');
 }
 
-.name {
-  @include brandtype.style('lead');
+.list {
+  grid-column: 4 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include breakpoint.breakpoint-down('md') {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// Un bloque por disciplina bajo su filete: 40 de aire hasta el nombre y el texto
+// abajo, a casi 100 de la frase, como el suyo.
+.block {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: spacing.$spacing-07;
+  padding-block: spacing.$spacing-08 spacing.$spacing-11;
+  border-block-start: 1px solid theme.$border-subtle;
+  scroll-margin-block-start: calc(#{brand.$header-block-size} + 2 * #{spacing.$spacing-07});
+
+  @include breakpoint.breakpoint-down('md') {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.copy {
+  grid-column: 1 / 5;
+  display: flex;
+  flex-direction: column;
+  gap: spacing.$spacing-12;
+
+  @include breakpoint.breakpoint-down('md') {
+    grid-column: 1 / -1;
+    gap: spacing.$spacing-07;
+  }
+}
+
+// Nombre y frase en un solo titular, en dos tonos: lo que es y lo que promete.
+.heading {
+  @include brandtype.style('subtitle');
 
   margin: 0;
   font-weight: inherit;
+}
+
+.claim {
+  color: theme.$text-secondary;
 }
 
 .text {
   @include brandtype.style('body');
 
   margin: 0;
-  margin-block-start: auto;
   color: theme.$text-secondary;
+}
+
+// Placas blancas sobre el gris de la franja, una debajo de otra con 8 entre ellas.
+.plates {
+  grid-column: 6 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: spacing.$spacing-03;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include breakpoint.breakpoint-down('md') {
+    grid-column: 1 / -1;
+  }
+}
+
+.plate {
+  @include brandtype.style('label');
+
+  padding: spacing.$spacing-04 spacing.$spacing-05;
+  border-radius: brand.$radius-piece;
+  background-color: theme.$layer-01;
+  color: theme.$text-primary;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indexLink,
+  .swatch {
+    transition: none;
+  }
 }
