@@ -22,13 +22,15 @@ $-sides: (
   inline-end: (180deg, right top, $-dot 100%),
 );
 
-/// La trama de puntos de las bandas: el mismo punto y la misma tinta del filete,
-/// repetidos en rejilla. Se pinta ENCIMA del color de fondo, asi que sigue al tema de
-/// la zona sin redeclarar nada. Fija al origen de la caja: dos bandas seguidas
-/// arrancan su trama en su propio borde.
-@mixin dot-grid {
-  background-image: radial-gradient(circle at 50% 50%, $-ink 0.7px, transparent $-dot);
-  background-size: brand.$surface-dot-pitch brand.$surface-dot-pitch;
+/// La pantalla de puntos: un punto de 1px cada $rule-dot-pitch, rejilla hecha con
+/// una linea horizontal de puntos recortada por una mascara de lineas verticales —la
+/// tecnica del original—. El color y la mezcla los pone quien la monta, por modo.
+@mixin screen($dot, $blend) {
+  mix-blend-mode: $blend;
+  background-image: repeating-linear-gradient(90deg, $dot 0 $-dot, transparent $-dot $-pitch);
+  background-size: $-pitch $-dot;
+  mask-image: repeating-linear-gradient(0deg, brand.$screen-mask 0 $-dot, transparent $-dot $-pitch);
+  mask-size: $-dot $-pitch;
 }
 
 /// @param $sides block-start | block-end | inline-start | inline-end, los que hagan falta.

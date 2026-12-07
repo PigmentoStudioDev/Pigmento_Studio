@@ -1,0 +1,18 @@
+@use '../../../styles/carbon-config';
+
+@use '../../../styles/brand' as brand;
+@use '../../../styles/rule';
+
+// Pinta el MODO del sitio y no la zona de cada seccion, igual que el original: en
+// claro oscurece (multiply), en oscuro aclara (screen).
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: brand.$z-screen;
+  pointer-events: none;
+  @include rule.screen(brand.$screen-dot-light, multiply);
+}
+
+:global(:root.cds--g100) .root {
+  @include rule.screen(brand.$screen-dot-dark, screen);
+}
