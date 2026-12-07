@@ -1,6 +1,7 @@
 @use '../../../styles/carbon-config';
 
 @use '../../../styles/brand' as brand;
+@use '../../../styles/rule';
 @use '../../../styles/type' as brandtype;
 @use '@carbon/react/scss/breakpoint';
 @use '@carbon/react/scss/spacing';
@@ -34,7 +35,7 @@
   gap: spacing.$spacing-05;
   margin-block-end: spacing.$spacing-07;
   padding-block-end: spacing.$spacing-05;
-  border-block-end: 1px solid theme.$border-subtle;
+  @include rule.dotted(block-end);
 }
 
 // Dos columnas parejas con el gutter de 8 de la pagina y aire de bloque entre filas.
@@ -94,7 +95,7 @@
   gap: spacing.$spacing-04;
   margin-block-start: spacing.$spacing-05;
   padding-block-start: spacing.$spacing-04;
-  border-block-start: 1px solid theme.$border-subtle;
+  @include rule.dotted(block-start);
 }
 
 .client,

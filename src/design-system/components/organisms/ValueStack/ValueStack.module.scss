@@ -1,6 +1,7 @@
 @use '../../../styles/carbon-config';
 
 @use '../../../styles/brand' as brand;
+@use '../../../styles/rule';
 @use '../../../styles/type' as brandtype;
 @use '@carbon/react/scss/breakpoint';
 @use '@carbon/react/scss/spacing';
@@ -84,7 +85,7 @@
 .rail {
   grid-row: 1 / span 2;
   padding: spacing.$spacing-05 spacing.$spacing-04;
-  border-inline-end: 1px solid theme.$border-subtle;
+  @include rule.dotted(inline-end);
 }
 
 .head {
@@ -115,12 +116,12 @@
 
   margin: 0;
   padding: spacing.$spacing-07;
-  border-inline-start: 1px solid theme.$border-subtle;
+  @include rule.dotted(inline-start);
+
   color: theme.$text-secondary;
 
   @include breakpoint.breakpoint-down('md') {
-    border-inline-start: 0;
-    border-block-start: 1px solid theme.$border-subtle;
+    @include rule.dotted(block-start);
   }
 
   @include breakpoint.breakpoint('lg') {

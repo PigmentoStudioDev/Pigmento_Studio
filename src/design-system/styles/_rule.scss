@@ -1,0 +1,47 @@
+// El filete punteado (portado de KarenOrtizPortfolio27, PostsStory/Testimonials,
+// 2026-12-07): un punto de 1px cada 4px en la tinta del tema rebajada, en vez de una
+// linea continua. Va en el fondo y no en el borde: un borde `dotted` del navegador
+// pinta puntos redondos pegados y no admite paso.
+//
+// Varios lados en UNA llamada: cada uno es una capa de `background-image`, y dos
+// llamadas sueltas se pisarian. Solo para filetes rectos; un contorno con radio sigue
+// siendo un borde, porque el degradado no dobla la esquina.
+
+@use 'sass:list';
+@use 'sass:map';
+@use './brand';
+@use '@carbon/react/scss/theme';
+
+$-ink: color-mix(in srgb, #{theme.$text-primary} brand.$rule-dot-ink, transparent);
+$-dot: brand.$rule-dot-size;
+$-pitch: brand.$rule-dot-pitch;
+
+$-sides: (
+  block-start: (90deg, left top, 100% $-dot),
+  block-end: (90deg, left bottom, 100% $-dot),
+  inline-start: (180deg, left top, $-dot 100%),
+  inline-end: (180deg, right top, $-dot 100%),
+);
+
+/// @param $sides block-start | block-end | inline-start | inline-end, los que hagan falta.
+@mixin dotted($sides...) {
+  $images: ();
+  $positions: ();
+  $sizes: ();
+
+  @each $side in $sides {
+    $spec: map.get($-sides, $side);
+    $images: list.append(
+      $images,
+      repeating-linear-gradient(list.nth($spec, 1), $-ink 0 $-dot, transparent $-dot $-pitch),
+      $separator: comma
+    );
+    $positions: list.append($positions, list.nth($spec, 2), $separator: comma);
+    $sizes: list.append($sizes, list.nth($spec, 3), $separator: comma);
+  }
+
+  background-image: $images;
+  background-position: $positions;
+  background-size: $sizes;
+  background-repeat: no-repeat;
+}

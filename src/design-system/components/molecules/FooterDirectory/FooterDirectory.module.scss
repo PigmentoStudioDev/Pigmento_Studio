@@ -4,6 +4,7 @@
 @use '../../../styles/carbon-config';
 
 @use '../../../styles/brand' as brand;
+@use '../../../styles/rule';
 @use '../../../styles/type' as brandtype;
 @use '@carbon/react/scss/breakpoint';
 @use '@carbon/react/scss/spacing';
@@ -14,7 +15,7 @@
 $column-min-inline-size: 10rem;
 
 .root {
-  border-block: 1px solid theme.$border-subtle;
+  @include rule.dotted(block-start, block-end);
 }
 
 // Las columnas de Armory: del mismo ancho y separadas por un filete, la marca la
@@ -26,12 +27,13 @@ $column-min-inline-size: 10rem;
 }
 
 .grid > * {
+  @include rule.dotted(inline-start);
+
   padding: spacing.$spacing-07 spacing.$spacing-06;
-  border-inline-start: 1px solid theme.$border-subtle;
 }
 
 .grid > :first-child {
-  border-inline-start: 0;
+  background-image: none;
   padding-inline-start: 0;
 }
 
