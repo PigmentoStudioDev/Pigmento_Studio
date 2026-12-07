@@ -11,9 +11,9 @@ import { StripHeader } from "../../molecules/StripHeader/StripHeader";
 import styles from "./WorkCases.module.scss";
 
 /**
- * Trabajo destacado: una portada por caso en dos columnas parejas, como el Portafolio
- * de Naomi Greene (2026-12-07). Una sola forma (cuadrada) y una sola imagen por caso:
- * la portada carga el caso y la seccion respira. Debajo, el nombre, la disciplina y
+ * Trabajo destacado: una portada por caso en la galeria editorial de
+ * obscurastudio.webflow.io (2026-12-07): doce columnas, piezas de 7 y 5 con la misma
+ * altura, una a sangre entre las dos parejas. Debajo, el nombre, la disciplina y
  * "Ver caso".
  *
  * El movimiento (cortina, parallax y desfase de columna) lo pone useWorkCases; sin JS
@@ -54,8 +54,28 @@ export interface WorkCasesProps {
   highlightFamily?: CycledCandyFamily;
 }
 
-/** Media ventana en escritorio; en movil, toda. */
-const PIECE_SIZES = "(max-width: 42rem) 100vw, 50vw";
+/** De media a toda la ventana segun su hueco en la galeria; en movil, toda. */
+const PIECE_SIZES = "(max-width: 42rem) 100vw, 60vw";
+
+/**
+ * Velocidad de scroll de cada hueco del ciclo de cinco, en la escala de
+ * data-animate-prx-s de mont-rural (80-120, 100 es quieto). La pieza a sangre va
+ * quieta: es el ancla entre las dos parejas que se desacompasan. 110 y 90, que son
+ * 11 de sus 13 piezas: a 120 una pieza se montaba 40px sobre la de arriba.
+ */
+const CASE_SPEEDS = [90, 110, 100, 110, 90];
+
+/** El texto sube y su copia entra desde abajo al pasar el puntero, como los enlaces de obscura. */
+function SlideLabel({ text }: { text: string }) {
+  return (
+    <span className={styles.slide}>
+      <span className={styles.slideText}>{text}</span>
+      <span className={styles.slideClone} aria-hidden="true">
+        {text}
+      </span>
+    </span>
+  );
+}
 
 export function WorkCases({
   header = "strip",
@@ -82,7 +102,7 @@ export function WorkCases({
             {title}
           </h2>
           <Link className={styles.link} href={ctaHref}>
-            {ctaLabel}
+            <SlideLabel text={ctaLabel} />
             <span className={styles.linkIcon} aria-hidden="true">
               <Icon name="arrow-right" />
             </span>
@@ -107,8 +127,13 @@ export function WorkCases({
       )}
 
       <ul className={styles.cases}>
-        {cases.map((item) => (
-          <li key={item.href + item.client} className={styles.case} data-case-card="">
+        {cases.map((item, index) => (
+          <li
+            key={item.href + item.client}
+            className={styles.case}
+            data-case-card=""
+            data-case-speed={CASE_SPEEDS[index % CASE_SPEEDS.length]}
+          >
             {/* La foto repite el destino del enlace de abajo: fuera del tabulador y del
                 arbol de accesibilidad, para no anunciar dos enlaces iguales. */}
             <Link
@@ -125,12 +150,12 @@ export function WorkCases({
               </span>
             </Link>
 
-            <div className={styles.line}>
+            <div className={styles.line} data-case-line="">
               <span className={styles.client}>{item.client}</span>
               {item.discipline ? <span className={styles.discipline}>{item.discipline}</span> : null}
               {/* El nombre empieza por el texto visible: quien dicta "Ver caso" lo encuentra. */}
               <Link className={styles.link} href={item.href} aria-label={`${caseLabel}: ${item.client}`}>
-                {caseLabel}
+                <SlideLabel text={caseLabel} />
                 <span className={styles.linkIcon} aria-hidden="true">
                   <Icon name="arrow-right" />
                 </span>

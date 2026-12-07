@@ -5,6 +5,7 @@
 // duplicarlos crea una segunda fuente de verdad.
 
 @use 'sass:color';
+@use 'sass:list';
 @use 'sass:map';
 @use 'sass:math';
 @use '@carbon/colors';
@@ -319,6 +320,13 @@ $contact-panel-inline-xlg: 40%;
 /// Va atado a PARALLAX_SHIFT de useWorkCases: 20% de 135 son 27 de marco, menos que
 /// los 35 que sobran.
 $work-case-drift-block: 135%;
+/// Las tres formas de la galeria de obscura: ancha a siete columnas, alta a cinco
+/// (misma altura que la ancha) y a sangre.
+$work-case-ratio-wide: list.slash(8.5, 7);
+$work-case-ratio-tall: list.slash(6, 7);
+$work-case-ratio-bleed: list.slash(14.6, 7);
+/// A lo que encoge el texto que sale de un enlace y de donde crece su copia (obscura).
+$work-case-slide-scale: 0.8;
 /// Lo que crece la portada con el puntero encima: el gesto de "Next project" de obscura.
 $work-case-hover-scale: 1.05;
 
