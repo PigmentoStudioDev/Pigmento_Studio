@@ -1,7 +1,7 @@
 import styles from "./NavToggle.module.scss";
 
 /**
- * El boton que abre y cierra el panel de navegacion: dos barras que se cruzan en
+ * El boton que abre y cierra el panel de navegacion: tres barras, y las de los extremos se cruzan en
  * aspa mas su etiqueta.
  *
  * Sale a molecula aunque solo lo use la cabecera porque lo que encapsula no es
@@ -32,6 +32,7 @@ export function NavToggle({ open, controls, label, onToggle }: NavToggleProps) {
       className={[styles.root, open ? styles.isOpen : styles.isClosed].join(" ")}
     >
       <span aria-hidden="true" className={styles.bars}>
+        <span className={styles.bar} />
         <span className={styles.bar} />
         <span className={styles.bar} />
       </span>
