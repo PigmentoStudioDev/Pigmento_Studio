@@ -69,6 +69,10 @@ $hidden-scale: 0.95;
     visibility brand.$duration-quarter brand.$ease-exit;
 }
 
+:global(:root.cds--g100) .backdrop {
+  background-color: brand.$surface-header-overlay-dark;
+}
+
 .isOpen .backdrop {
   opacity: 1;
   visibility: visible;
@@ -354,6 +358,10 @@ $hidden-scale: 0.95;
 .groupFeatured {
   background-color: theme.$layer-01;
   border-radius: brand.$radius-card;
+}
+
+:global(:root.cds--g100) .groupFeatured {
+  background-color: brand.$surface-raised-dark;
 }
 
 // Al PIE de la columna, no debajo de la lista principal. Es lo que hace que las

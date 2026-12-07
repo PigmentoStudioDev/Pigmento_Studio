@@ -133,3 +133,7 @@
     }
   }
 }
+
+:global(:root.cds--g100) .dialog[open]:where(:not([data-closing]))::backdrop {
+  background-color: brand.$surface-header-overlay-dark;
+}

@@ -34,6 +34,10 @@
   background-color: theme.$layer-hover-01;
 }
 
+:global(:root.cds--g100) .root:not(:hover) {
+  background-color: brand.$surface-raised-dark;
+}
+
 .root:focus-visible {
   outline: 2px solid theme.$focus;
   outline-offset: -2px;
