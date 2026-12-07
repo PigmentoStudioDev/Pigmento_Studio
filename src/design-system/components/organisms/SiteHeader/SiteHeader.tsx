@@ -13,7 +13,6 @@ import {
 import { Button, type ButtonEmphasis } from "../../atoms/Button/Button";
 import { IconButton } from "../../atoms/IconButton/IconButton";
 import type { IconName } from "../../atoms/Icon/Icon";
-import { GlassSurface } from "../../atoms/GlassSurface/GlassSurface";
 import { Logo } from "../../atoms/Logo/Logo";
 import { NavBanner, type NavBannerProps } from "../../molecules/NavBanner/NavBanner";
 import { NavLinkList, type NavLinkItem } from "../../molecules/NavLinkList/NavLinkList";
@@ -351,13 +350,7 @@ export function SiteHeader({
             del <nav> porque su geometria se mueve — se mete hacia dentro al hacer
             scroll y se abre al desplegar el panel — y si llevara el contenido, cada
             uno de esos gestos reflowaria la fila entera. */}
-        {/* <div> y no <span>: la lamina de cristal son divs, y un <span> solo admite
-            contenido de frase. La placa ya no pinta su propio fondo — lo pone el
-            cristal, que ES la superficie. Con un fondo opaco debajo, su
-            backdrop-filter difuminaria un color plano y no se veria nada. */}
-        <div aria-hidden="true" className={styles.plate}>
-          <GlassSurface />
-        </div>
+        <span aria-hidden="true" className={styles.plate} />
 
         <div ref={barRef} className={styles.bar}>
           <NavToggle open={open} controls={panelId} label={toggleLabel} onToggle={() => {

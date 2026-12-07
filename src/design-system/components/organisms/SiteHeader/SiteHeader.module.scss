@@ -143,17 +143,15 @@ $hidden-scale: 0.95;
 // Y va derivado del alto en vez de dejar que lo recorte el navegador: un radio
 // recortado no interpola. La transicion no se veria hasta que el valor declarado
 // bajase del recorte, y entonces saltaria.
-// Sin background-color propio: el fondo lo pone la lamina de cristal que lleva
-// dentro. Un color opaco aqui dejaria al backdrop-filter del cristal difuminando una
-// superficie plana — que da exactamente la misma superficie plana.
-//
-// El borde SI se queda: es el canto nitido de la pildora, y el bisel del cristal lo
-// acompana por dentro en vez de sustituirlo.
+// Editorial, como el resto del sitio (Karen, 2026-12-07): sin cristal ni desenfoque.
+// La placa es la pagina con su filete y el radio de tarjeta; la pildora queda para
+// los controles que lleva dentro.
 .plate {
   position: absolute;
   inset: 0;
   border: 1px solid theme.$border-subtle;
-  border-radius: brand.$radius-header;
+  border-radius: brand.$radius-card;
+  background-color: theme.$background;
   transition:
     inset brand.$duration-base brand.$ease-default,
     border-radius brand.$duration-base brand.$ease-default;
@@ -218,10 +216,16 @@ $hidden-scale: 0.95;
 
 // Sin margin-inline: auto — ahora la centra el grid, y dejarlo la volveria a
 // descentrar sumando su reparto al de la columna.
+// Los filetes verticales del pie: la marca en su propia columna entre el menu y las
+// acciones. Se quedan a spacing-02 del canto, lo mismo que entra la placa al hacer
+// scroll, para no asomar nunca por fuera de ella.
 .home {
   display: inline-flex;
   align-items: center;
-  padding-inline: spacing.$spacing-03;
+  align-self: stretch;
+  margin-block: spacing.$spacing-02;
+  padding-inline: spacing.$spacing-06;
+  border-inline: 1px solid theme.$border-subtle;
   color: inherit;
   text-decoration: none;
   cursor: pointer;
