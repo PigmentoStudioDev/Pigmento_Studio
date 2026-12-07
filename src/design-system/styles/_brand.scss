@@ -244,6 +244,15 @@ $z-preloader: 200;
 $surface-header-overlay: color.change(#898989, $alpha: 0.6);
 $header-overlay-blur: 0.625rem;
 
+/// El velo en modo oscuro: el gris medio aclaraba la pagina oscura en vez de mandarla
+/// al fondo (Karen, 2026-12-07). Negro, para que el panel quede por encima.
+$surface-header-overlay-dark: rgba(colors.$black, 0.6);
+
+/// Superficie elevada en modo oscuro: la banda `raised` y las columnas del menu. La
+/// capa de Carbon (gray-90) se leia gris claro sobre el fondo; esta queda a medio
+/// camino entre gray-90 y gray-100, un escalon apenas por encima de la pagina.
+$surface-raised-dark: color.mix(colors.$gray-90, colors.$gray-100, 50%);
+
 /// La barra de promos va ENCIMA de la cabecera (100): al esconderse, la pildora sale
 /// por arriba pasando por detras de la barra en vez de montarse sobre ella. El precio
 /// es que el fondo del menu abierto no la tapa, y es aceptable: la barra sigue siendo

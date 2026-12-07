@@ -29,6 +29,12 @@
   inline-size: 100%;
 }
 
+// La banda `raised` en modo oscuro: el fondo de g90 se leia gris claro sobre la pagina.
+// Solo el fondo; las tarjetas de dentro siguen en las capas de g90.
+:global(:root.cds--g100) .root[data-theme-dark='raised'] {
+  background-color: brand.$surface-raised-dark;
+}
+
 .inner {
   margin-inline: auto;
   // El aire lateral es del contenedor, no del organismo: asi todas las secciones
