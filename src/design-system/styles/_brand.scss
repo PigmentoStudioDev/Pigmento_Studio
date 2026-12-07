@@ -263,6 +263,11 @@ $z-topbar: 110;
 /// lo apaga con el resto de la pagina cuando el menu se abre.
 $z-contact-dock: 80;
 
+/// El trazo de las rayas del boton de menu: el de la etiqueta a su peso y tamano.
+$nav-toggle-stroke: 1.5px;
+/// Cuanto le sobra al aspa por lado, en fraccion de su caja: (1 - 1/raiz 2) / 2.
+$nav-toggle-cross-inset: 0.1464;
+
 /// Grosor de la barra de scroll: el escalon de 8 del gutter de la pagina.
 $scrollbar-size: spacing.$spacing-03;
 

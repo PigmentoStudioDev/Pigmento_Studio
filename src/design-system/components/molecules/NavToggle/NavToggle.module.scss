@@ -48,8 +48,11 @@
 
 // El hueco entre aspa y etiqueta se cierra al abrir. Es un detalle de un pixel que
 // nadie nombra y que hace que el boton se sienta pulsado, no conmutado.
+// Abierto el aspa no llena su caja (16 de diagonal en 16 de ancho deja 2.3 a cada lado),
+// asi que el hueco se descuenta para que la tinta quede a los mismos 8 de la etiqueta que
+// las rayas cerradas.
 .isOpen {
-  gap: spacing.$spacing-02;
+  gap: calc(#{spacing.$spacing-03} - #{spacing.$spacing-05} * #{brand.$nav-toggle-cross-inset});
 }
 
 .label {
@@ -63,10 +66,12 @@
   block-size: spacing.$spacing-03;
 }
 
+// El grueso del trazo de la etiqueta (peso 500 a 16): a 1px las rayas se leian mas
+// finas que las letras y el conjunto parecia descolgado.
 .bar {
   position: absolute;
   inset-inline: 0;
-  block-size: 1px;
+  block-size: brand.$nav-toggle-stroke;
   background-color: currentcolor;
   transition:
     transform brand.$duration-half brand.$ease-default,
@@ -77,30 +82,30 @@
 // centrado. Cada 4px y con la del medio en el centro de la altura de mayuscula de la
 // etiqueta (3.5 sobre la caja de 8), que es tambien donde se cruza el aspa.
 .isClosed .bar:nth-child(1) {
-  transform: translateY(-0.5px);
+  transform: translateY(-0.75px);
 }
 
 .isClosed .bar:nth-child(2) {
-  transform: translateY(3.5px);
+  transform: translateY(3.25px);
 }
 
 .isClosed .bar:nth-child(3) {
-  transform: translateY(7.5px);
+  transform: translateY(7.25px);
 }
 
 // En aspa: las de los extremos se juntan en el centro y giran en sentidos opuestos; la
 // del medio se apaga. A largo entero el aspa mide la altura de mayuscula (16 / raiz 2).
 .isOpen .bar:nth-child(1) {
-  transform: translateY(3.5px) rotate(-45deg);
+  transform: translateY(3.25px) rotate(-45deg);
 }
 
 .isOpen .bar:nth-child(2) {
-  transform: translateY(3.5px);
+  transform: translateY(3.25px);
   opacity: 0;
 }
 
 .isOpen .bar:nth-child(3) {
-  transform: translateY(3.5px) rotate(45deg);
+  transform: translateY(3.25px) rotate(45deg);
 }
 
 @media (prefers-reduced-motion: reduce) {
