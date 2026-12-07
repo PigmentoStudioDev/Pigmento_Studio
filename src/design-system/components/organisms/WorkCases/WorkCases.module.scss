@@ -54,6 +54,16 @@ $piece-gap: spacing.$spacing-03;
   margin-block-end: spacing.$spacing-04;
 }
 
+// La linea de la seccion: el enlace cierra la ultima columna, como el de cada caso,
+// y deja el aire de un caso hasta el primero.
+.sectionLine {
+  margin-block-end: spacing.$spacing-07;
+}
+
+.sectionLine .link {
+  grid-column: 3;
+}
+
 .client,
 .discipline,
 .link {
@@ -62,6 +72,14 @@ $piece-gap: spacing.$spacing-03;
 
 .discipline {
   color: theme.$text-secondary;
+}
+
+// Un escalon sobre las lineas de caso: con el mismo cuerpo se leia como un caso mas.
+.sectionTitle {
+  @include brandtype.style('lead');
+
+  margin: 0;
+  font-weight: inherit;
 }
 
 .link {

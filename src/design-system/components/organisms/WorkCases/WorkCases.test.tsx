@@ -34,3 +34,13 @@ describe("WorkCases", () => {
     expect(links[0]).toHaveAttribute("href", expect.stringContaining("/trabajo/calderoni"));
   });
 });
+
+describe("WorkCases en linea", () => {
+  /** Sin la cabecera de strip la seccion sigue teniendo nombre: un h2, no un rotulo suelto. */
+  it("la variante en linea conserva el titular de la seccion", () => {
+    render(<WorkCases {...PROPS} header="line" titleId="trabajo" />);
+
+    expect(screen.getByRole("heading", { level: 2, name: "Trabajo destacado" })).toHaveAttribute("id", "trabajo");
+    expect(screen.getByRole("link", { name: /Ver todo el trabajo/ })).toHaveAttribute("href", expect.stringContaining("/trabajo"));
+  });
+});
