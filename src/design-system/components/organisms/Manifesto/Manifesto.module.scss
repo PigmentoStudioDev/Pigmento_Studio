@@ -10,10 +10,13 @@
 @use '../../../styles/type' as brandtype;
 @use '@carbon/react/scss/spacing';
 
-/// La banda del resaltado, contra la linea base. Cubre de la altura de mayuscula a un
-/// pelo por debajo de la base — lo que marca un subrayador sobre una palabra.
-$mark-block-size: 0.82em;
-$mark-baseline-offset: -0.06em;
+/// La banda del resaltado, medida contra la caja del <mark> (1.21em de alto en esta
+/// fuente: 0.93 arriba de la base, 0.28 abajo). Cubre el alto entero del glifo, de la
+/// cola de la g (-0.20em) al asta de la b y el punto de la i (0.70em), con un margen
+/// de 0.04em: con 0.82em quedaba en la altura de x y las astas se salian (Karen,
+/// 2026-12-07). 1em es tambien el interlineado, asi que dos lineas no se pisan.
+$mark-block-size: 1em;
+$mark-baseline-offset: 0.036em;
 
 /// Lado de la pieza que brota. La referencia va a 20vw — un cartel por palabra — y
 /// aqui se queda en menos de la mitad: a ese tamano las piezas tapaban la frase que
@@ -105,8 +108,8 @@ $underline-offset: 0.1em;
   // mayusculas y cortaba las letras por la mitad. En un titular con interlineado 1 no
   // se nota; a 150px de cuerpo, se nota mucho.
   //
-  // Medidas en `em` para que sigan al cuerpo: la banda cubre de la altura de
-  // mayuscula a un pelo por debajo de la base, que es donde cae un subrayador.
+  // Medidas en `em` para que sigan al cuerpo: la banda cubre el glifo entero, de la
+  // cola al asta.
   background-size: calc(var(--pg-highlight-progress, 0) * 100%) $mark-block-size;
   background-position: left 0 bottom $mark-baseline-offset;
 }
