@@ -37,8 +37,8 @@ export interface WorkCase {
 
 export interface WorkCasesProps {
   /**
-   * `strip`, la cabecera de las demas secciones; `line`, una sola linea con el nombre
-   * y el atajo, como el "Featured" de sylvain.co: para cuando la frase de encima ya
+   * `strip`, la cabecera de las demas secciones; `line`, una sola linea con el nombre,
+   * como el "Featured" de sylvain.co, y el atajo al archivo solo al pie (`closingLabel`): para cuando la frase de encima ya
    * hace de titular de la seccion.
    */
   header?: "strip" | "line";
@@ -49,7 +49,7 @@ export interface WorkCasesProps {
   cases: WorkCase[];
   ctaLabel: string;
   ctaHref: string;
-  /** El cierre bajo la rejilla, al mismo destino que `ctaHref`: quien llega al final ya no ve el de arriba. */
+  /** El cierre bajo la rejilla, a `ctaHref`. En `line` es el unico atajo al archivo: con otro arriba eran dos enlaces al mismo destino. */
   closingLabel?: string;
   /** "Ver caso": el enlace de cada tarjeta y lo que dice el cursor sobre la foto. */
   caseLabel: string;
@@ -88,9 +88,6 @@ export function WorkCases({
               {title}
             </Heading>
           </ScrollHighlight>
-          <Button href={ctaHref} icon="arrow-right">
-            {ctaLabel}
-          </Button>
         </div>
       ) : (
         <div className={styles.header}>

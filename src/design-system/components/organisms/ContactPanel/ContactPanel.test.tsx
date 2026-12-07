@@ -97,7 +97,7 @@ describe("ContactPanel", () => {
     const navigate = vi.fn((event: React.MouseEvent) => event.preventDefault());
     render(
       <>
-        <a href="/contacto" onClick={navigate}>
+        <a href={PROPS.path} onClick={navigate}>
           Hablemos
         </a>
         <ContactPanel {...PROPS} />

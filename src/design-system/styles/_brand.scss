@@ -618,56 +618,8 @@ $roll-descender: 0.15em;
 /// titular haria un viaje ridiculo y el parrafo uno enorme.
 $reveal-distance: 1.5em;
 
-/// ---------------------------------------------------------------------------
-/// Superficie de cristal
-///
-/// Valores de ILUMINACION, no de marca. Describen como se comporta un material
-/// frente a la luz — el tinte de la lamina, sus dos reflejos especulares, sus dos
-/// cantos y el halo interior — y por eso no salen del mapa de tema de Carbon: no
-/// existe un rol semantico "brillo especular", y forzarlos a uno los volveria
-/// mentira en cuanto alguien cambiara ese token por otro motivo.
-///
-/// Tampoco cambian entre modo claro y oscuro, y es deliberado: el reflejo de un
-/// cristal es blanco mire lo que mire por detras. Lo que cambia es lo que se ve a
-/// traves, y de eso ya se encarga el backdrop-filter.
-///
-/// Salen de la rampa de grises de Carbon con un alfa encima en vez de un hex
-/// suelto: asi el dia que la marca sustituya la rampa, el cristal la sigue.
-/// ---------------------------------------------------------------------------
-
-/// Cuerpo del tinte, y la UNICA perilla de transparencia del efecto: subirlo opaca
-/// el cristal, bajarlo lo deja en un filtro casi puro. El efecto original va al 15%
-/// y a ese valor la barra flota sin llegar a leerse como una superficie.
-///
-/// Es una OPACIDAD y no un color, y esa es la diferencia que hace que el cristal se
-/// re-tematice: el tinte lo mezcla el componente sobre el token de superficie que
-/// toque en cada zona, asi que la barra sigue siendo clara en claro y oscura en
-/// oscuro. Un color fijo aqui la dejaria clara siempre y se cargaria la adopcion de
-/// tema de la cabecera.
-$glass-fill-opacity: 95%;
-
-/// Tinte oscuro que se funde en color-burn para dar cuerpo al cristal. Es el unico
-/// valor oscuro del conjunto: sin el, la lamina se lee como niebla blanca.
-$glass-burn: colors.$gray-100;
-
-/// Reflejos especulares. El fuerte marca el canto por donde entra la luz; el suave
-/// es su rebote en el canto opuesto, y por eso pesa menos.
-$glass-highlight-strong: rgba(colors.$white, 0.8);
-$glass-highlight-soft: rgba(colors.$white, 0.5);
-
-/// Los dos cantos del bisel. Mismo gris, distinto peso: el que da la luz y el que
-/// queda a contraluz.
-$glass-edge-light: rgba(colors.$gray-40, 0.5);
-$glass-edge-dark: rgba(colors.$gray-40, 0.3);
-
-/// Halo interior: la luz que queda atrapada dentro del grosor de la lamina.
-$glass-inner-glow: rgba(colors.$gray-10, 0.3);
-
-/// Desenfoque y saturacion del fondo. La saturacion por encima de 100% es lo que
-/// evita que el cristal se lea como un simple velo gris: un cristal real conserva
-/// el color de lo que hay detras, solo lo difumina.
+/// Desenfoque del fondo de un cristal (el pie de los retratos del equipo).
 $glass-blur: 0.75em;
-$glass-saturation: 120%;
 
 /// Altura a la que se normaliza un logo dentro de una tira. Es lo unico que se
 /// puede igualar por CSS entre marcas: sus proporciones y su peso optico son
