@@ -335,6 +335,7 @@
       "titleHighlight": "they say",
       "label": "Clients",
       "intro": "Clients who have been through this, in their own words.",
+      "quoteLabel": "Comment",
       "items": {
         "first": {
           "title": "A brand the team already knows how to use",
