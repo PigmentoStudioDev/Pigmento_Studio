@@ -188,7 +188,6 @@ $radius-mark: $radius-06;
 // su minimo de 992 cae en lg (1056) y su tope no tiene equivalente, porque Carbon
 // se detiene en 1584.
 $container-content: map.get(grid.$grid-breakpoints, 'lg', 'width');
-$container-wide: map.get(grid.$grid-breakpoints, 'max', 'width');
 
 /// El tercer escalon, y el unico que NO sale de la reticula: Carbon se detiene en
 /// 1584 y la referencia llega a 1920.
