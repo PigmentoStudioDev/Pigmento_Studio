@@ -19,10 +19,11 @@ import styles from "./Section.module.scss";
 export type SectionTheme = ThemeAssignment;
 /**
  * `full` va a sangre sin techo, para lo que tiene que llegar de borde a borde (una
- * tira, un marquee). `strip` es la seccion a sangre cuyo CONTENIDO si para: el fondo
+ * tira, un marquee). `measure` es `strip` con el ancho de la frase del manifiesto, para
+ * que lo que sigue a ella no se salga de su linea. `strip` es la seccion a sangre cuyo CONTENIDO si para: el fondo
  * sigue a todo lo ancho y lo de dentro se centra bajo $container-full.
  */
-export type SectionWidth = "content" | "wide" | "full" | "strip";
+export type SectionWidth = "content" | "wide" | "full" | "strip" | "measure";
 export type SectionSpacing = "none" | "compact" | "default" | "loose";
 
 export interface SectionProps {
@@ -63,6 +64,7 @@ const WIDTH: Record<SectionWidth, string> = {
   wide: styles.widthWide,
   full: styles.widthFull,
   strip: styles.widthStrip,
+  measure: styles.widthMeasure,
 };
 
 const SPACING: Record<SectionSpacing, string> = {

@@ -1,0 +1,112 @@
+@use '../../../styles/carbon-config';
+
+@use '../../../styles/brand' as brand;
+@use '../../../styles/type' as brandtype;
+@use '@carbon/react/scss/breakpoint';
+@use '@carbon/react/scss/spacing';
+@use '@carbon/react/scss/theme';
+
+.root {
+  padding-inline: spacing.$spacing-06;
+}
+
+.sectionLine {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: spacing.$spacing-05;
+  margin-block-end: spacing.$spacing-07;
+}
+
+.sectionTitle,
+.name {
+  @include brandtype.style('lead');
+
+  margin: 0;
+  font-weight: inherit;
+}
+
+.link {
+  @include brandtype.style('body');
+
+  display: inline-flex;
+  align-items: center;
+  gap: spacing.$spacing-02;
+  color: theme.$text-primary;
+  text-decoration: none;
+  transition: color brand.$duration-tint brand.$ease-tint;
+
+  &:hover {
+    color: theme.$text-secondary;
+  }
+
+  &:focus-visible {
+    outline: 2px solid theme.$focus;
+    outline-offset: 2px;
+  }
+}
+
+.linkIcon {
+  display: inline-flex;
+  inline-size: 1em;
+  block-size: 1em;
+}
+
+.linkIcon svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  border-block-end: 1px solid theme.$border-subtle;
+  list-style: none;
+}
+
+.row {
+  border-block-start: 1px solid theme.$border-subtle;
+}
+
+// Dos columnas con el gutter de 8: el texto empieza donde empieza la columna derecha
+// de Trabajo destacado.
+.line {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: spacing.$spacing-03;
+  align-items: baseline;
+  padding-block: spacing.$spacing-06;
+
+  @include breakpoint.breakpoint-down('md') {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: spacing.$spacing-03;
+  }
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  gap: spacing.$spacing-05;
+}
+
+// Cifras de ancho fijo: con las proporcionales "[01]" es mas estrecho y los titulos
+// no caian en la misma vertical.
+.index {
+  @include brandtype.style('label');
+
+  color: theme.$text-secondary;
+  font-variant-numeric: tabular-nums;
+}
+
+.text {
+  @include brandtype.style('body');
+
+  margin: 0;
+  color: theme.$text-secondary;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link {
+    transition: none;
+  }
+}

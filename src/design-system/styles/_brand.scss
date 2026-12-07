@@ -203,6 +203,9 @@ $container-content: map.get(grid.$grid-breakpoints, 'lg', 'width');
 /// cubre la ventana no tiene ese problema. Son dos medidas distintas que hasta
 /// ahora compartian numero por accidente.
 $container-full: 120rem;
+/// El ancho de la frase del manifiesto sobre su contenedor, y el de las secciones que
+/// la siguen (`Section width="measure"`): una sola linea de lectura para todas.
+$measure-ratio: 0.8;
 
 /// El ancho minimo de una tarjeta dentro de una reticula que se reacomoda sola.
 ///

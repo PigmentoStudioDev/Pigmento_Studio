@@ -6,13 +6,12 @@ import { routing } from "@/i18n/routing";
 import { Section } from "@/design-system/components/layout/Section/Section";
 import { Manifesto } from "@/design-system/components/organisms/Manifesto/Manifesto";
 import { Services } from "@/design-system/components/organisms/Services/Services";
-import { ValueCards } from "@/design-system/components/organisms/ValueCards/ValueCards";
+import { ValueRows } from "@/design-system/components/organisms/ValueRows/ValueRows";
 import { Marquee } from "@/design-system/components/molecules/Marquee/Marquee";
 import { WorkCases } from "@/design-system/components/organisms/WorkCases/WorkCases";
 import { HeroStatement } from "@/design-system/components/organisms/HeroStatement/HeroStatement";
 import { getHero } from "../hero";
 import { getFeaturedPieces, getWorkProjects } from "@/cms/projects";
-import { getTeamMembers } from "@/cms/team";
 import { getManifesto } from "../manifesto";
 import { getServices } from "../services";
 import { getValues } from "../values";
@@ -77,11 +76,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   // Las mismas piezas que el escaparate del menu, y ahi esta la gracia: el
   // manifiesto ensena trabajo dos strips antes del portafolio sin duplicarlo.
   // Consultas independientes: en serie sumarian sus tiempos al primer byte.
-  const [pieces, projects, members] = await Promise.all([
-    getFeaturedPieces(locale),
-    getWorkProjects(locale),
-    getTeamMembers(locale),
-  ]);
+  const [pieces, projects] = await Promise.all([getFeaturedPieces(locale), getWorkProjects(locale)]);
   const tHero = await getTranslations("home.hero");
   const tValues = await getTranslations("home.values");
   const tWork = await getTranslations("home.work");
@@ -115,7 +110,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
       {/* Un bloque por caso en tres columnas, como zapiensdesign.com (2026-12-07): los
           carriles con anchos libres no caian en ninguna columna de la pagina. La frase
           del manifiesto hace de titular; aqui solo queda la linea, como en sylvain.co. */}
-      <Section width="full" spacing="loose" labelledBy={WORK_TITLE_ID}>
+      <Section width="measure" spacing="loose" labelledBy={WORK_TITLE_ID}>
         <WorkCases {...work} header="line" titleId={WORK_TITLE_ID} />
       </Section>
 
@@ -128,12 +123,13 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
           de imagen, que esta justo dentro, y la guia trazada del proceso. El gris se
           reserva ahora para lo unico que lo necesita de verdad: ser FONDO de unas
           tarjetas blancas. */}
-      {/* A ancho completo como Trabajo destacado: en un contenedor propio sus bordes
-          caian 35px mas adentro y la pagina se leia como dos sitios pegados. En la
+      {/* Al ancho de la frase del manifiesto (`measure`, decision de Karen 2026-12-07), igual que
+          Trabajo destacado y los valores: el fondo va a sangre y el contenido para en
+          la misma linea en cualquier pantalla. En la
           capa `raised` (decision de Karen, 2026-12-07): una separacion ligera del
           trabajo, y las tarjetas, en $layer-01, quedan blancas sobre el gris. */}
       <Section
-        width="full"
+        width="measure"
         spacing="loose"
         theme={{ light: "raised", dark: "raised" }}
         labelledBy={SERVICES_TITLE_ID}
@@ -158,8 +154,8 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
       {/* Sin aire abajo, y la strip siguiente sin aire arriba: la rueda ya trae su
           propio hueco en el arco y con los dos paddings la pagina se partia ahi
           (decision de Karen, 2026-10-26). */}
-      <Section width="full" spacing="loose" spacingEnd="none" labelledBy={VALUES_TITLE_ID}>
-        <ValueCards {...getValues(tValues, members)} titleId={VALUES_TITLE_ID} highlightFamily="pink" />
+      <Section width="measure" spacing="loose" labelledBy={VALUES_TITLE_ID}>
+        <ValueRows {...getValues(tValues)} titleId={VALUES_TITLE_ID} />
       </Section>
 
       {/* La tira de logos, ahora con los clientes reales (ronda 2 de Pigmento,

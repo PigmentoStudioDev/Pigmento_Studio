@@ -6,6 +6,7 @@
 @use '../../../styles/carbon-config';
 
 @use '../../../styles/brand' as brand;
+@use '@carbon/react/scss/breakpoint';
 @use '@carbon/react/scss/spacing';
 @use '@carbon/react/scss/theme';
 
@@ -60,6 +61,22 @@
 .widthStrip .inner {
   max-inline-size: brand.$container-full;
   padding-inline: 0;
+}
+
+// `strip` al ancho de la frase del manifiesto (decision de Karen, 2026-12-07): el
+// contenido del organismo, descontado su aire de 24, mide lo mismo que la frase y se
+// centra con ella. En movil la frase ya llena la pantalla, y una rejilla al 80% se
+// quedaba estrecha: ahi es `strip`.
+.widthMeasure .inner {
+  max-inline-size: brand.$container-full;
+  padding-inline: 0;
+}
+
+@include breakpoint.breakpoint('md') {
+  .widthMeasure .inner > * {
+    inline-size: calc((100% - 2 * #{spacing.$spacing-06}) * #{brand.$measure-ratio} + 2 * #{spacing.$spacing-06});
+    margin-inline: auto;
+  }
 }
 
 // El ritmo vertical es de la seccion, nunca del organismo. Un organismo que trae

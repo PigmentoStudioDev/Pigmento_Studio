@@ -1,5 +1,4 @@
-import type { ValueCardsProps } from "@/design-system/components/organisms/ValueCards/ValueCards";
-import type { TeamMemberData } from "@/cms/team";
+import type { ValueRowsProps } from "@/design-system/components/organisms/ValueRows/ValueRows";
 
 /**
  * Los valores del estudio. Viven en app/ por lo mismo que el resto del contenido.
@@ -16,34 +15,10 @@ const KEYS = ["direct", "tested", "sameTable", "criteria", "measured"] as const;
 // El solido de cada valor: dos personas que se hablan, la esfera que se pone a prueba,
 // la mesa comun, el sello que dura y los escalones que se miden.
 
-/** Las caras que caben antes de que la fila deje de leerse de un vistazo; el resto va en la cuenta. */
-const MAX_FACES = 8;
-
-export function getValues(t: Translate, members: TeamMemberData[] = []): ValueCardsProps {
-  const faces = members.slice(0, MAX_FACES).map(({ photo }) => ({ src: photo.src, width: photo.width, height: photo.height }));
-  const rest = members.length - faces.length;
-
+export function getValues(t: Translate): ValueRowsProps {
   return {
     title: t("title"),
-    titleHighlight: t("titleHighlight"),
-    intro: t("intro"),
-    cards: KEYS.map((key, index) => ({
-      title: t(`cards.${key}.title`),
-      text: t(`cards.${key}.text`),
-      position: t("position", { current: index + 1, total: KEYS.length }),
-    })),
-    ...(faces.length > 0
-      ? {
-          people: { faces, ...(rest > 0 ? { count: t("people.count", { count: rest }) } : {}) },
-        }
-      : {}),
+    values: KEYS.map((key) => ({ title: t(`cards.${key}.title`), text: t(`cards.${key}.text`) })),
     cta: { label: t("cta"), href: "/nosotros" },
-    labels: {
-      carousel: t("carousel"),
-      previous: t("previous"),
-      next: t("next"),
-      picker: t("picker"),
-      drag: t("drag"),
-    },
   };
 }

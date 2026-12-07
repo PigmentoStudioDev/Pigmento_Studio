@@ -70,9 +70,26 @@ export function useWorkCases<T extends HTMLElement>({ columnLead = true }: WorkC
           if (isReduced) return;
 
           cards.forEach((card) => {
+            const line = card.querySelector<HTMLElement>(SELECTOR.line);
+            if (line) {
+              gsap.fromTo(
+                line,
+                { autoAlpha: 0, y: LINE_RISE },
+                {
+                  autoAlpha: 1,
+                  y: 0,
+                  duration: duration("onehalf"),
+                  ease: REVEAL_EASE,
+                  clearProps: "opacity,visibility,transform",
+                  scrollTrigger: { trigger: line, start: `clamp(${REVEAL_START})`, once: true },
+                },
+              );
+            }
+
             const frame = card.querySelector<HTMLElement>(SELECTOR.frame);
             const drift = frame?.querySelector<HTMLElement>(SELECTOR.drift);
             const image = drift?.querySelector<HTMLElement>("img");
+            // Sin foto (una fila de texto) solo entra la linea.
             if (!frame || !drift || !image) return;
 
             gsap
@@ -94,21 +111,6 @@ export function useWorkCases<T extends HTMLElement>({ columnLead = true }: WorkC
               },
             );
 
-            const line = card.querySelector<HTMLElement>(SELECTOR.line);
-            if (line) {
-              gsap.fromTo(
-                line,
-                { autoAlpha: 0, y: LINE_RISE },
-                {
-                  autoAlpha: 1,
-                  y: 0,
-                  duration: duration("onehalf"),
-                  ease: REVEAL_EASE,
-                  clearProps: "opacity,visibility,transform",
-                  scrollTrigger: { trigger: line, start: `clamp(${REVEAL_START})`, once: true },
-                },
-              );
-            }
 
             // Una columna en movil: no hay derecha que adelantar.
             if (isMobileLandscape || !columnLead) return;
