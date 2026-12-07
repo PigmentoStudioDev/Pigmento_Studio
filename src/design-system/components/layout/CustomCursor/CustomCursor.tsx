@@ -67,15 +67,10 @@ export function CustomCursor() {
 
         <div className={styles.scramble}>
           <span className={styles.scrambleText} data-cursor-text-target="" />
-          <svg className={styles.chevron} viewBox="0 0 22 39" fill="none">
-            <path
-              d="M1.875 36.875L19.375 19.375L1.875 1.875"
-              stroke="currentColor"
-              strokeWidth="5"
-              strokeMiterlimit="10"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
+          {/* La flecha de Icon (arrow-right), copiada: layout/ no importa atomos. */}
+          <svg className={styles.chevron} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="m12 5 7 7-7 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </div>
       </div>

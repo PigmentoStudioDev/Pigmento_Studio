@@ -1,4 +1,3 @@
-@use 'sass:map';
 @use '../../../styles/carbon-config';
 
 @use '../../../styles/brand' as brand;
@@ -18,9 +17,6 @@ $arrow-offset-y: -0.125rem;
 /// gesto, no un gesto propio.
 $drag-press: 0.92;
 
-/// El chevron de la pastilla: el verde de la familia candy lima, la marca en vez del
-/// verde suelto de la referencia.
-$chevron-color: map.get(map.get(brand.$candy-families, 'lime'), saturated);
 
 // Fija y sin caja propia: las capas se posicionan contra la ventana. Lleva la zona de
 // tema que pone el hook, asi que los tokens de abajo cambian con lo que hay debajo.
@@ -146,10 +142,12 @@ $chevron-color: map.get(map.get(brand.$candy-families, 'lime'), saturated);
   gap: spacing.$spacing-03;
   align-items: center;
   justify-content: center;
-  block-size: 2em;
-  padding-inline: spacing.$spacing-04;
-  border-radius: brand.$radius-03;
-  background-color: theme.$background-inverse;
+  // El boton primario pequeno del sistema (Karen, 2026-12-07): placa solida de tinta,
+  // esquina de control y la talla de su etiqueta. Toma la zona de lo que tiene debajo.
+  block-size: brand.$control-block-s;
+  padding-inline: brand.$control-inline-s;
+  border-radius: brand.$radius-control-square;
+  background-color: theme.$text-primary;
   color: theme.$text-inverse;
   opacity: 0;
   transform: translateX(0%) scale(1) rotate(0.001deg);
@@ -171,14 +169,14 @@ $chevron-color: map.get(map.get(brand.$candy-families, 'lime'), saturated);
 }
 
 .scrambleText {
-  @include brandtype.style('label');
+  @include brandtype.style('control-s');
 
   white-space: nowrap;
 }
 
 .chevron {
-  inline-size: 0.375em;
-  color: $chevron-color;
+  inline-size: 1em;
+  block-size: 1em;
 }
 
 @media (prefers-reduced-motion: reduce) {
