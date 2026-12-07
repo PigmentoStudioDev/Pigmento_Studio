@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useSyncExternalStore, type CSSProperties } from "react";
 import { useMarquee, type MarqueeDirection } from "../../../motion/useMarquee";
 import { getServerThemeMode, getThemeMode, subscribeThemeMode } from "../../../theme/mode";
 import { isLightZone, resolveZone, themeZoneClass, type ThemeAssignment } from "../../../theme/zone";
@@ -206,6 +206,7 @@ export function Marquee({
                       loading="lazy"
                       decoding="async"
                       className={styles.logo}
+                      style={{ "--logo-ratio": logo.width / logo.height } as CSSProperties}
                     />
                   </div>
               ))

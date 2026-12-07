@@ -110,6 +110,25 @@ describe("Marquee", () => {
     expect(dark.container.firstElementChild?.className).not.toMatch(/onLight/);
   });
 
+  // El ratio es lo que la hoja usa para igualar el area optica de logos dispares.
+  it("cada logo publica su aspect ratio", () => {
+    const { container } = render(
+      <Marquee
+        kind="logos"
+        copies={1}
+        logoTone="color"
+        items={[
+          { src: "/logos/c.png", alt: "Ancho", width: 600, height: 100 },
+          { src: "/logos/d.png", alt: "Cuadrado", width: 160, height: 160 },
+        ]}
+      />,
+    );
+
+    const [ancho, cuadrado] = Array.from(container.querySelectorAll("img"));
+    expect(ancho.style.getPropertyValue("--logo-ratio")).toBe("6");
+    expect(cuadrado.style.getPropertyValue("--logo-ratio")).toBe("1");
+  });
+
   it("no tiene violaciones de accesibilidad", async () => {
     const { container } = render(<Marquee kind="logos" items={LOGOS} theme={{ light: "dark" }} />);
 
