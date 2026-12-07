@@ -71,12 +71,14 @@
   transition: transform brand.$duration-half brand.$ease-default;
 }
 
+// Las dos rayas centradas en la altura de mayuscula de la etiqueta, como el aspa: a 2
+// y 6 quedaban medio pixel por debajo de "Menu".
 .isClosed .bar:first-child {
-  transform: translateY(2px);
+  transform: translateY(1.5px);
 }
 
 .isClosed .bar:last-child {
-  transform: translateY(6px);
+  transform: translateY(5.5px);
 }
 
 // En aspa: las dos barras se juntan en el centro y giran en sentidos opuestos. A
