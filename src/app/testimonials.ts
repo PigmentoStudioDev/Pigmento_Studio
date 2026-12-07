@@ -1,4 +1,5 @@
 import type { TestimonialsProps } from "@/design-system/components/organisms/Testimonials/Testimonials";
+import type { TestimonialGridProps } from "@/design-system/components/organisms/TestimonialGrid/TestimonialGrid";
 
 /**
  * Lo que dicen los clientes.
@@ -31,4 +32,16 @@ export function getTestimonials(t: Translate): TestimonialsProps {
       company: t(`items.${key}.company`),
     })),
   };
+}
+
+/**
+ * Las de la home: la cabecera de linea y cuatro como maximo, dos filas de dos.
+ *
+ * TODO(copy): marcadores hasta que Pigmento pase resenas reales (pedidas por Karen,
+ * 2026-12-07). Publicar una es sustituir su entrada en es y en.
+ */
+const HOME_MAX = 4;
+
+export function getHomeTestimonials(t: Translate): TestimonialGridProps {
+  return { title: t("title"), testimonials: getTestimonials(t).testimonials.slice(0, HOME_MAX) };
 }
