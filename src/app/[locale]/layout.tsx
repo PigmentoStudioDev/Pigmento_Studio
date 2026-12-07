@@ -3,7 +3,6 @@ import Script from "next/script";
 import type { Metadata } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ProgressiveBlur } from "@/design-system/components/atoms/ProgressiveBlur/ProgressiveBlur";
 import { CustomCursor } from "@/design-system/components/layout/CustomCursor/CustomCursor";
 import { PageTransition } from "@/design-system/components/layout/PageTransition/PageTransition";
 import { SmoothScroll } from "@/design-system/components/layout/SmoothScroll/SmoothScroll";
@@ -182,11 +181,6 @@ export default async function RootLayout({
           {/* La cortina entre paginas. Se monta una vez aqui para que sobreviva a cada
               navegacion: montarla dentro de una ruta la destruiria con la pagina que tapa. */}
           <PageTransition pigments={TRANSITION_PIGMENTS} />
-          {/* Antes que la cabecera: difumina lo que pasa por DEBAJO de la barra
-              conforme se acerca al borde, para que la barra pueda ir sin fondo
-              propio sobre un hero de video. Detras de ella tambien por z-index
-              (90 contra 100) — encima la difuminaria a ella. */}
-          <ProgressiveBlur />
           <SiteHeader {...getNavigation(t, pieces)} />
           {children}
           {/* Chrome de pagina, como la cabecera: va aqui y no envuelto en un
