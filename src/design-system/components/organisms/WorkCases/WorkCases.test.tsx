@@ -41,7 +41,8 @@ describe("WorkCases en linea", () => {
     render(<WorkCases {...PROPS} header="line" titleId="trabajo" />);
 
     expect(screen.getByRole("heading", { level: 2, name: "Trabajo destacado" })).toHaveAttribute("id", "trabajo");
-    expect(screen.getByRole("link", { name: /Ver todo el trabajo/ })).toHaveAttribute("href", expect.stringContaining("/trabajo"));
+    // El atajo al archivo va solo al pie: arriba y abajo eran dos enlaces al mismo destino.
+    expect(screen.queryByRole("link", { name: /Ver todo el trabajo/ })).toBeNull();
   });
 });
 

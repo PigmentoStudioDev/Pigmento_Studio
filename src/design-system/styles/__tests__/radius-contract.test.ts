@@ -88,8 +88,7 @@ describe('contrato de radios', () => {
    * lo tiene vigilado por este mismo contrato, asi que nada se escapa: la forma sigue
    * saliendo de la escala, solo que un nivel mas arriba.
    *
-   * Existe porque una lamina decorativa que cubre a su padre — GlassSurface sobre la
-   * pildora de la barra — tiene que adaptarse a la forma que la contenga sin
+   * Existe porque una lamina decorativa que cubre a su padre tiene que adaptarse a la forma que la contenga sin
    * conocerla. Declarar un escalon ahi seria PEOR que no declararlo: la lamina
    * asomaria por las esquinas de cualquier caja que no midiera lo que ella supone, y
    * el sintoma es un borde recto asomando bajo una esquina redonda.
