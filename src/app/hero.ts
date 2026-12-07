@@ -35,7 +35,7 @@ export const HERO_PIECES: HeroBandItem[] = PIECES.map((file) => ({ src: `/hero/$
 
 type Translate = (key: string) => string;
 
-/** El texto del hero. `ctaHref` lo pone la ruta: es el ancla de la llamada final. */
+/** El texto del hero. `ctaHref` lo pone la ruta: /contacto, que abre el panel de contacto. */
 export function getHero(t: Translate, ctaHref: string): HeroStatementProps {
   return {
     eyebrow: t("eyebrow"),

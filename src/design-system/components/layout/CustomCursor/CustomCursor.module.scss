@@ -35,6 +35,14 @@ $chevron-color: map.get(map.get(brand.$candy-families, 'lime'), saturated);
   pointer-events: none;
   // Sin fondo propio: la zona de Carbon solo tiene que redeclarar los tokens.
   background: none;
+  // Lo que el UA pone a un popover: caja centrada a su contenido, borde y relleno.
+  inline-size: auto;
+  block-size: auto;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  color: inherit;
 }
 
 // Nada se ve hasta que el hook marca el documento. Sin JS, en tactil o con

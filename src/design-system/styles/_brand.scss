@@ -306,6 +306,13 @@ $image-band-scrim: color.change(colors.$black, $alpha: 0.66);
 /// toque llevar la imagen.
 $image-band-scrim-stop: 58%;
 
+/// El panel de contacto, de zapiensdesign.com: una tarjeta fija a la derecha con 8 de
+/// aire a cada canto, sobre el velo del menu abierto. El ancho crece en proporcion
+/// inversa a la pantalla: en movil es toda, y en escritorio deja ver la pagina.
+$contact-panel-inline-md: 75%;
+$contact-panel-inline-lg: 50%;
+$contact-panel-inline-xlg: 40%;
+
 /// La banda va en BLANCO Y NEGRO con contraste alto.
 ///
 /// Es la unica foto grande de la home y la unica que no es trabajo de un cliente: en

@@ -1,0 +1,141 @@
+@use '../../../styles/carbon-config';
+
+@use '../../../styles/brand' as brand;
+@use '../../../styles/type' as brandtype;
+@use '@carbon/react/scss/breakpoint';
+@use '@carbon/react/scss/spacing';
+@use '@carbon/react/scss/theme';
+
+// La tarjeta fija a la derecha con 8 de aire a cada canto. Entra deslizando desde su
+// propio borde; zapiensdesign.com aparece en seco, y un panel que llega sin recorrido
+// no dice de donde viene ni por donde se va.
+//
+// La posicion pisa la del UA (centrado con margin auto) y solo cuenta abierta: un
+// `display` sin acotar a [open] mostraria el dialogo cerrado.
+.dialog {
+  position: fixed;
+  inset: spacing.$spacing-03 spacing.$spacing-03 spacing.$spacing-03 auto;
+  inline-size: calc(100% - 2 * #{spacing.$spacing-03});
+  max-inline-size: none;
+  block-size: auto;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: brand.$radius-card;
+  background-color: theme.$layer-01;
+  color: theme.$text-primary;
+  translate: calc(100% + #{spacing.$spacing-03}) 0;
+  transition-property: translate, display, overlay;
+  transition-duration: brand.$duration-half;
+  transition-timing-function: brand.$ease-exit;
+  transition-behavior: allow-discrete;
+
+  @include breakpoint.breakpoint('md') {
+    inline-size: brand.$contact-panel-inline-md;
+  }
+
+  @include breakpoint.breakpoint('lg') {
+    inline-size: brand.$contact-panel-inline-lg;
+  }
+
+  @include breakpoint.breakpoint('xlg') {
+    inline-size: brand.$contact-panel-inline-xlg;
+  }
+
+  &::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background-color: transparent;
+    transition-property: background-color, backdrop-filter, display, overlay;
+    transition-duration: brand.$duration-half;
+    transition-timing-function: brand.$ease-exit;
+    transition-behavior: allow-discrete;
+  }
+}
+
+// `data-closing` es la salida donde el navegador no sabe sacarlo del top layer con
+// transicion: el dialogo sigue abierto mientras vuelve a su sitio.
+.dialog[open]:where(:not([data-closing])) {
+  translate: 0 0;
+  transition-duration: brand.$duration-case;
+  transition-timing-function: brand.$ease-case;
+
+  @starting-style {
+    translate: calc(100% + #{spacing.$spacing-03}) 0;
+  }
+
+  // El mismo velo que el menu abierto: gris medio y la pagina difuminada debajo.
+  &::backdrop {
+    background-color: brand.$surface-header-overlay;
+    backdrop-filter: blur(brand.$header-overlay-blur);
+    transition-duration: brand.$duration-case;
+    transition-timing-function: brand.$ease-case;
+
+    @starting-style {
+      background-color: transparent;
+    }
+  }
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100%;
+  padding-block: spacing.$spacing-03 spacing.$spacing-06;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: spacing.$spacing-06 spacing.$spacing-03;
+}
+
+.label {
+  @include brandtype.style('label');
+
+  margin: 0;
+  color: theme.$text-secondary;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: spacing.$spacing-05;
+  padding: spacing.$spacing-07 spacing.$spacing-06 0;
+}
+
+.title {
+  @include brandtype.style('subtitle');
+
+  margin: 0;
+}
+
+.intro {
+  @include brandtype.style('body');
+
+  margin: 0 0 spacing.$spacing-05;
+  color: theme.$text-secondary;
+}
+
+// Sin recorrido: el panel aparece y se va con el velo, sin deslizar.
+@media (prefers-reduced-motion: reduce) {
+  .dialog,
+  .dialog[open]:where(:not([data-closing])) {
+    translate: 0 0;
+    transition-property: opacity, display, overlay;
+    opacity: 0;
+  }
+
+  .dialog[open]:where(:not([data-closing])) {
+    opacity: 1;
+
+    @starting-style {
+      translate: 0 0;
+      opacity: 0;
+    }
+  }
+}

@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect } from "react";
+import { TOP_LAYER_EVENT } from "../../../motion/topLayer";
 import { useCustomCursor } from "../../../motion/useCustomCursor";
 import styles from "./CustomCursor.module.scss";
 
@@ -19,8 +21,23 @@ import styles from "./CustomCursor.module.scss";
 export function CustomCursor() {
   const rootRef = useCustomCursor<HTMLDivElement>();
 
+  // En el top layer como popover: es la unica forma de quedar encima de un <dialog>
+  // modal. Sale y vuelve a entrar cada vez que algo se abre ahi, para ser el ultimo.
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root?.showPopover) return;
+
+    const raise = () => {
+      if (root.matches(":popover-open")) root.hidePopover();
+      root.showPopover();
+    };
+    raise();
+    window.addEventListener(TOP_LAYER_EVENT, raise);
+    return () => window.removeEventListener(TOP_LAYER_EVENT, raise);
+  }, [rootRef]);
+
   return (
-    <div ref={rootRef} className={styles.root} aria-hidden="true">
+    <div ref={rootRef} className={styles.root} aria-hidden="true" popover="manual">
       <div className={styles.follower} data-cursor-follower="" data-cursor-state="">
         {/* El disco de arrastre: dos flechas y la etiqueta del gesto. Centrado en el
             puntero, asi que no tiene que voltearse en los bordes. */}

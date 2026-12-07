@@ -227,6 +227,7 @@
     },
     "cta": {
       "label": "Contact",
+      "close": "Close",
       "intro": "A half-formed idea is fine: we'll reply by email with the next steps.",
       "title": "Tell us what you have in mind and let's see where your brand starts.",
       "titleHighlight": "where your brand starts",

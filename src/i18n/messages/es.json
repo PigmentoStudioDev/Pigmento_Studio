@@ -227,6 +227,7 @@
     },
     "cta": {
       "label": "Contacto",
+      "close": "Cerrar",
       "intro": "Una idea a medias también sirve: te respondemos por correo con los siguientes pasos.",
       "title": "Cuéntanos qué tienes en mente y vemos por dónde empieza tu marca.",
       "titleHighlight": "por dónde empieza tu marca",
