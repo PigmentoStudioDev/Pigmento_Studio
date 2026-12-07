@@ -73,9 +73,10 @@ export default async function Trabajo({ params }: PageProps<"/[locale]/trabajo">
             viewList: tWork("viewList"),
             viewSwitch: tWork("viewSwitch"),
             filterAll: tWork("filterAll"),
-            filterLabel: tWork("filterLabel"),
-            filterSectorLabel: tWork("filterSectorLabel"),
-            filterResults: tWork("filterResults"),
+            filterSummary: tWork("filterSummary"),
+            filterClear: tWork("filterClear"),
+            filterDiscipline: tWork("filterDiscipline"),
+            filterSector: tWork("filterSector"),
           }}
         />
       </Section>

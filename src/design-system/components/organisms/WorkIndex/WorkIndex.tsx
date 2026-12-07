@@ -4,7 +4,7 @@ import { useState } from "react";
 import { buildWorkGridRows } from "../ProjectGrid/workGrid";
 import { ProjectGrid } from "../ProjectGrid/ProjectGrid";
 import { ProjectList } from "../ProjectList/ProjectList";
-import { WorkFilter, type WorkFilterOption } from "../WorkFilter/WorkFilter";
+import { WorkFilterPanel, type WorkFilterPanelOption } from "../WorkFilterPanel/WorkFilterPanel";
 import styles from "./WorkIndex.module.scss";
 
 /**
@@ -28,9 +28,9 @@ export interface WorkIndexItem {
 export interface WorkIndexProps {
   items: WorkIndexItem[];
   /** Las disciplinas con al menos un proyecto, ya traducidas. "Todos" lo pone el componente. */
-  filters: WorkFilterOption[];
+  filters: WorkFilterPanelOption[];
   /** Los sectores con al menos un proyecto, ya traducidos. Se combinan con la disciplina. */
-  sectors: WorkFilterOption[];
+  sectors: WorkFilterPanelOption[];
   title: string;
   titleId: string;
   labels: {
@@ -39,9 +39,10 @@ export interface WorkIndexProps {
     viewList: string;
     viewSwitch: string;
     filterAll: string;
-    filterLabel: string;
-    filterSectorLabel: string;
-    filterResults: string;
+    filterSummary: string;
+    filterClear: string;
+    filterDiscipline: string;
+    filterSector: string;
   };
 }
 
@@ -76,32 +77,25 @@ export function WorkIndex({ items, filters, sectors, title, titleId, labels }: W
   const visible = items.filter(
     (item) => (filter === ALL || item.discipline === filter) && (sector === ALL || item.sector === sector),
   );
-  const options: WorkFilterOption[] = [{ value: ALL, label: labels.filterAll }, ...filters];
-  const sectorOptions: WorkFilterOption[] = [{ value: ALL, label: labels.filterAll }, ...sectors];
+  const options: WorkFilterPanelOption[] = [{ value: ALL, label: labels.filterAll }, ...filters];
+  const sectorOptions: WorkFilterPanelOption[] = [{ value: ALL, label: labels.filterAll }, ...sectors];
 
   return (
     <div className={styles.root}>
       <h1 id={titleId} className={styles.hiddenTitle}>
         {title}
       </h1>
-      {/* Una sola fila y sin contador arriba (ronda 3 de Pigmento, 2026-12-07): el primer
-          proyecto tiene que entrar en el primer pantallazo. La cifra sigue en la barra fija. */}
+      {/* Plegado de entrada: el primer proyecto tiene que entrar en el primer pantallazo
+          (ronda 3 de Pigmento, 2026-12-07). La cifra sigue en la barra fija. */}
       <div className={styles.filters}>
-        <WorkFilter
-          options={options}
-          value={filter}
-          onChange={setFilter}
-          count={visible.length}
-          readout={false}
-          labels={{ group: labels.filterLabel, results: labels.filterResults }}
-        />
-        <WorkFilter
-          options={sectorOptions}
-          value={sector}
-          onChange={setSector}
-          count={visible.length}
-          readout={false}
-          labels={{ group: labels.filterSectorLabel, results: labels.filterResults }}
+        <WorkFilterPanel
+          allValue={ALL}
+          groups={[
+            { name: "discipline", legend: labels.filterDiscipline, options, value: filter },
+            { name: "sector", legend: labels.filterSector, options: sectorOptions, value: sector },
+          ]}
+          onChange={(group, value) => (group === "sector" ? setSector(value) : setFilter(value))}
+          labels={{ summary: labels.filterSummary, clear: labels.filterClear }}
         />
       </div>
       {/* La clave remonta la vista al filtrar: el gesto de entrada de las filas se rearma. */}

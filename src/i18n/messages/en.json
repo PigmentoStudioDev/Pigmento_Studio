@@ -138,9 +138,10 @@
       "viewList": "List view",
       "viewSwitch": "View",
       "filterAll": "All",
-      "filterLabel": "Filter by discipline",
-      "filterSectorLabel": "Filter by sector",
-      "filterResults": "projects",
+      "filterSummary": "Filter",
+      "filterClear": "Clear",
+      "filterDiscipline": "Discipline",
+      "filterSector": "Sector",
       "drag": "Drag"
     },
     "services": {
