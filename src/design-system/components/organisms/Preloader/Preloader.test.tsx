@@ -3,6 +3,9 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { PAGE_STATUS, PRELOADER_SEEN_KEY } from "../../../motion/pageReady";
 import { Preloader } from "./Preloader";
 
+// gsap no se carga en el test: un import que acaba despues del entorno lo tumba.
+vi.mock("../../../motion/gsap", () => ({ loadMotion: () => new Promise(() => undefined) }));
+
 const html = () => document.documentElement;
 
 const IMAGES = Array.from({ length: 9 }, (_, index) => ({
