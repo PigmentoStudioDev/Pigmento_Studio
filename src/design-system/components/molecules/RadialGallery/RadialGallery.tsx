@@ -293,6 +293,13 @@ export function RadialGallery({ images, intervalMs = DEFAULT_INTERVAL_MS }: Radi
               alt=""
               width={image.width}
               height={image.height}
+              // Sin sizes, next/image pide el doble del ancho intrinseco (hasta 3840)
+              // para una miniatura de ~113px: catorce fotos completas al cargar la home.
+              // El banner solo existe desde lg, donde la miniatura ronda el 8% de la ventana.
+              sizes="10vw"
+              // El menu cerrado esta en el DOM y cerca de la ventana: lazy no lo frena, asi que
+              // al menos no compite con lo que si se ve.
+              fetchPriority="low"
               draggable={false}
               className={styles.thumb}
             />
