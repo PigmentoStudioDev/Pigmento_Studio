@@ -160,7 +160,7 @@ export function ValueCards({
           titleHighlight={titleHighlight}
           intro={intro}
           titleId={titleId}
-          align="center" highlightFamily={highlightFamily}
+          highlightFamily={highlightFamily}
         />
         {cta ? (
           <ScrollReveal by="block">
@@ -245,7 +245,7 @@ export function ValueCards({
                     ))}
                   </div>
 
-                  <IconButton icon="arrow-right" label={labels.next} emphasis="primary" onClick={byHand(() => go(1))} />
+                  <IconButton icon="arrow-right" label={labels.next} onClick={byHand(() => go(1))} />
                 </ControlBar>
               </div>
             ) : null}

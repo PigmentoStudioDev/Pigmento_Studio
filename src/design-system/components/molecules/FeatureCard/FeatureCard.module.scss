@@ -90,7 +90,7 @@
 }
 
 .name {
-  @include brandtype.style('lead');
+  @include brandtype.style('subtitle');
 
   margin: spacing.$spacing-06 0 0;
 }

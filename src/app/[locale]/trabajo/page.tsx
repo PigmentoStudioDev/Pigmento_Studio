@@ -88,7 +88,7 @@ export default async function Trabajo({ params }: PageProps<"/[locale]/trabajo">
       {/* La misma strip negra en los dos modos que la de la home (decision de Karen,
           2026-10-26); la placa de dentro no se toca. */}
       <Section width="strip" spacing="loose" theme={{ light: "dark", dark: "dark" }} labelledBy={CTA_TITLE_ID}>
-        <FinalCta {...getFinalCta(tCta, locale)} titleId={CTA_TITLE_ID} highlightFamily="tangerine" onSubmit={sendContact} />
+        <FinalCta {...getFinalCta(tCta, locale)} titleId={CTA_TITLE_ID} highlightFamily="pink" onSubmit={sendContact} />
       </Section>
     </main>
   );
