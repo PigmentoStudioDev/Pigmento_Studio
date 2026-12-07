@@ -7,10 +7,7 @@ import { PROJECT_SECTORS } from "@/collections/sectors";
 import { alternatesFor } from "@/app/seo";
 import { Section } from "@/design-system/components/layout/Section/Section";
 import { WorkIndex, type WorkIndexItem } from "@/design-system/components/organisms/WorkIndex/WorkIndex";
-import { FinalCta } from "@/design-system/components/organisms/FinalCta/FinalCta";
 import { routing } from "@/i18n/routing";
-import { sendContact } from "../../contact-action";
-import { getFinalCta } from "../../cta";
 
 /**
  * Trabajo: el portafolio publicado en filas de tres columnas (ritmo de la referencia). Indexable: es contenido
@@ -20,7 +17,6 @@ import { getFinalCta } from "../../cta";
  * enlace que la lleva.
  */
 const TITLE_ID = "trabajo-titulo";
-const CTA_TITLE_ID = "contacto";
 const DISCIPLINES = ["branding", "web", "motion", "marketing"] as const;
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/trabajo">): Promise<Metadata> {
@@ -37,10 +33,9 @@ export default async function Trabajo({ params }: PageProps<"/[locale]/trabajo">
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
 
-  const [t, tWork, tCta, projects] = await Promise.all([
+  const [t, tWork, projects] = await Promise.all([
     getTranslations("nav.estudio"),
     getTranslations("home.work"),
-    getTranslations("home.cta"),
     getWorkProjects(locale),
   ]);
 
@@ -83,12 +78,6 @@ export default async function Trabajo({ params }: PageProps<"/[locale]/trabajo">
             filterResults: tWork("filterResults"),
           }}
         />
-      </Section>
-
-      {/* La misma strip negra en los dos modos que la de la home (decision de Karen,
-          2026-10-26); la placa de dentro no se toca. */}
-      <Section width="strip" spacing="loose" theme={{ light: "dark", dark: "dark" }} labelledBy={CTA_TITLE_ID}>
-        <FinalCta {...getFinalCta(tCta, locale)} titleId={CTA_TITLE_ID} highlightFamily="pink" onSubmit={sendContact} />
       </Section>
     </main>
   );
