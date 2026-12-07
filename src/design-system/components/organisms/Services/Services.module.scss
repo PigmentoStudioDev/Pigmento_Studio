@@ -9,9 +9,6 @@
 @use '@carbon/react/scss/spacing';
 @use '@carbon/react/scss/theme';
 
-// Medidas de zapiensdesign.com/services, tomadas del mirror: doce columnas con gutter
-// de 8. Sin su columna fija, el texto va en las cinco primeras y las placas en las
-// cinco ultimas, con dos de aire en medio (en Zapiens, una de cuatro).
 .root {
   padding-inline: spacing.$spacing-06;
 }
@@ -50,66 +47,83 @@
   }
 }
 
+// Las tarjetas de Zapiens con el gutter de 8 de la pagina. Alla van tres por fila;
+// con cuatro disciplinas, dos y dos, para que ninguna quede sola en su fila.
 .list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: spacing.$spacing-03;
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-// La tarjeta de thelonelypixel: se pega arriba y la siguiente sube por encima. Solo
-// sticky, sin escala ni fundido: el gesto es tapar, no alejar. Dentro, la rejilla de
-// doce del bloque de Zapiens.
-.card {
-  position: sticky;
-  inset-block-start: brand.$stack-card-top;
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: spacing.$spacing-03;
-  row-gap: spacing.$spacing-07;
-  overflow: hidden;
-  margin-block-end: spacing.$spacing-08;
-  padding: spacing.$spacing-07;
-  border: 1px solid theme.$border-subtle;
-  border-radius: brand.$radius-stack-card;
-  background-color: theme.$layer-01;
-  color: theme.$text-primary;
-
-  &:last-child {
-    margin-block-end: 0;
-  }
 
   @include breakpoint.breakpoint-down('md') {
     grid-template-columns: minmax(0, 1fr);
   }
-
-  @include breakpoint.breakpoint('lg') {
-    inset-block-start: brand.$stack-card-top-lg;
-    padding: spacing.$spacing-10;
-  }
 }
 
-.copy {
-  grid-column: 1 / 6;
+// Radio 16 con 8 de marco y 16 abajo, como alla; la foto lleva 16 - 8 para ser
+// concentrica. En la banda gris la tarjeta es la capa blanca.
+.card {
   display: flex;
   flex-direction: column;
-  gap: spacing.$spacing-12;
-
-  @include breakpoint.breakpoint-down('md') {
-    grid-column: 1 / -1;
-    gap: spacing.$spacing-07;
-  }
+  gap: spacing.$spacing-07;
+  padding: spacing.$spacing-03 spacing.$spacing-03 spacing.$spacing-05;
+  border-radius: brand.$radius-card;
+  background-color: theme.$layer-01;
 }
 
-// Nombre y frase en un solo titular, en dos tonos: lo que es y lo que promete.
-.heading {
-  @include brandtype.style('subtitle');
+.frame {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  border-radius: brand.$radius-piece;
+  background-color: theme.$layer-02;
+}
+
+// El parallax mueve esta capa y la entrada escala la foto: dos nodos, sin pisarse.
+.drift {
+  position: absolute;
+  inset: 0 0 auto;
+  block-size: brand.$work-case-drift-block;
+}
+
+.image {
+  object-fit: cover;
+}
+
+// Indice y nombre arriba, el texto al pie: en Zapiens la caja mide lo mismo en las
+// tres tarjetas y el texto cae en la misma linea aunque ocupe distinto.
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: spacing.$spacing-09;
+  padding: 0 spacing.$spacing-05 spacing.$spacing-03;
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: spacing.$spacing-05;
+}
+
+// Cifras de ancho fijo: con las proporcionales "[01]" cambia de ancho entre tarjetas.
+.index {
+  @include brandtype.style('body');
+
+  font-variant-numeric: tabular-nums;
+}
+
+.name {
+  @include brandtype.style('body');
 
   margin: 0;
   font-weight: inherit;
-}
-
-.claim {
-  color: theme.$text-secondary;
+  text-align: end;
 }
 
 .text {
@@ -117,29 +131,4 @@
 
   margin: 0;
   color: theme.$text-secondary;
-}
-
-// Las placas de Zapiens, una debajo de otra con 8 entre ellas. Alla son blancas sobre
-// gris; aqui la tarjeta ya es la capa blanca y van una capa por encima.
-.plates {
-  grid-column: 8 / -1;
-  display: flex;
-  flex-direction: column;
-  gap: spacing.$spacing-03;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  @include breakpoint.breakpoint-down('md') {
-    grid-column: 1 / -1;
-  }
-}
-
-.plate {
-  @include brandtype.style('label');
-
-  padding: spacing.$spacing-04 spacing.$spacing-05;
-  border-radius: brand.$radius-piece;
-  background-color: theme.$layer-02;
-  color: theme.$text-primary;
 }

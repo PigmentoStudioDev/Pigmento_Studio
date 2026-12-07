@@ -6,7 +6,7 @@ import { routing } from "@/i18n/routing";
 import { Section } from "@/design-system/components/layout/Section/Section";
 import { Manifesto } from "@/design-system/components/organisms/Manifesto/Manifesto";
 import { Services } from "@/design-system/components/organisms/Services/Services";
-import { ValueRows } from "@/design-system/components/organisms/ValueRows/ValueRows";
+import { ValueStack } from "@/design-system/components/organisms/ValueStack/ValueStack";
 import { TestimonialGrid } from "@/design-system/components/organisms/TestimonialGrid/TestimonialGrid";
 import { getHomeTestimonials } from "../testimonials";
 import { Marquee } from "@/design-system/components/molecules/Marquee/Marquee";
@@ -14,7 +14,6 @@ import { WorkCases } from "@/design-system/components/organisms/WorkCases/WorkCa
 import { HeroStatement } from "@/design-system/components/organisms/HeroStatement/HeroStatement";
 import { getHero } from "../hero";
 import { getFeaturedPieces, getWorkProjects } from "@/cms/projects";
-import { getService } from "@/cms/services";
 import { getManifesto } from "../manifesto";
 import { getServices } from "../services";
 import { getValues } from "../values";
@@ -80,14 +79,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   // Las mismas piezas que el escaparate del menu, y ahi esta la gracia: el
   // manifiesto ensena trabajo dos strips antes del portafolio sin duplicarlo.
   // Consultas independientes: en serie sumarian sus tiempos al primer byte.
-  const [pieces, projects, branding, web, motion, marketing] = await Promise.all([
-    getFeaturedPieces(locale),
-    getWorkProjects(locale),
-    getService("branding", locale),
-    getService("web", locale),
-    getService("motion", locale),
-    getService("marketing", locale),
-  ]);
+  const [pieces, projects] = await Promise.all([getFeaturedPieces(locale), getWorkProjects(locale)]);
   const tHero = await getTranslations("home.hero");
   const tValues = await getTranslations("home.values");
   const tWork = await getTranslations("home.work");
@@ -146,7 +138,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         labelledBy={SERVICES_TITLE_ID}
       >
         <Services
-          {...getServices(tServices, { branding, web, motion, marketing })}
+          {...getServices(tServices, projects)}
           titleId={SERVICES_TITLE_ID}
           highlightFamily="lime"
         />
@@ -167,7 +159,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
           propio hueco en el arco y con los dos paddings la pagina se partia ahi
           (decision de Karen, 2026-10-26). */}
       <Section width="measure" spacing="loose" labelledBy={VALUES_TITLE_ID}>
-        <ValueRows {...getValues(tValues)} titleId={VALUES_TITLE_ID} />
+        <ValueStack {...getValues(tValues)} titleId={VALUES_TITLE_ID} />
       </Section>
 
       {/* Lo que dice el estudio, quien lo confirma y, en la tira, para quien se hizo.
