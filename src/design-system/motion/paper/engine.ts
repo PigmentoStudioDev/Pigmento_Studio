@@ -94,7 +94,7 @@ function createGpu(canvas: HTMLCanvasElement): Gpu | null {
     const paper = createProgram(gl, FULLSCREEN_VERTEX, PAPER_FRAGMENT);
     return { gl, sim, paper, triangle: createVao(gl, paper, FULLSCREEN_TRIANGLE) };
   } catch (error) {
-    console.warn('[paper] falling back to CSS grain, shader setup failed', error);
+    console.warn('[paper] falling back to CSS background, shader setup failed', error);
     return null;
   }
 }
@@ -115,7 +115,7 @@ export interface PaperOptions {
 /**
  * Arranca el papel en un canvas que llena `container`. Los eventos del puntero se
  * escuchan en el padre del contenedor, la seccion cuyo contenido va encima. null si
- * no hay WebGL2: el grano CSS ya esta puesto. La funcion devuelta lo para y deja el CSS.
+ * no hay WebGL2: el fondo liso ya esta puesto. La funcion devuelta lo para y deja el CSS.
  */
 export function startPaper(container: HTMLElement, canvas: HTMLCanvasElement, { reducedMotion, ticker, host: listenOn }: PaperOptions): (() => void) | null {
   const gpu = createGpu(canvas);
@@ -431,7 +431,7 @@ export function startPaper(container: HTMLElement, canvas: HTMLCanvasElement, { 
     host.removeEventListener('pointerleave', onPointerLeave);
     host.removeEventListener('pointerdown', onPointerDown, { capture: true });
     canvas.removeEventListener('webglcontextlost', onContextLost);
-    // Primero el CSS: el grano del contenedor vuelve en el mismo frame en que se oculta el canvas.
+    // Primero el CSS: el fondo del contenedor vuelve en el mismo frame en que se oculta el canvas.
     delete container.dataset.paperGl;
     canvas.hidden = true;
     releaseTrail();

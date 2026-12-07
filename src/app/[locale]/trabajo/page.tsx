@@ -65,7 +65,7 @@ export default async function Trabajo({ params }: PageProps<"/[locale]/trabajo">
 
   return (
     <main id="main">
-      <Section width="full" spacing="none" surface="solid" labelledBy={TITLE_ID}>
+      <Section width="full" spacing="none" labelledBy={TITLE_ID}>
         <WorkIndex
           items={items}
           filters={filters}
