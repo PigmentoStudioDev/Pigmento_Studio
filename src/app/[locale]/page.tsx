@@ -122,7 +122,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
           sin techo: las filas salen por el borde de la ventana, y cortadas contra un
           contenedor de 1920 dejarian de leerse como algo que pasa por delante. Sin
           tema asignado: sigue al modo del sitio, como el resto de strips. */}
-      <Section width="full" spacing="loose" spacingEnd="default" labelledBy={WORK_TITLE_ID}>
+      <Section width="full" spacing="loose" labelledBy={WORK_TITLE_ID}>
         <WorkRows {...getWork(tWork, projects)} titleId={WORK_TITLE_ID} highlightFamily="periwinkle" />
       </Section>
 
@@ -138,7 +138,6 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
       <Section
         width="wide"
         spacing="loose"
-        spacingEnd="default"
         labelledBy={SERVICES_TITLE_ID}
       >
         <Services {...getServices(tServices)} titleId={SERVICES_TITLE_ID} />
