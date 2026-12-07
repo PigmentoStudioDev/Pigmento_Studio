@@ -174,13 +174,13 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
       </Section>
 
       {/* La tira de logos, ahora con los clientes reales (ronda 2 de Pigmento,
-          2026-11-23). Llegan a color y varios con placa blanca, asi que la tira va
-          clara en los dos modos: sobre negro las placas se leerian como cajas. */}
+          2026-11-23). Sigue el modo del sitio: en oscuro los logos se invierten y la
+          placa blanca se funde con el fondo (Marquee, colorLogosDark). */}
       <Section width="full" spacing="none">
         <Marquee
           kind="logos"
           direction="left"
-          theme={{ light: "light", dark: "light" }}
+          theme={{ light: "light", dark: "dark" }}
           logoTone="color"
           items={[...CLIENT_LOGOS]}
         />
