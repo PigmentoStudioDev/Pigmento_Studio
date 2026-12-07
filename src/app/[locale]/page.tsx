@@ -9,7 +9,7 @@ import { Services } from "@/design-system/components/organisms/Services/Services
 import { Testimonials } from "@/design-system/components/organisms/Testimonials/Testimonials";
 import { ValueCards } from "@/design-system/components/organisms/ValueCards/ValueCards";
 import { Marquee } from "@/design-system/components/molecules/Marquee/Marquee";
-import { WorkRows } from "@/design-system/components/organisms/WorkRows/WorkRows";
+import { WorkCases } from "@/design-system/components/organisms/WorkCases/WorkCases";
 import { HeroStatement } from "@/design-system/components/organisms/HeroStatement/HeroStatement";
 import { getHero } from "../hero";
 import { getFeaturedPieces, getWorkProjects } from "@/cms/projects";
@@ -18,7 +18,7 @@ import { getManifesto } from "../manifesto";
 import { getTestimonials } from "../testimonials";
 import { getServices } from "../services";
 import { getValues } from "../values";
-import { getWork } from "../work";
+import { getWorkCases } from "../work";
 import { alternatesFor } from "../seo";
 import { CLIENT_LOGOS } from "../client-logos";
 
@@ -113,13 +113,11 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
       </Section>
 
       {/* El trabajo, despues de decir que hacemos y antes de lo que se puede
-          contratar: primero como se ve, luego la oferta. A sangre y
-          sin techo: las filas salen por el borde de la ventana, y cortadas contra un
-          contenedor de 1920 dejarian de leerse como algo que pasa por delante. Sin
-          tema asignado: sigue al modo del sitio, como el resto de strips. */}
-      {/* Sin aire de entrada propio: el marco fijo de WorkRows ya lo pone, y sumados eran 160. */}
-      <Section width="full" spacing="loose" spacingStart="none" labelledBy={WORK_TITLE_ID}>
-        <WorkRows {...getWork(tWork, projects)} titleId={WORK_TITLE_ID} highlightFamily="pink" />
+          contratar: primero como se ve, luego la oferta. */}
+      {/* Un bloque por caso en tres columnas, como zapiensdesign.com (2026-12-07): los
+          carriles con anchos libres no caian en ninguna columna de la pagina. */}
+      <Section width="full" spacing="loose" labelledBy={WORK_TITLE_ID}>
+        <WorkCases {...getWorkCases(tWork, projects)} titleId={WORK_TITLE_ID} highlightFamily="pink" />
       </Section>
 
       {/* ACTO III — la oferta y como se trabaja. Empieza aqui: quien acaba de ver las

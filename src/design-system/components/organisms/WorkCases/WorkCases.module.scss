@@ -1,0 +1,149 @@
+@use '../../../styles/carbon-config';
+
+@use '../../../styles/brand' as brand;
+@use '../../../styles/type' as brandtype;
+@use '@carbon/react/scss/breakpoint';
+@use '@carbon/react/scss/spacing';
+@use '@carbon/react/scss/theme';
+
+// Medidas de zapiensdesign.com: tres columnas iguales con 8 entre piezas, la linea
+// del caso pegada a sus piezas y aire de bloque entre un caso y el siguiente.
+$piece-gap: spacing.$spacing-03;
+
+.root {
+  padding-inline: spacing.$spacing-06;
+}
+
+.header {
+  position: relative;
+  margin-block-end: spacing.$spacing-09;
+}
+
+// En la linea del titular, al otro extremo, como estaba en los carriles.
+.cta {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+
+  @include breakpoint.breakpoint-down('md') {
+    position: static;
+    margin-block-start: spacing.$spacing-05;
+  }
+}
+
+.cases {
+  display: flex;
+  flex-direction: column;
+  gap: spacing.$spacing-10;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// La linea y las piezas comparten columnas: el nombre cae sobre la primera, la
+// disciplina sobre la segunda y el enlace cierra la tercera.
+.line,
+.pieces {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: $piece-gap;
+}
+
+.line {
+  align-items: baseline;
+  margin-block-end: spacing.$spacing-04;
+}
+
+.client,
+.discipline,
+.link {
+  @include brandtype.style('body');
+}
+
+.discipline {
+  color: theme.$text-secondary;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: spacing.$spacing-02;
+  justify-self: end;
+  color: theme.$text-primary;
+  text-decoration: none;
+  transition: color brand.$duration-tint brand.$ease-tint;
+
+  &:hover {
+    color: theme.$text-secondary;
+  }
+
+  &:focus-visible {
+    outline: 2px solid theme.$focus;
+    outline-offset: 2px;
+  }
+}
+
+.linkIcon {
+  display: inline-flex;
+  inline-size: 1em;
+  block-size: 1em;
+}
+
+.linkIcon svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+// Cada pieza manda su alto por su proporcion; la fila no se iguala.
+.pieces {
+  align-items: start;
+}
+
+.piece {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: brand.$radius-piece;
+  background-color: theme.$layer-01;
+}
+
+.frameSquare {
+  aspect-ratio: 1 / 1;
+}
+
+.frameWide {
+  aspect-ratio: 16 / 9;
+}
+
+.frameTall {
+  aspect-ratio: 3 / 4;
+}
+
+.image {
+  object-fit: cover;
+}
+
+// En movil una columna: la linea se apila y queda la portada, que es la que
+// representa al caso. Tres piezas apiladas por caso alargaban la home sin sumar.
+@include breakpoint.breakpoint-down('md') {
+  .line,
+  .pieces {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .line {
+    row-gap: spacing.$spacing-02;
+  }
+
+  .link {
+    justify-self: start;
+  }
+
+  .piece:not(:first-child) {
+    display: none;
+  }
+
+  .piece:first-child {
+    aspect-ratio: 4 / 5;
+  }
+}
