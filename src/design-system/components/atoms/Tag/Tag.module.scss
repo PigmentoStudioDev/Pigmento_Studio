@@ -4,6 +4,7 @@
 @use '../../../styles/type' as brandtype;
 @use '../../../styles/component-tokens' as component;
 @use '@carbon/react/scss/spacing';
+@use '@carbon/react/scss/theme';
 
 // Los tokens tag-* son la tercera capa de la plantilla. Los tonos NO son los diez
 // colores de Carbon: son tres intenciones de la marca, y cada una elige que token
@@ -18,6 +19,8 @@
   // mismo texto mono dentro, y se leian como dos sistemas.
   block-size: brand.$chip-block-size;
   padding-inline: spacing.$spacing-04;
+  // El filete fino de la pildora de thelonelypixel.co.uk, como SectionChip.
+  border: 1px solid theme.$border-subtle;
   border-radius: brand.$radius-chip;
   white-space: nowrap;
 }
