@@ -211,7 +211,7 @@ export function ContactForm({ copy, locale, topics, fields = {}, onSubmit }: Con
               {copy.successTitle.replace("{name}", firstName)}
             </h3>
             <p className={styles.successText}>{copy.successText}</p>
-            <Button emphasis="secondary" onClick={again}>
+            <Button onClick={again}>
               {copy.again}
             </Button>
           </div>

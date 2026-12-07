@@ -87,7 +87,7 @@ export function WorkCases({
               {title}
             </Heading>
           </ScrollHighlight>
-          <Button href={ctaHref} emphasis="secondary" icon="arrow-right">
+          <Button href={ctaHref} icon="arrow-right">
             {ctaLabel}
           </Button>
         </div>
