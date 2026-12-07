@@ -87,12 +87,9 @@ export function WorkCases({
               {title}
             </Heading>
           </ScrollHighlight>
-          <Link className={styles.link} href={ctaHref}>
-            <SlideLabel text={ctaLabel} />
-            <span className={styles.linkIcon} aria-hidden="true">
-              <Icon name="arrow-right" />
-            </span>
-          </Link>
+          <Button href={ctaHref} emphasis="secondary" icon="arrow-right">
+            {ctaLabel}
+          </Button>
         </div>
       ) : (
         <div className={styles.header}>

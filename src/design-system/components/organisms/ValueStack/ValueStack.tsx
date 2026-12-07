@@ -1,15 +1,13 @@
 "use client";
 
-import { Link } from "@/i18n/navigation";
 import type { CycledCandyFamily } from "../../../theme/candy";
 import { useWorkCases } from "../../../motion/useWorkCases";
 import { Heading } from "../../atoms/Heading/Heading";
-import { Icon } from "../../atoms/Icon/Icon";
+import { Button } from "../../atoms/Button/Button";
 import { SectionChip } from "../../atoms/SectionChip/SectionChip";
 import { Subheading } from "../../atoms/Subheading/Subheading";
 import { ScrollHighlight } from "../../layout/ScrollHighlight/ScrollHighlight";
 import { ScrollReveal } from "../../layout/ScrollReveal/ScrollReveal";
-import { SlideLabel } from "../../molecules/SlideLabel/SlideLabel";
 import styles from "./ValueStack.module.scss";
 
 /**
@@ -70,12 +68,9 @@ export function ValueStack({ label, title, titleHighlight, highlightFamily, intr
         ) : null}
 
         <ScrollReveal by="block">
-          <Link className={styles.link} href={cta.href}>
-            <SlideLabel text={cta.label} />
-            <span className={styles.linkIcon} aria-hidden="true">
-              <Icon name="arrow-right" />
-            </span>
-          </Link>
+          <Button href={cta.href} emphasis="secondary" icon="arrow-right">
+            {cta.label}
+          </Button>
         </ScrollReveal>
       </header>
 

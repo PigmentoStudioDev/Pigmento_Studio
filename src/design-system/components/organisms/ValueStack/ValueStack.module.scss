@@ -45,37 +45,6 @@
   }
 }
 
-.link {
-  @include brandtype.style('body');
-
-  display: inline-flex;
-  align-items: center;
-  gap: spacing.$spacing-02;
-  color: theme.$text-primary;
-  text-decoration: none;
-  transition: color brand.$duration-tint brand.$ease-tint;
-
-  &:hover {
-    color: theme.$text-secondary;
-  }
-
-  &:focus-visible {
-    outline: 2px solid theme.$focus;
-    outline-offset: 2px;
-  }
-}
-
-.linkIcon {
-  display: inline-flex;
-  inline-size: 1em;
-  block-size: 1em;
-}
-
-.linkIcon svg {
-  inline-size: 100%;
-  block-size: 100%;
-}
-
 .list {
   margin: 0;
   padding: 0;
@@ -159,8 +128,3 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .link {
-    transition: none;
-  }
-}
