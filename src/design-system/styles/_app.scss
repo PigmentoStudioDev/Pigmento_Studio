@@ -329,6 +329,23 @@ body:has(> main[data-footer='off']) > footer {
   animation: none;
 }
 
+// El chrome con nombre propio (cabecera, barra de promos, cursor) es el mismo en las dos
+// paginas: se queda quieto y nitido encima del barrido. Con el fundido por defecto del
+// navegador (0.25 s) se desdoblaba en fantasma y acababa antes que el barrido (0.4 s):
+// dos ritmos en el mismo cambio. `*` pesa menos que `root`, asi que el barrido sigue.
+:root[data-page-transition]::view-transition-group(*),
+:root[data-page-transition]::view-transition-new(*) {
+  animation: none;
+}
+
+:root[data-page-transition]::view-transition-old(*) {
+  display: none;
+}
+
+:root[data-page-transition]::view-transition-old(root) {
+  display: block;
+}
+
 :root[data-page-transition]::view-transition-old(root),
 :root[data-page-transition]::view-transition-new(root) {
   mix-blend-mode: normal;
