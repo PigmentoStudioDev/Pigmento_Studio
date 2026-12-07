@@ -6,6 +6,7 @@
 @use '../../../styles/carbon-config';
 
 @use '../../../styles/brand' as brand;
+@use '../../../styles/rule';
 @use '@carbon/react/scss/breakpoint';
 @use '@carbon/react/scss/spacing';
 @use '@carbon/react/scss/theme';
@@ -23,6 +24,8 @@
   // moverla a _carbon-config obligaria a index.scss a dejar de configurar el suyo
   // y cambiaria la referencia sin marca de theme-contract.test.ts.
   background-color: theme.$background;
+  @include rule.dot-grid;
+
   // El color tambien se resuelve aqui: el que hereda del <body> ya viene calculado
   // con el tema del sitio, y una seccion con otro tema leeria el de fuera.
   color: theme.$text-primary;
