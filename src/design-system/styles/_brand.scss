@@ -687,6 +687,11 @@ $rule-dot-size: 1px;
 $rule-dot-pitch: spacing.$spacing-02;
 $rule-dot-ink: 28%;
 
+/// La trama de las bandas (rule.dot-grid): el punto del filete cada 16px, una celda
+/// de la rejilla de spacing. Hace que el fondo de una banda deje de ser un plano
+/// (Karen, 2026-12-07) sin volver al grano, que agrisaba lo claro.
+$surface-dot-pitch: spacing.$spacing-05;
+
 /// Fondo de la tira de logos a color en zona clara: blanco puro. Varios logos de
 /// cliente traen su placa blanca, y sobre el gris del papel se leian como cajas.
 $surface-logo-strip: colors.$white;

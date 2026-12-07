@@ -14,6 +14,8 @@
   padding-block-start: spacing.$spacing-10;
   padding-inline: spacing.$spacing-06;
   background-color: theme.$background;
+  @include rule.dot-grid;
+
   color: theme.$text-primary;
 }
 

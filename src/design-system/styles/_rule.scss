@@ -23,6 +23,15 @@ $-sides: (
   inline-end: (180deg, right top, $-dot 100%),
 );
 
+/// La trama de puntos de las bandas: el mismo punto y la misma tinta del filete,
+/// repetidos en rejilla. Se pinta ENCIMA del color de fondo, asi que sigue al tema de
+/// la zona sin redeclarar nada. Fija al origen de la caja: dos bandas seguidas
+/// arrancan su trama en su propio borde.
+@mixin dot-grid {
+  background-image: radial-gradient(circle, $-ink $-dot * 0.5, transparent $-dot * 0.5 + 0.5px);
+  background-size: brand.$surface-dot-pitch brand.$surface-dot-pitch;
+}
+
 /// @param $sides block-start | block-end | inline-start | inline-end, los que hagan falta.
 @mixin dotted($sides...) {
   $images: ();
