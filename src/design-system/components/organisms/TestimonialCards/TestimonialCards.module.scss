@@ -6,36 +6,42 @@
 @use '@carbon/react/scss/spacing';
 @use '@carbon/react/scss/theme';
 
-.root {
-  padding-inline: spacing.$spacing-06;
-}
-
-// La cabecera de Armory: chip, titular y entradilla apilados a la izquierda.
+// La cabecera de Armory: chip, titular y entradilla apilados a la izquierda, en la
+// medida de las demas secciones; las tarjetas van a sangre, como alla.
 .header {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: spacing.$spacing-05;
   margin-block-end: spacing.$spacing-10;
+  padding-inline: spacing.$spacing-06;
+
+  @include breakpoint.breakpoint('md') {
+    inline-size: calc((100% - 2 * #{spacing.$spacing-06}) * #{brand.$measure-ratio} + 2 * #{spacing.$spacing-06});
+    margin-inline: auto;
+  }
 }
 
 .intro p {
   max-inline-size: 48ch;
 }
 
-// Pegadas y con filete, como alla. Dos por fila en la medida de la pagina —son cuatro,
-// asi ninguna queda sola— y una en movil.
+// Pegadas y con filete, como alla: las cuatro en una fila desde lg, dos y dos en
+// tableta y una en movil.
 .list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   margin: 0;
   padding: 0;
   border-block-start: 1px solid theme.$border-subtle;
-  border-inline-start: 1px solid theme.$border-subtle;
   list-style: none;
 
   @include breakpoint.breakpoint('md') {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include breakpoint.breakpoint('lg') {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -49,20 +55,30 @@
   border-inline-end: 1px solid theme.$border-subtle;
   background-color: theme.$background;
 
-  // En ajedrez: con dos columnas, la 2a y la 3a.
-  &:nth-child(4n + 2),
-  &:nth-child(4n + 3) {
+  &:nth-child(even) {
     background-color: theme.$layer-01;
+  }
+
+  &:last-child {
+    border-inline-end: 0;
   }
 }
 
-// El carril de la empresa: su nombre en vertical, leido de abajo arriba.
+// El carril: el numero arriba, donde Armory pone la marca, y la empresa en vertical
+// abajo, leida de abajo arriba.
 .rail {
   display: flex;
-  align-items: flex-end;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
   padding: spacing.$spacing-05 spacing.$spacing-04;
   border-inline-end: 1px solid theme.$border-subtle;
+}
+
+.index {
+  @include brandtype.style('label');
+
+  font-variant-numeric: tabular-nums;
 }
 
 .company {
@@ -95,6 +111,13 @@
   justify-content: flex-end;
   gap: spacing.$spacing-06;
   padding: spacing.$spacing-05 spacing.$spacing-05 spacing.$spacing-07;
+}
+
+.label {
+  @include brandtype.style('label');
+
+  margin-block-end: calc(-1 * #{spacing.$spacing-03});
+  color: theme.$text-secondary;
 }
 
 .quote {

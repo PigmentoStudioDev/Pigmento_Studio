@@ -6,6 +6,7 @@ import { TestimonialCards, type TestimonialCardsProps } from "./TestimonialCards
 const PROPS: TestimonialCardsProps = {
   title: "Lo que dicen",
   titleId: "resenas",
+  quoteLabel: "Comentario",
   testimonials: [
     { title: "Volvieron", quote: "Volvimos con el segundo proyecto.", author: "Ana Ruiz", role: "Directora", company: "Casa" },
     { quote: "Entendieron el negocio.", author: "Luis Paz", role: "Fundador", company: "Paz" },

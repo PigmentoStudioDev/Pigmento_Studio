@@ -36,7 +36,7 @@ export function getTestimonials(t: Translate): TestimonialsProps {
 }
 
 /**
- * Las de la home: chip, titular y entradilla, y cuatro como maximo, dos filas de dos.
+ * Las de la home: chip, titular y entradilla, y cuatro como maximo, en una fila.
  *
  * TODO(copy): marcadores hasta que Pigmento pase resenas reales (pedidas por Karen,
  * 2026-12-07). Publicar una es sustituir su entrada en es y en.
@@ -49,6 +49,7 @@ export function getHomeTestimonials(t: Translate): TestimonialCardsProps {
     title: t("title"),
     titleHighlight: t("titleHighlight"),
     intro: t("intro"),
+    quoteLabel: t("quoteLabel"),
     testimonials: getTestimonials(t).testimonials.slice(0, HOME_MAX),
   };
 }

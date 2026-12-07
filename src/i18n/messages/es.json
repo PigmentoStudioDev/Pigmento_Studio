@@ -335,6 +335,7 @@
       "titleHighlight": "dicen",
       "label": "Clientes",
       "intro": "Clientes que ya pasaron por aqui, en sus palabras.",
+      "quoteLabel": "Comentario",
       "items": {
         "first": {
           "title": "Una marca que el equipo ya sabe usar",
