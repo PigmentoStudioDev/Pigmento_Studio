@@ -15,7 +15,8 @@
 .list {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: spacing.$spacing-05;
+  // El gutter de 8 de las piezas: con 16 aqui, la columna 3 no caia bajo la entradilla.
+  gap: spacing.$spacing-03;
   margin: 0;
   padding: 0;
   list-style: none;
