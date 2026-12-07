@@ -130,46 +130,6 @@
   }
 }
 
-// La copia espera debajo, mas pequena; al pasar el puntero el texto sube encogiendo y
-// la copia ocupa su sitio creciendo. La regla base es la vuelta.
-.slide {
-  position: relative;
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: bottom;
-}
-
-.slideText,
-.slideClone {
-  display: block;
-  transition:
-    translate brand.$duration-half brand.$ease-exit,
-    scale brand.$duration-half brand.$ease-exit;
-}
-
-.slideClone {
-  position: absolute;
-  inset: 100% 0 auto;
-  scale: brand.$work-case-slide-scale;
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .link:hover .slideText,
-  .link:hover .slideClone {
-    translate: 0 -100%;
-    transition-duration: brand.$duration-case;
-    transition-timing-function: brand.$ease-reveal;
-  }
-
-  .link:hover .slideText {
-    scale: brand.$work-case-slide-scale;
-  }
-
-  .link:hover .slideClone {
-    scale: 1;
-  }
-}
-
 .linkIcon {
   display: inline-flex;
   inline-size: 1em;
@@ -183,9 +143,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .link,
-  .image,
-  .slideText,
-  .slideClone {
+  .image {
     transition: none;
   }
 }

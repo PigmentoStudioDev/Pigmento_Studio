@@ -7,6 +7,7 @@ import { cursorAttributes } from "../../../motion/cursor";
 import { useWorkCases } from "../../../motion/useWorkCases";
 import { Button } from "../../atoms/Button/Button";
 import { Icon } from "../../atoms/Icon/Icon";
+import { SlideLabel } from "../../molecules/SlideLabel/SlideLabel";
 import { StripHeader } from "../../molecules/StripHeader/StripHeader";
 import styles from "./WorkCases.module.scss";
 
@@ -57,17 +58,6 @@ export interface WorkCasesProps {
 /** Media ventana en escritorio; en movil, toda. */
 const PIECE_SIZES = "(max-width: 42rem) 100vw, 50vw";
 
-/** El texto sube y su copia entra desde abajo al pasar el puntero, como los enlaces de obscura. */
-function SlideLabel({ text }: { text: string }) {
-  return (
-    <span className={styles.slide}>
-      <span className={styles.slideText}>{text}</span>
-      <span className={styles.slideClone} aria-hidden="true">
-        {text}
-      </span>
-    </span>
-  );
-}
 
 export function WorkCases({
   header = "strip",

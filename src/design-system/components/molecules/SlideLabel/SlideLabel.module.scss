@@ -1,0 +1,50 @@
+@use '../../../styles/carbon-config';
+
+@use '../../../styles/brand' as brand;
+
+// La copia espera debajo, mas pequena; al pasar el puntero el texto sube encogiendo y
+// la copia ocupa su sitio creciendo. La regla base es la vuelta.
+.root {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.text,
+.clone {
+  display: block;
+  transition:
+    translate brand.$duration-half brand.$ease-exit,
+    scale brand.$duration-half brand.$ease-exit;
+}
+
+.clone {
+  position: absolute;
+  inset: 100% 0 auto;
+  scale: brand.$work-case-slide-scale;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(a, button):hover .text,
+  :is(a, button):hover .clone {
+    translate: 0 -100%;
+    transition-duration: brand.$duration-case;
+    transition-timing-function: brand.$ease-reveal;
+  }
+
+  :is(a, button):hover .text {
+    scale: brand.$work-case-slide-scale;
+  }
+
+  :is(a, button):hover .clone {
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text,
+  .clone {
+    transition: none;
+  }
+}
