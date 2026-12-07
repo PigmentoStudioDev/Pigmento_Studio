@@ -65,13 +65,13 @@
   }
 }
 
-// Radio 16 con 8 de marco y 16 abajo, como alla; la foto lleva 16 - 8 para ser
-// concentrica. En la banda gris la tarjeta es la capa blanca.
+// Radio 16 con 8 de marco alrededor de la foto, como alla; la foto lleva 16 - 8 para
+// ser concentrica. En la banda gris la tarjeta es la capa blanca. Sin padding propio:
+// los filetes del cuerpo van de borde a borde, como en las resenas y el pie.
 .card {
   display: flex;
   flex-direction: column;
-  gap: spacing.$spacing-07;
-  padding: spacing.$spacing-03 spacing.$spacing-03 spacing.$spacing-05;
+  overflow: clip;
   border-radius: brand.$radius-card;
   background-color: theme.$layer-01;
 }
@@ -79,6 +79,7 @@
 .frame {
   position: relative;
   display: block;
+  margin: spacing.$spacing-03;
   overflow: hidden;
   aspect-ratio: 1 / 1;
   border-radius: brand.$radius-piece;
@@ -96,15 +97,15 @@
   object-fit: cover;
 }
 
-// Indice y nombre arriba, el texto al pie: en Zapiens la caja mide lo mismo en las
-// tres tarjetas y el texto cae en la misma linea aunque ocupe distinto.
+// Indice y nombre arriba entre filetes, el texto al pie: en Zapiens la caja mide lo
+// mismo en las tarjetas y el texto cae en la misma linea aunque ocupe distinto.
 .body {
   display: flex;
   flex: 1;
   flex-direction: column;
   justify-content: space-between;
   gap: spacing.$spacing-09;
-  padding: 0 spacing.$spacing-05 spacing.$spacing-03;
+  margin-block-start: spacing.$spacing-05;
 }
 
 .head {
@@ -112,6 +113,8 @@
   align-items: baseline;
   justify-content: space-between;
   gap: spacing.$spacing-05;
+  padding: spacing.$spacing-05;
+  border-block: 1px solid theme.$border-subtle;
 }
 
 // Cifras de ancho fijo: con las proporcionales "[01]" cambia de ancho entre tarjetas.
@@ -133,5 +136,6 @@
   @include brandtype.style('body');
 
   margin: 0;
+  padding: 0 spacing.$spacing-05 spacing.$spacing-05;
   color: theme.$text-secondary;
 }

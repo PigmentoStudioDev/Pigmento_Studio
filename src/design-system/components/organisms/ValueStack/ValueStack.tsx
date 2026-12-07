@@ -82,8 +82,10 @@ export function ValueStack({ label, title, titleHighlight, highlightFamily, intr
       <ol className={styles.list}>
         {values.map((value, index) => (
           <li key={value.title} className={styles.card} data-case-card="">
+            <span className={styles.rail} aria-hidden="true">
+              <span className={styles.index}>{String(index + 1).padStart(2, "0")}</span>
+            </span>
             <div className={styles.head} data-case-line="">
-              <span className={styles.index}>[{String(index + 1).padStart(2, "0")}]</span>
               <h3 className={styles.name}>{value.title}</h3>
             </div>
             <p className={styles.text}>{value.text}</p>
