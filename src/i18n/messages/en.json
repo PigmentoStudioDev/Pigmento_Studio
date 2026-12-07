@@ -337,24 +337,28 @@
       "intro": "Clients who have been through this, in their own words.",
       "items": {
         "first": {
+          "title": "A brand the team already knows how to use",
           "quote": "We came in with a logo and a folder of loose photos. We left with a brand the sales team can use without asking us anything.",
           "author": "Name Surname",
           "role": "Role",
           "company": "Company"
         },
         "second": {
+          "title": "They said no, and were right",
           "quote": "What I value most is that they said no to two of our ideas, and they were right about both.",
           "author": "Name Surname",
           "role": "Role",
           "company": "Company"
         },
         "third": {
+          "title": "Six months without a layout fix",
           "quote": "The new site has been live six months and we have not had to ask for a single layout change.",
           "author": "Name Surname",
           "role": "Role",
           "company": "Company"
         },
         "fourth": {
+          "title": "Delivered on the date",
           "quote": "They delivered on the date they gave us in the first meeting. That had never happened to me with a design vendor.",
           "author": "Name Surname",
           "role": "Role",

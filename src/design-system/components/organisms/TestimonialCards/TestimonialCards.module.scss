@@ -1,0 +1,133 @@
+@use '../../../styles/carbon-config';
+
+@use '../../../styles/brand' as brand;
+@use '../../../styles/type' as brandtype;
+@use '@carbon/react/scss/breakpoint';
+@use '@carbon/react/scss/spacing';
+@use '@carbon/react/scss/theme';
+
+.root {
+  padding-inline: spacing.$spacing-06;
+}
+
+// La cabecera de Armory: chip, titular y entradilla apilados a la izquierda.
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: spacing.$spacing-05;
+  margin-block-end: spacing.$spacing-10;
+}
+
+.intro p {
+  max-inline-size: 48ch;
+}
+
+// Pegadas y con filete, como alla. Dos por fila en la medida de la pagina —son cuatro,
+// asi ninguna queda sola— y una en movil.
+.list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  border-block-start: 1px solid theme.$border-subtle;
+  border-inline-start: 1px solid theme.$border-subtle;
+  list-style: none;
+
+  @include breakpoint.breakpoint('md') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+// Una si y una no un escalon de superficie, que es como Armory separa las tarjetas sin
+// hueco entre ellas.
+.card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  min-block-size: brand.$testimonial-card-block;
+  border-block-end: 1px solid theme.$border-subtle;
+  border-inline-end: 1px solid theme.$border-subtle;
+  background-color: theme.$background;
+
+  // En ajedrez: con dos columnas, la 2a y la 3a.
+  &:nth-child(4n + 2),
+  &:nth-child(4n + 3) {
+    background-color: theme.$layer-01;
+  }
+}
+
+// El carril de la empresa: su nombre en vertical, leido de abajo arriba.
+.rail {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: spacing.$spacing-05 spacing.$spacing-04;
+  border-inline-end: 1px solid theme.$border-subtle;
+}
+
+.company {
+  @include brandtype.style('label');
+
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  color: theme.$text-secondary;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.title {
+  @include brandtype.style('lead');
+
+  margin: 0;
+  padding: spacing.$spacing-06 spacing.$spacing-06 spacing.$spacing-05 spacing.$spacing-05;
+  border-block-end: 1px solid theme.$border-subtle;
+  font-weight: inherit;
+}
+
+.foot {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: spacing.$spacing-06;
+  padding: spacing.$spacing-05 spacing.$spacing-05 spacing.$spacing-07;
+}
+
+.quote {
+  @include brandtype.style('body');
+
+  margin: 0;
+  color: theme.$text-secondary;
+
+  p {
+    margin: 0;
+  }
+
+  p::before {
+    content: '\201C';
+  }
+
+  p::after {
+    content: '\201D';
+  }
+}
+
+.caption {
+  display: flex;
+  flex-direction: column;
+  gap: spacing.$spacing-02;
+}
+
+.author {
+  @include brandtype.style('body');
+}
+
+.role {
+  @include brandtype.style('label');
+
+  color: theme.$text-secondary;
+}

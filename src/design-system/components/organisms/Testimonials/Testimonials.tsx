@@ -39,6 +39,8 @@ import { Marquee } from "../../molecules/Marquee/Marquee";
  * Server component entero: lo que cruza al navegador es la tira, que ya cruzaba.
  */
 export interface Testimonial {
+  /** El titular de la resena, lo que dice en una linea. Opcional: la tira no lo pinta. */
+  title?: string;
   /** La frase, sin comillas: las pone la hoja. */
   quote: string;
   author: string;

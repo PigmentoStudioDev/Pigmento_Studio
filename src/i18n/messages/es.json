@@ -337,24 +337,28 @@
       "intro": "Clientes que ya pasaron por aqui, en sus palabras.",
       "items": {
         "first": {
+          "title": "Una marca que el equipo ya sabe usar",
           "quote": "Llegamos con un logo y una carpeta de fotos sueltas. Salimos con una marca que el equipo de ventas sabe usar sin preguntarnos nada.",
           "author": "Nombre Apellido",
           "role": "Cargo",
           "company": "Empresa"
         },
         "second": {
+          "title": "Nos dijeron que no, con razón",
           "quote": "Lo que más valoro es que nos dijeron que no a dos ideas nuestras, y tenían razón en las dos.",
           "author": "Nombre Apellido",
           "role": "Cargo",
           "company": "Empresa"
         },
         "third": {
+          "title": "Seis meses sin tocar la maqueta",
           "quote": "El sitio nuevo lleva seis meses y no hemos tenido que pedir un solo cambio de maquetación.",
           "author": "Nombre Apellido",
           "role": "Cargo",
           "company": "Empresa"
         },
         "fourth": {
+          "title": "Entregaron en la fecha",
           "quote": "Entregaron en la fecha que dijeron en la primera reunión. No me había pasado nunca con un proveedor de diseño.",
           "author": "Nombre Apellido",
           "role": "Cargo",
