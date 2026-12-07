@@ -366,12 +366,14 @@
           "company": "Company"
         },
         "fifth": {
+          "title": "We came back before it ended",
           "quote": "We came back with the second project before the first one was finished.",
           "author": "Name Surname",
           "role": "Role",
           "company": "Company"
         },
         "sixth": {
+          "title": "They understood the business",
           "quote": "They understood the business on the first call. Everything after that was about how, not what.",
           "author": "Name Surname",
           "role": "Role",

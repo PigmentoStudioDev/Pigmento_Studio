@@ -7,10 +7,10 @@ const t = Object.assign((key: string) => key, {
 });
 
 describe('getHomeTestimonials', () => {
-  /** Dos filas de dos: con seis la seccion pesaba mas que el trabajo. */
-  it('la home lleva cuatro citas como maximo, en su orden', () => {
+  /** En tira caben todas: la home lleva las seis, en su orden. */
+  it('la home lleva las seis citas, en su orden', () => {
     const { testimonials } = getHomeTestimonials(t);
 
-    expect(testimonials.map((item) => item.quote)).toEqual(KEYS.slice(0, 4).map((k) => `items.${k}.quote`));
+    expect(testimonials.map((item) => item.quote)).toEqual(KEYS.map((k) => `items.${k}.quote`));
   });
 });
