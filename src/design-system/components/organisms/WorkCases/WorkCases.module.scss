@@ -35,14 +35,6 @@
   margin-block-end: spacing.$spacing-07;
 }
 
-// Un escalon sobre las lineas de caso: con el mismo cuerpo se leia como un caso mas.
-.sectionTitle {
-  @include brandtype.style('lead');
-
-  margin: 0;
-  font-weight: inherit;
-}
-
 // Dos columnas parejas con el gutter de 8 de la pagina y aire de bloque entre filas.
 // align-content: start para que una fila no estire la tarjeta mas corta.
 .cases {

@@ -6,9 +6,11 @@ import type { CycledCandyFamily } from "../../../theme/candy";
 import { cursorAttributes } from "../../../motion/cursor";
 import { useWorkCases } from "../../../motion/useWorkCases";
 import { Button } from "../../atoms/Button/Button";
+import { Heading } from "../../atoms/Heading/Heading";
 import { Icon } from "../../atoms/Icon/Icon";
 import { SlideLabel } from "../../molecules/SlideLabel/SlideLabel";
 import { StripHeader } from "../../molecules/StripHeader/StripHeader";
+import { ScrollHighlight } from "../../layout/ScrollHighlight/ScrollHighlight";
 import styles from "./WorkCases.module.scss";
 
 /**
@@ -80,9 +82,11 @@ export function WorkCases({
     <div ref={rootRef} className={styles.root}>
       {header === "line" ? (
         <div className={styles.sectionLine}>
-          <h2 id={titleId} className={styles.sectionTitle}>
-            {title}
-          </h2>
+          <ScrollHighlight>
+            <Heading level={2} size="lead" id={titleId} highlight={titleHighlight} highlightFamily={highlightFamily}>
+              {title}
+            </Heading>
+          </ScrollHighlight>
           <Link className={styles.link} href={ctaHref}>
             <SlideLabel text={ctaLabel} />
             <span className={styles.linkIcon} aria-hidden="true">

@@ -103,7 +103,8 @@ const FAMILY_CLASS: Record<CycledCandyFamily, string> = {
   lime: styles.markLime,
 };
 
-function withHighlight(
+/** Tambien para un titular que no es `Heading` (dos tonos, etc.): la misma marca. */
+export function withHighlight(
   text: string,
   highlight: string | undefined,
   family: CycledCandyFamily | undefined,
