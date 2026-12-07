@@ -4,133 +4,67 @@
 @use '../../../styles/carbon-config';
 
 @use '../../../styles/brand' as brand;
-@use '../../../styles/candy';
 @use '../../../styles/type' as brandtype;
 @use '@carbon/react/scss/breakpoint';
 @use '@carbon/react/scss/spacing';
 @use '@carbon/react/scss/theme';
 
-// Medidas de zapiensdesign.com/services, tomadas del mirror a 1190: doce columnas con
-// gutter de 8; el indice en las tres primeras, el texto en la 4-7 y las placas en la
-// 9-12, con la 8 vacia de aire entre las dos.
+// Medidas de zapiensdesign.com/services, tomadas del mirror: doce columnas con gutter
+// de 8. Sin su columna fija, el texto va en las cinco primeras y las placas en las
+// cinco ultimas, con dos de aire en medio (en Zapiens, una de cuatro).
 .root {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: spacing.$spacing-03;
   padding-inline: spacing.$spacing-06;
-
-  @include breakpoint.breakpoint-down('md') {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
-// Pegado bajo la cabecera, como el suyo (top 128 bajo una barra de 60 + aire).
-.index {
-  grid-column: 1 / 4;
-  align-self: start;
-  position: sticky;
-  inset-block-start: calc(#{brand.$header-block-size} + 2 * #{spacing.$spacing-07});
+// La cabecera del hero: chip, titular y entradilla apilados al centro, con su aire.
+.header {
   display: flex;
   flex-direction: column;
-  gap: spacing.$spacing-06;
-
-  @include breakpoint.breakpoint-down('md') {
-    position: static;
-    grid-column: 1 / -1;
-    margin-block-end: spacing.$spacing-07;
-  }
-}
-
-.indexTitle {
-  @include brandtype.style('lead');
-
-  margin: 0;
-  font-weight: inherit;
-}
-
-.indexList {
-  display: flex;
-  flex-direction: column;
-  gap: spacing.$spacing-03;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-// 14 y gris, como su indice; el que se lee pasa a primer plano y muestra su color.
-.indexLink {
-  @include brandtype.style('label');
-
-  display: inline-flex;
   align-items: center;
-  gap: spacing.$spacing-03;
-  color: theme.$text-secondary;
-  text-decoration: none;
-  transition: color brand.$duration-tint brand.$ease-tint;
+  gap: spacing.$spacing-05;
+  margin-block-end: spacing.$spacing-11;
+  text-align: center;
+}
 
-  &:hover,
-  &[aria-current='true'] {
-    color: theme.$text-primary;
+.title {
+  --pg-reveal-step: #{brand.$duration-quarter};
+
+  text-wrap: balance;
+}
+
+.title h2 {
+  max-inline-size: 18ch;
+}
+
+.intro {
+  --pg-reveal-offset: calc(8 * #{brand.$stagger-slice});
+
+  text-wrap: balance;
+}
+
+.intro p {
+  max-inline-size: 48ch;
+
+  @include breakpoint.breakpoint-down('md') {
+    @include brandtype.style('body');
   }
-
-  &:focus-visible {
-    outline: 2px solid theme.$focus;
-    outline-offset: 2px;
-  }
-}
-
-.swatch {
-  display: inline-block;
-  inline-size: spacing.$spacing-02;
-  block-size: spacing.$spacing-02;
-  opacity: 0;
-  transition: opacity brand.$duration-tint brand.$ease-tint;
-}
-
-.indexLink[aria-current='true'] .swatch {
-  opacity: 1;
-}
-
-.swatchPeriwinkle {
-  @include candy.surface('periwinkle');
-}
-
-.swatchTangerine {
-  @include candy.surface('tangerine');
-}
-
-.swatchPink {
-  @include candy.surface('pink');
-}
-
-.swatchLime {
-  @include candy.surface('lime');
 }
 
 .list {
-  grid-column: 4 / -1;
-  display: grid;
-  grid-template-columns: subgrid;
   margin: 0;
   padding: 0;
   list-style: none;
-
-  @include breakpoint.breakpoint-down('md') {
-    grid-column: 1 / -1;
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 // Un bloque por disciplina bajo su filete: 40 de aire hasta el nombre y el texto
 // abajo, a casi 100 de la frase, como el suyo.
 .block {
-  grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: subgrid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: spacing.$spacing-03;
   row-gap: spacing.$spacing-07;
   padding-block: spacing.$spacing-08 spacing.$spacing-11;
   border-block-start: 1px solid theme.$border-subtle;
-  scroll-margin-block-start: calc(#{brand.$header-block-size} + 2 * #{spacing.$spacing-07});
 
   @include breakpoint.breakpoint-down('md') {
     grid-template-columns: minmax(0, 1fr);
@@ -138,7 +72,7 @@
 }
 
 .copy {
-  grid-column: 1 / 5;
+  grid-column: 1 / 6;
   display: flex;
   flex-direction: column;
   gap: spacing.$spacing-12;
@@ -170,7 +104,7 @@
 
 // Placas blancas sobre el gris de la franja, una debajo de otra con 8 entre ellas.
 .plates {
-  grid-column: 6 / -1;
+  grid-column: 8 / -1;
   display: flex;
   flex-direction: column;
   gap: spacing.$spacing-03;
@@ -192,9 +126,3 @@
   color: theme.$text-primary;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .indexLink,
-  .swatch {
-    transition: none;
-  }
-}

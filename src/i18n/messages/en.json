@@ -140,6 +140,7 @@
     "services": {
       "label": "Services",
       "title": "Four disciplines that work together.",
+      "titleHighlight": "together",
       "items": {
         "branding": {
           "name": "Branding",
