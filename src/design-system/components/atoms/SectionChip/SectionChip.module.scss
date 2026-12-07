@@ -22,28 +22,25 @@
   align-items: center;
   gap: spacing.$spacing-03;
   block-size: brand.$chip-block-size;
-  padding-inline: spacing.$spacing-04;
+  padding-inline: spacing.$spacing-03 spacing.$spacing-04;
+  // La pildora de thelonelypixel.co.uk (extract del 2026-12-07): filete fino sobre la
+  // capa y el texto en la tinta, no en gris.
+  border: 1px solid theme.$border-subtle;
   border-radius: brand.$radius-chip;
   background-color: theme.$layer-01;
-  color: theme.$text-secondary;
+  color: theme.$text-primary;
   white-space: nowrap;
 }
 
-// El punto SI puede llevar el acento, y el texto de al lado no: el acento de hoy es
-// un placeholder que no llega a 4.5:1 sobre fondo claro — por eso el delta claro de
-// _theme.scss esta vacio a proposito. Un punto decorativo no es texto y no tiene que
-// alcanzar ese contraste.
-//
-// El radio es la mitad de su propio tamano, que es como se declara un circulo
-// exacto en este sistema: 50% deforma en cuanto la caja deja de ser cuadrada, y
-// $radius-full es de los controles.
 .raised {
   background-color: theme.$layer-02;
 }
 
+// Su cuadrado de 5px en la tinta. Alla parpadea en bucle; aqui no: un parpadeo
+// infinito pide poder pararse (WCAG 2.2.2) y un punto de 5px no tiene donde.
 .dot {
-  inline-size: 0.375rem;
-  block-size: 0.375rem;
-  border-radius: brand.$radius-02;
-  background-color: theme.$border-interactive;
+  flex: none;
+  inline-size: brand.$pill-dot-size;
+  block-size: brand.$pill-dot-size;
+  background-color: theme.$text-primary;
 }
