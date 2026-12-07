@@ -29,7 +29,7 @@ export function NavToggle({ open, controls, label, onToggle }: NavToggleProps) {
       aria-expanded={open}
       aria-controls={controls}
       onClick={onToggle}
-      className={[styles.root, open ? styles.isOpen : styles.isClosed].join(" ")}
+      className={open ? `${styles.root} ${styles.isOpen}` : styles.root}
     >
       <span aria-hidden="true" className={styles.bars}>
         <span className={styles.bar} />
