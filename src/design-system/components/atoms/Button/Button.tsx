@@ -42,6 +42,11 @@ interface ButtonBase {
    * etiqueta: un boton siempre estirado deja de leerse como boton.
    */
   fullWidth?: boolean;
+  /**
+   * Nombre accesible cuando la etiqueta sola se repite en la pagina ("Ver caso" en
+   * cada tarjeta). Empieza por el texto visible: quien dicta la etiqueta lo encuentra.
+   */
+  accessibleName?: string;
   className?: string;
 }
 
@@ -74,7 +79,7 @@ const SIZE: Record<ButtonSize, string> = {
 };
 
 export function Button(props: ButtonProps) {
-  const { children, emphasis = "primary", size = "md", icon, fullWidth = false, className } = props;
+  const { children, emphasis = "primary", size = "md", icon, fullWidth = false, accessibleName, className } = props;
   const textRef = useCharRoll<HTMLSpanElement>(children);
 
   const classes = [
@@ -113,7 +118,7 @@ export function Button(props: ButtonProps) {
     return (
       <Link
         href={props.href}
-        aria-label={children}
+        aria-label={accessibleName ?? children}
         onClick={props.onClick}
         className={classes}
       >
@@ -125,7 +130,7 @@ export function Button(props: ButtonProps) {
   return (
     <button
       type={props.type ?? "button"}
-      aria-label={children}
+      aria-label={accessibleName ?? children}
       disabled={props.disabled}
       onClick={props.onClick}
       className={classes}

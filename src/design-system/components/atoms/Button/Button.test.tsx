@@ -31,6 +31,18 @@ describe("Button", () => {
     expect(screen.getByRole("button", { name: "Enviar" })).toHaveAttribute("type", "button");
   });
 
+  it("accessibleName distingue dos enlaces con la misma etiqueta visible", () => {
+    render(
+      <>
+        <Button href="/trabajo/a" accessibleName="Ver caso: A">Ver caso</Button>
+        <Button href="/trabajo/b" accessibleName="Ver caso: B">Ver caso</Button>
+      </>,
+    );
+
+    expect(screen.getByRole("link", { name: "Ver caso: A" })).toHaveAttribute("href", "/trabajo/a");
+    expect(screen.getByRole("link", { name: "Ver caso: B" })).toHaveAttribute("href", "/trabajo/b");
+  });
+
   it("con href es un enlace", () => {
     render(<Button href="/contacto">Hablemos</Button>);
 

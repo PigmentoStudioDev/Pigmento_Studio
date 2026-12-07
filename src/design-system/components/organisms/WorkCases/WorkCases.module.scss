@@ -90,7 +90,7 @@
 .line {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   gap: spacing.$spacing-04;
   margin-block-start: spacing.$spacing-05;
   padding-block-start: spacing.$spacing-04;
@@ -98,8 +98,7 @@
 }
 
 .client,
-.discipline,
-.link {
+.discipline {
   @include brandtype.style('body');
 }
 
@@ -107,38 +106,12 @@
   color: theme.$text-secondary;
 }
 
-.link {
-  display: inline-flex;
-  align-items: center;
-  gap: spacing.$spacing-02;
+// El unico boton de la tarjeta, al otro extremo de la linea del caso.
+.caseCta {
   margin-inline-start: auto;
-  color: theme.$text-primary;
-  text-decoration: none;
-  transition: color brand.$duration-tint brand.$ease-tint;
-
-  &:hover {
-    color: theme.$text-secondary;
-  }
-
-  &:focus-visible {
-    outline: 2px solid theme.$focus;
-    outline-offset: 2px;
-  }
-}
-
-.linkIcon {
-  display: inline-flex;
-  inline-size: 1em;
-  block-size: 1em;
-}
-
-.linkIcon svg {
-  inline-size: 100%;
-  block-size: 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .link,
   .image {
     transition: none;
   }

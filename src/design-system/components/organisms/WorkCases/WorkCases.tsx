@@ -7,8 +7,6 @@ import { cursorAttributes } from "../../../motion/cursor";
 import { useWorkCases } from "../../../motion/useWorkCases";
 import { Button } from "../../atoms/Button/Button";
 import { Heading } from "../../atoms/Heading/Heading";
-import { Icon } from "../../atoms/Icon/Icon";
-import { SlideLabel } from "../../molecules/SlideLabel/SlideLabel";
 import { StripHeader } from "../../molecules/StripHeader/StripHeader";
 import { ScrollHighlight } from "../../layout/ScrollHighlight/ScrollHighlight";
 import styles from "./WorkCases.module.scss";
@@ -131,13 +129,15 @@ export function WorkCases({
             <div className={styles.line} data-case-line="">
               <span className={styles.client}>{item.client}</span>
               {item.discipline ? <span className={styles.discipline}>{item.discipline}</span> : null}
-              {/* El nombre empieza por el texto visible: quien dicta "Ver caso" lo encuentra. */}
-              <Link className={styles.link} href={item.href} aria-label={`${caseLabel}: ${item.client}`}>
-                <SlideLabel text={caseLabel} />
-                <span className={styles.linkIcon} aria-hidden="true">
-                  <Icon name="arrow-right" />
-                </span>
-              </Link>
+              <Button
+                className={styles.caseCta}
+                href={item.href}
+                size="sm"
+                icon="arrow-right"
+                accessibleName={`${caseLabel}: ${item.client}`}
+              >
+                {caseLabel}
+              </Button>
             </div>
           </li>
         ))}
