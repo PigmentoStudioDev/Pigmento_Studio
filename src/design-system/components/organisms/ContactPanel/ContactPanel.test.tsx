@@ -130,3 +130,44 @@ describe("ContactPanel", () => {
     expect(showModal).not.toHaveBeenCalled();
   });
 });
+
+describe("ContactPanel con boton fijo", () => {
+  function scrollTo(y: number) {
+    Object.defineProperty(window, "scrollY", { value: y, configurable: true });
+    fireEvent.scroll(window);
+  }
+
+  afterEach(() => scrollTo(0));
+
+  /** Arriba el "Hablemos" de la cabecera ya esta a la vista: el fijo solo sale al bajar. */
+  it("aparece al bajar y se esconde al volver arriba", async () => {
+    vi.spyOn(window, "requestAnimationFrame").mockImplementation((cb) => {
+      cb(0);
+      // 0 y no un id: el frame ya corrio, no queda ninguno pendiente que esperar.
+      return 0;
+    });
+    render(<ContactPanel {...PROPS} dockLabel="Hablemos" />);
+    // Escondido es inert, y un subarbol inert no esta en el arbol de accesibilidad.
+    const dock = () => document.querySelector(".dock")!;
+
+    expect(dock()).not.toHaveAttribute("data-visible");
+
+    scrollTo(window.innerHeight);
+    expect(dock()).toHaveAttribute("data-visible");
+
+    expect(screen.getByRole("link", { name: "Hablemos" })).toHaveAttribute("href", expect.stringContaining("/contacto"));
+
+    scrollTo(0);
+    expect(dock()).not.toHaveAttribute("data-visible");
+  });
+
+  /** En /contacto el formulario ya es la pagina: un boton que lo abre no lleva a ningun sitio. */
+  it("no aparece en la propia pagina de contacto", () => {
+    window.history.replaceState(null, "", "/contacto");
+    render(<ContactPanel {...PROPS} dockLabel="Hablemos" />);
+
+    scrollTo(window.innerHeight);
+
+    expect(document.querySelector(".dock")).not.toHaveAttribute("data-visible");
+  });
+});

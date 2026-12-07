@@ -1,8 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useId, useRef } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { announceTopLayer } from "../../../motion/topLayer";
 import { pauseSmoothScroll, resumeSmoothScroll } from "../../../motion/useSmoothScroll";
+import { Button } from "../../atoms/Button/Button";
 import { IconButton } from "../../atoms/IconButton/IconButton";
 import { ContactForm, type ContactFormProps } from "../../molecules/ContactForm/ContactForm";
 import styles from "./ContactPanel.module.scss";
@@ -29,6 +30,44 @@ export interface ContactPanelProps {
   closeLabel: string;
   form: Pick<ContactFormProps, "copy" | "locale" | "topics" | "fields">;
   onSubmit?: ContactFormProps["onSubmit"];
+  /**
+   * El "Hablemos" fijo abajo a la derecha, que aparece al bajar. Sin etiqueta no se
+   * pinta. Es un enlace a `path` como cualquier otro: lo abre la misma intercepcion.
+   */
+  dockLabel?: string;
+}
+
+/** Fraccion de la ventana que hay que bajar para que aparezca el boton fijo. */
+const DOCK_AFTER_VIEWPORT = 0.5;
+
+/**
+ * Aparece al bajar media ventana y se va al volver arriba, donde el "Hablemos" de la
+ * cabecera ya esta a la vista. En la propia pagina de contacto no sale nunca.
+ */
+function useDockVisible(path: string, enabled: boolean): boolean {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    if (!enabled || routeOf(window.location.pathname) === path) return;
+
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      setVisible(window.scrollY > window.innerHeight * DOCK_AFTER_VIEWPORT);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [path, enabled]);
+
+  return visible;
 }
 
 /** El prefijo de idioma (`/en`) no cambia el destino. */
@@ -48,8 +87,9 @@ function outside(event: PointerEvent, dialog: HTMLDialogElement): boolean {
   return event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom;
 }
 
-export function ContactPanel({ path, label, title, intro, closeLabel, form, onSubmit }: ContactPanelProps) {
+export function ContactPanel({ path, label, title, intro, closeLabel, form, onSubmit, dockLabel }: ContactPanelProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const dockVisible = useDockVisible(path, Boolean(dockLabel));
   const titleId = useId();
 
   const close = useCallback(async () => {
@@ -117,22 +157,32 @@ export function ContactPanel({ path, label, title, intro, closeLabel, form, onSu
   }, [path, close]);
 
   return (
-    // data-lenis-prevent: con Lenis activo la rueda dentro del panel movia la pagina.
-    <dialog ref={dialogRef} className={styles.dialog} aria-labelledby={titleId} data-lenis-prevent="">
-      <div className={styles.inner}>
-        <div className={styles.head}>
-          <p className={styles.label}>{label}</p>
-          <IconButton icon="close" label={closeLabel} onClick={() => void close()} />
+    <>
+      {dockLabel ? (
+        // inert mientras esta escondido: fuera de la vista tampoco se tabula hasta el.
+        <div className={styles.dock} data-visible={dockVisible ? "" : undefined} inert={!dockVisible}>
+          <Button href={path} size="lg" icon="arrow-right">
+            {dockLabel}
+          </Button>
         </div>
-
-        <div className={styles.body}>
-          <h1 id={titleId} className={styles.title}>
-            {title}
-          </h1>
-          <p className={styles.intro}>{intro}</p>
-          <ContactForm copy={form.copy} locale={form.locale} topics={form.topics} fields={form.fields} onSubmit={onSubmit} />
+      ) : null}
+      {/* data-lenis-prevent: con Lenis activo la rueda dentro del panel movia la pagina. */}
+      <dialog ref={dialogRef} className={styles.dialog} aria-labelledby={titleId} data-lenis-prevent="">
+        <div className={styles.inner}>
+          <div className={styles.head}>
+            <p className={styles.label}>{label}</p>
+            <IconButton icon="close" label={closeLabel} onClick={() => void close()} />
+          </div>
+  
+          <div className={styles.body}>
+            <h1 id={titleId} className={styles.title}>
+              {title}
+            </h1>
+            <p className={styles.intro}>{intro}</p>
+            <ContactForm copy={form.copy} locale={form.locale} topics={form.topics} fields={form.fields} onSubmit={onSubmit} />
+          </div>
         </div>
-      </div>
-    </dialog>
+      </dialog>
+    </>
   );
 }

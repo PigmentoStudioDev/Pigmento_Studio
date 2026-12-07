@@ -112,6 +112,31 @@
   transition-delay: calc(#{brand.$duration-quarter} + #{brand.$stagger-slice} * 3);
 }
 
+// Fijo abajo a la derecha con el aire de la pagina. Escondido baja y se apaga con la
+// salida corta; al aparecer sube con la curva del panel que abre.
+.dock {
+  position: fixed;
+  inset: auto spacing.$spacing-06 spacing.$spacing-06 auto;
+  z-index: brand.$z-contact-dock;
+  opacity: 0;
+  translate: 0 brand.$contact-dock-rise;
+  visibility: hidden;
+  transition:
+    opacity brand.$duration-half brand.$ease-exit,
+    translate brand.$duration-half brand.$ease-exit,
+    visibility brand.$duration-half brand.$ease-exit;
+}
+
+.dock[data-visible] {
+  opacity: 1;
+  translate: 0 0;
+  visibility: visible;
+  transition:
+    opacity brand.$duration-base brand.$ease-panel,
+    translate brand.$duration-base brand.$ease-panel,
+    visibility brand.$duration-base brand.$ease-panel;
+}
+
 .inner {
   display: flex;
   flex-direction: column;
@@ -165,7 +190,9 @@
     }
   }
 
-  .dialog[open] :where(.head, .body > *) {
+  .dialog[open] :where(.head, .body > *),
+  .dock,
+  .dock[data-visible] {
     transition: none;
   }
 }
