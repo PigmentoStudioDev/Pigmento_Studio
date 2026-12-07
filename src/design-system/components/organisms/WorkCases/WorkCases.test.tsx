@@ -16,14 +16,14 @@ const PROPS: WorkCasesProps = {
       client: "Calderoni",
       discipline: "Branding",
       href: "/trabajo/calderoni",
-      images: [IMAGE, { ...IMAGE, src: "/portfolio/02.png" }, { ...IMAGE, src: "/portfolio/03.png" }],
+      image: IMAGE,
     },
   ],
 };
 
 describe("WorkCases", () => {
   /**
-   * Las tres piezas y la linea llevan al mismo caso: el lector de pantalla y el
+   * La portada y la linea llevan al mismo caso: el lector de pantalla y el
    * tabulador encuentran UN enlace por caso, con el nombre del cliente.
    */
   it("cada caso expone un solo enlace, con su cliente en el nombre", () => {

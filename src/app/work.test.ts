@@ -46,19 +46,11 @@ describe('getWork', () => {
 });
 
 describe('getWorkCases', () => {
-  const withGallery = (n: number): WorkProject => ({
-    ...project(n),
-    gallery: [
-      { src: `/p${n}-a.jpg`, alt: '', width: 100, height: 100 },
-      { src: `/p${n}-b.jpg`, alt: '', width: 100, height: 100 },
-    ],
-  });
+  /** Una portada por caso, en el orden del CMS, enlazando a la pagina del caso. */
+  it('toma los casos en orden, con su portada y su pagina', () => {
+    const { cases } = getWorkCases(t, [1, 2, 3, 4, 5, 6, 7].map(project));
 
-  /** Un caso con portada sola dejaba dos columnas vacias: van primero los completos. */
-  it('prefiere los casos con tres piezas y enlaza a su pagina', () => {
-    const { cases } = getWorkCases(t, [project(1), withGallery(2), project(3), withGallery(4)]);
-
-    expect(cases.map((c) => c.client).slice(0, 2)).toEqual(['Cliente real 2', 'Cliente real 4']);
-    expect(cases[0]).toMatchObject({ href: '/trabajo/proyecto-2', images: [{ src: '/p2.jpg' }, { src: '/p2-a.jpg' }, { src: '/p2-b.jpg' }] });
+    expect(cases.map((c) => c.client)).toEqual([1, 2, 3, 4, 5, 6].map((n) => `Cliente real ${n}`));
+    expect(cases[1]).toMatchObject({ href: '/trabajo/proyecto-2', image: { src: '/p2.jpg' } });
   });
 });

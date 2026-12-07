@@ -121,21 +121,15 @@
   color: theme.$text-secondary;
 }
 
-// Sin recorrido: el panel aparece y se va con el velo, sin deslizar.
+// Sin recorrido ni fundido: el panel y el velo aparecen y se van en seco.
 @media (prefers-reduced-motion: reduce) {
   .dialog,
   .dialog[open]:where(:not([data-closing])) {
     translate: 0 0;
-    transition-property: opacity, display, overlay;
-    opacity: 0;
-  }
+    transition: none;
 
-  .dialog[open]:where(:not([data-closing])) {
-    opacity: 1;
-
-    @starting-style {
-      translate: 0 0;
-      opacity: 0;
+    &::backdrop {
+      transition: none;
     }
   }
 }
