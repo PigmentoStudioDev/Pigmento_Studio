@@ -6,7 +6,6 @@ import { routing } from "@/i18n/routing";
 import { Section } from "@/design-system/components/layout/Section/Section";
 import { Manifesto } from "@/design-system/components/organisms/Manifesto/Manifesto";
 import { Services } from "@/design-system/components/organisms/Services/Services";
-import { Testimonials } from "@/design-system/components/organisms/Testimonials/Testimonials";
 import { ValueCards } from "@/design-system/components/organisms/ValueCards/ValueCards";
 import { Marquee } from "@/design-system/components/molecules/Marquee/Marquee";
 import { WorkCases } from "@/design-system/components/organisms/WorkCases/WorkCases";
@@ -15,7 +14,6 @@ import { getHero } from "../hero";
 import { getFeaturedPieces, getWorkProjects } from "@/cms/projects";
 import { getTeamMembers } from "@/cms/team";
 import { getManifesto } from "../manifesto";
-import { getTestimonials } from "../testimonials";
 import { getServices } from "../services";
 import { getValues } from "../values";
 import { getWorkCases } from "../work";
@@ -88,8 +86,8 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   const tValues = await getTranslations("home.values");
   const tWork = await getTranslations("home.work");
   const tServices = await getTranslations("home.services");
-  const tTestimonials = await getTranslations("home.testimonials");
-  const testimonials = getTestimonials(tTestimonials);
+  const work = getWorkCases(tWork, projects);
+  const shownSlugs = projects.slice(0, work.cases.length).map((project) => project.slug);
 
   return (
     <main id="main">
@@ -118,7 +116,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
           carriles con anchos libres no caian en ninguna columna de la pagina. La frase
           del manifiesto hace de titular; aqui solo queda la linea, como en sylvain.co. */}
       <Section width="full" spacing="loose" labelledBy={WORK_TITLE_ID}>
-        <WorkCases {...getWorkCases(tWork, projects)} header="line" titleId={WORK_TITLE_ID} />
+        <WorkCases {...work} header="line" titleId={WORK_TITLE_ID} />
       </Section>
 
       {/* ACTO III — la oferta y como se trabaja. Empieza aqui: quien acaba de ver las
@@ -130,23 +128,18 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
           de imagen, que esta justo dentro, y la guia trazada del proceso. El gris se
           reserva ahora para lo unico que lo necesita de verdad: ser FONDO de unas
           tarjetas blancas. */}
-      <Section
-        width="wide"
-        spacing="loose"
-        labelledBy={SERVICES_TITLE_ID}
-      >
-        <Services {...getServices(tServices)} titleId={SERVICES_TITLE_ID} />
+      {/* A ancho completo como Trabajo destacado: en un contenedor propio sus bordes
+          caian 35px mas adentro y la pagina se leia como dos sitios pegados. */}
+      <Section width="full" spacing="loose" labelledBy={SERVICES_TITLE_ID}>
+        <Services {...getServices(tServices, projects, shownSlugs)} titleId={SERVICES_TITLE_ID} />
       </Section>
 
       {/* La banda con la foto del equipo se fue a /nosotros (ronda 2 de Pigmento,
           2026-11-23): la foto es del estudio, no de la oferta. */}
 
-      {/* Quien lo dice, sin cabecera: seis frases firmadas se presentan solas. */}
-      {testimonials.testimonials.length > 0 ? (
-        <Section width="full" spacing="loose">
-          <Testimonials {...testimonials} />
-        </Section>
-      ) : null}
+      {/* Los testimonios salieron de la home hasta que haya citas reales (decision de
+          Karen, 2026-12-07): eran marcadores con "Nombre Apellido", y una cita
+          inventada en la pagina de un estudio no se puede arreglar despues. */}
 
       {/* El proceso salio de aqui a las paginas de servicio (reunion con Pigmento,
           2026-10-22): cada disciplina tiene sus fases y su entregable, y uno general en
