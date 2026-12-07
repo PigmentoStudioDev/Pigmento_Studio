@@ -9,37 +9,30 @@
 @use '@carbon/react/scss/spacing';
 @use '@carbon/react/scss/theme';
 
-/// Ancho minimo de una columna de enlaces. Lo que pide la etiqueta mas larga del
-/// mapa sin partirse, no una fraccion: con fracciones, en pantalla ancha la columna
-/// de legales —tres enlaces cortos— se queda con el mismo hueco que la de servicios.
+/// Ancho minimo de una columna. Lo que pide la etiqueta mas larga del mapa sin
+/// partirse; por debajo las columnas bajan de fila solas.
 $column-min-inline-size: 10rem;
 
-/// Lo que ocupa la columna de marca frente a las de enlaces. Pesa mas porque lleva
-/// una frase y no una lista, y a igual ancho la frase sale en renglones de tres
-/// palabras.
-$brand-min-inline-size: 16rem;
-
 .root {
-  padding-block: spacing.$spacing-09;
-  border-block-end: 1px solid theme.$border-subtle;
+  border-block: 1px solid theme.$border-subtle;
 }
 
-// `auto-fit` y no un numero de columnas: el mapa crece cuando el sitio crezca —hoy
-// son tres grupos y manana cuatro— y una rejilla con el numero escrito obliga a
-// tocar la hoja cada vez. Las columnas se reparten solas y caen a una sin breakpoint.
+// Las columnas de Armory: del mismo ancho y separadas por un filete, la marca la
+// primera. `auto-fit` para que el mapa crezca —con legales son cinco— sin tocar la
+// hoja, y para que en movil caigan solas a menos por fila.
 .grid {
   display: grid;
-  grid-template-columns: minmax($brand-min-inline-size, 1.4fr) repeat(
-      auto-fit,
-      minmax($column-min-inline-size, 1fr)
-    );
-  gap: spacing.$spacing-07;
+  grid-template-columns: repeat(auto-fit, minmax($column-min-inline-size, 1fr));
 }
 
-@include breakpoint.breakpoint-down('md') {
-  .grid {
-    grid-template-columns: repeat(auto-fit, minmax($column-min-inline-size, 1fr));
-  }
+.grid > * {
+  padding: spacing.$spacing-07 spacing.$spacing-06;
+  border-inline-start: 1px solid theme.$border-subtle;
+}
+
+.grid > :first-child {
+  border-inline-start: 0;
+  padding-inline-start: 0;
 }
 
 .brand {
@@ -80,21 +73,6 @@ $brand-min-inline-size: 16rem;
   color: theme.$text-secondary;
 }
 
-.close {
-  display: flex;
-  gap: spacing.$spacing-05;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  margin-block-start: spacing.$spacing-08;
-}
-
-.copyright {
-  @include brandtype.style('label');
-
-  margin: 0;
-  color: theme.$text-secondary;
-}
 
 // La firma lleva a la home, como el logo de la cabecera. Mismo gesto que la vuelta
 // arriba pero al reves: esta parte de primario y cede a secundario bajo el puntero.
@@ -114,26 +92,9 @@ $brand-min-inline-size: 16rem;
   outline-offset: 2px;
 }
 
-.top {
-  @include brandtype.style('label');
-
-  color: theme.$text-secondary;
-  text-decoration: none;
-  transition: color brand.$duration-tint brand.$ease-tint;
-}
-
-.top:hover {
-  color: theme.$text-primary;
-}
-
-.top:focus-visible {
-  outline: 2px solid theme.$focus;
-  outline-offset: 2px;
-}
 
 @media (prefers-reduced-motion: reduce) {
-  .home,
-  .top {
+  .home {
     transition: none;
   }
 }

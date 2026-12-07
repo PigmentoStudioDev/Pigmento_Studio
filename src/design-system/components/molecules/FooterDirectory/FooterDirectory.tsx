@@ -10,22 +10,15 @@ import styles from "./FooterDirectory.module.scss";
  * pagina sin encontrar lo que buscaba espera ahi el mapa entero del sitio, lo legal y
  * quien firma. Dos filas de cuatro atajos no son un mapa.
  *
- * Va ENCIMA de la linea grande, no debajo: el nombre cierra la pagina, y cualquier
- * cosa despues de un cierre se lee como un apendice.
+ * Va ENCIMA de la linea grande, no debajo: el nombre cierra la pagina. La firma y la
+ * vuelta arriba ya no viven aqui: van debajo del nombre, como en armory.framer.
  *
- * La estructura es la de cualquier pie de sitio serio —columnas con titulo, una
- * columna de marca con la frase del estudio, y una linea de cierre con la firma y la
- * vuelta arriba—, y no se inventa: es la que comparten los dos catalogos de bloques
- * que usamos de referencia.
+ * Columnas iguales separadas por filetes, como el pie de armory.framer (extract del
+ * 2026-12-07): la marca con su frase y, a su lado, un grupo de enlaces por columna.
  *
  * **El titulo de cada columna es un encabezado de verdad** (`h2`) y la lista va
  * nombrada por el: asi quien navega por encabezados encuentra el mapa del sitio sin
  * tener que leerlo entero, que es justo para lo que baja hasta aqui.
- *
- * La vuelta arriba es un enlace a `#top`, que es un fragmento que el navegador
- * entiende sin que exista ningun elemento con ese id — la regla esta en el HTML desde
- * siempre. Un boton con JS haria lo mismo y dejaria de funcionar en cuanto el script
- * falle, en el unico control de la pagina que no tiene alternativa.
  *
  * Props serializables: cada columna es titulo mas enlaces, que es 1:1 lo que guardaria
  * un array de una global de pie en Payload.
@@ -42,10 +35,6 @@ export interface FooterDirectoryProps {
   homeHref: string;
   tagline: string;
   columns: FooterColumn[];
-  /** Ya compuesta y traducida: "© 2026 Pigmento Studio. Todos los derechos reservados." */
-  copyright: string;
-  /** La etiqueta visible de la vuelta arriba. */
-  backToTop: string;
 }
 
 export function FooterDirectory({
@@ -53,8 +42,6 @@ export function FooterDirectory({
   homeHref,
   tagline,
   columns,
-  copyright,
-  backToTop,
 }: FooterDirectoryProps) {
   return (
     <div className={styles.root}>
@@ -88,12 +75,6 @@ export function FooterDirectory({
         })}
       </div>
 
-      <div className={styles.close}>
-        <p className={styles.copyright}>{copyright}</p>
-        <a className={styles.top} href="#top">
-          {backToTop}
-        </a>
-      </div>
     </div>
   );
 }

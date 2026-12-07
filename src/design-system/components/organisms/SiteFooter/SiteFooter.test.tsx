@@ -8,10 +8,15 @@ const PROPS: SiteFooterProps = {
     brand: "Pigmento Studio®",
     homeHref: "/",
     tagline: "Estudio de diseño de marca y crecimiento en Ciudad de México.",
-    copyright: "© 2026 Pigmento Studio. Todos los derechos reservados.",
-    backToTop: "Volver arriba",
     columns: [
       { title: "Estudio", links: [{ label: "Trabajo", href: "/trabajo" }] },
+      {
+        title: "Redes",
+        links: [
+          { label: "Behance", href: "https://www.behance.net/pigmentostudio1", external: true },
+          { label: "Ciudad de México", plain: true },
+        ],
+      },
       { title: "Legal", links: [{ label: "Aviso de privacidad", href: "/legales/privacidad" }] },
     ],
   },
@@ -21,11 +26,8 @@ const PROPS: SiteFooterProps = {
     name: "@pigmento__studio en Instagram (abre en una pestaña nueva)",
     external: true,
   },
-  linksLabel: "Redes",
-  links: [
-    { label: "Behance", href: "https://www.behance.net/pigmentostudio1", external: true },
-    { label: "Ciudad de México", plain: true },
-  ],
+  copyright: "© 2026 Pigmento Studio. Todos los derechos reservados.",
+  backToTop: "Volver arriba",
 };
 
 describe("SiteFooter", () => {
@@ -76,6 +78,17 @@ describe("SiteFooter", () => {
     const handle = screen.getByRole("link", { name: PROPS.handle.name });
 
     expect(handle.getAttribute("aria-label")).toContain(PROPS.handle.label);
+  });
+
+  /**
+   * `#top` lo entiende el navegador sin que exista ningun elemento con ese id, asi
+   * que la vuelta arriba sigue funcionando con el JS caido.
+   */
+  it("cierra con la firma y una vuelta arriba nativa", () => {
+    render(<SiteFooter {...PROPS} />);
+
+    expect(screen.getByText(PROPS.copyright)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Volver arriba" })).toHaveAttribute("href", "#top");
   });
 
   it("no tiene violaciones de accesibilidad", async () => {

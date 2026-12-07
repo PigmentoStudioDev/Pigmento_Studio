@@ -43,14 +43,13 @@ export function getFooter(t: Translate, legals: LegalLink[] = [], year = new Dat
       brand: t("studio"),
       homeHref: "/",
       tagline: t("tagline"),
-      copyright: `© ${year} Pigmento Studio. ${t("rights")}`,
-      backToTop: t("backToTop"),
       columns: [
         {
           title: t("columnStudio"),
           links: [
             { label: t("work"), href: "/trabajo" },
             { label: t("about"), href: "/nosotros" },
+            { label: t("contact"), href: "/contacto" },
           ],
         },
         {
@@ -60,6 +59,18 @@ export function getFooter(t: Translate, legals: LegalLink[] = [], year = new Dat
             { label: t("motion"), href: "/servicios/motion", family: SERVICE_FAMILY.motion },
             { label: t("marketing"), href: "/servicios/marketing", family: SERVICE_FAMILY.marketing },
             { label: t("web"), href: "/servicios/web-development", family: SERVICE_FAMILY.web },
+          ],
+        },
+        // Las redes y la ciudad, que antes eran una fila suelta bajo el nombre. Instagram
+        // tambien es la linea grande; aqui va con las demas para que la columna diga
+        // todas.
+        {
+          title: t("columnSocial"),
+          links: [
+            { label: t("instagram"), href: INSTAGRAM, name: t("instagramName"), external: true },
+            { label: t("behance"), href: BEHANCE, name: t("behanceName"), external: true },
+            { label: t("facebook"), href: FACEBOOK, name: t("facebookName"), external: true },
+            { label: t("city"), plain: true },
           ],
         },
         /**
@@ -88,14 +99,7 @@ export function getFooter(t: Translate, legals: LegalLink[] = [], year = new Dat
       external: true,
     },
 
-    // Cada dato una sola vez: Instagram es la linea grande, y los legales y el mapa
-    // viven en el directorio. La fila de atajos que repetia nombre, Trabajo y los
-    // legales se fue por eso.
-    linksLabel: t("linksLabel"),
-    links: [
-      { label: t("behance"), href: BEHANCE, name: t("behanceName"), external: true },
-      { label: t("facebook"), href: FACEBOOK, name: t("facebookName"), external: true },
-      { label: t("city"), plain: true },
-    ],
+    copyright: `© ${year} Pigmento Studio. ${t("rights")}`,
+    backToTop: t("backToTop"),
   };
 }
