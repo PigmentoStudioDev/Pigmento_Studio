@@ -55,57 +55,71 @@
   gap: calc(#{spacing.$spacing-03} - #{spacing.$spacing-05} * #{brand.$nav-toggle-cross-inset});
 }
 
+// La caja de la etiqueta recortada a la altura de mayuscula: asi el centrado de la
+// flex alinea el icono con las letras y no con el interlineado de la fuente, que
+// cambia de un renderizado a otro. Sin text-box (navegadores viejos) cae al centrado
+// de la linea, medio pixel arriba o abajo.
 .label {
   @include brandtype.style('control-m');
+
+  text-box: trim-both cap alphabetic;
 }
 
+// El icono mide una altura de mayuscula de la etiqueta (`1cap` con su misma fuente):
+// la raya de arriba toca el alto de la M, la de abajo la linea base y la del medio su
+// centro. Con una caja fija de 8 las rayas quedaban dentro de las letras y no se
+// leian alineadas aunque el centro coincidiera.
 .bars {
+  @include brandtype.style('control-m');
+
   position: relative;
   display: block;
   inline-size: spacing.$spacing-05;
-  block-size: spacing.$spacing-03;
+  block-size: 1cap;
 }
 
 // El grueso del trazo de la etiqueta (peso 500 a 16): a 1px las rayas se leian mas
-// finas que las letras y el conjunto parecia descolgado.
+// finas que las letras.
 .bar {
   position: absolute;
   inset-inline: 0;
   block-size: brand.$nav-toggle-stroke;
   background-color: currentcolor;
   transition:
-    transform brand.$duration-half brand.$ease-default,
+    top brand.$duration-half brand.$ease-default,
+    rotate brand.$duration-half brand.$ease-default,
     opacity brand.$duration-quarter brand.$ease-default;
 }
 
-// Tres rayas y no dos: con dos el par se leia descolgado bajo "Menu" aunque midiera
-// centrado. Cada 4px y con la del medio en el centro de la altura de mayuscula de la
-// etiqueta (3.5 sobre la caja de 8), que es tambien donde se cruza el aspa.
-.isClosed .bar:nth-child(1) {
-  transform: translateY(-0.75px);
+.bar:nth-child(1) {
+  top: 0;
 }
 
-.isClosed .bar:nth-child(2) {
-  transform: translateY(3.25px);
+.bar:nth-child(2) {
+  top: calc(50% - #{brand.$nav-toggle-stroke} / 2);
 }
 
-.isClosed .bar:nth-child(3) {
-  transform: translateY(7.25px);
+.bar:nth-child(3) {
+  top: calc(100% - #{brand.$nav-toggle-stroke});
 }
 
-// En aspa: las de los extremos se juntan en el centro y giran en sentidos opuestos; la
-// del medio se apaga. A largo entero el aspa mide la altura de mayuscula (16 / raiz 2).
+// En aspa: las de los extremos bajan al centro y giran en sentidos opuestos; la del
+// medio se apaga.
+.isOpen .bar:nth-child(1),
+.isOpen .bar:nth-child(3) {
+  top: calc(50% - #{brand.$nav-toggle-stroke} / 2);
+}
+
 .isOpen .bar:nth-child(1) {
-  transform: translateY(3.25px) rotate(-45deg);
+  rotate: -45deg;
 }
 
 .isOpen .bar:nth-child(2) {
-  transform: translateY(3.25px);
   opacity: 0;
 }
 
 .isOpen .bar:nth-child(3) {
-  transform: translateY(3.25px) rotate(45deg);
+  rotate: 45deg;
 }
 
 @media (prefers-reduced-motion: reduce) {
