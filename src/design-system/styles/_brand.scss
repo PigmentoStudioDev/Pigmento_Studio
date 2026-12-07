@@ -329,6 +329,9 @@ $work-case-slide-scale: 0.8;
 $stack-card-top: 6.25rem;
 $stack-card-top-lg: 12.5rem;
 $radius-stack-card: $radius-06;
+/// Lo minimo que mide una tarjeta de servicio antes de bajar de fila (por debajo de
+/// lg): con menos, el indice y el nombre ya no caben en una linea.
+$service-card-min: 16rem;
 /// El cuadrado de las pildoras de thelonelypixel: 5px, en la tinta.
 $pill-dot-size: 0.3125rem;
 /// Lo que crece la portada con el puntero encima: el gesto de "Next project" de obscura.
