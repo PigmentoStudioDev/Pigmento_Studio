@@ -27,10 +27,11 @@ describe("Services", () => {
     expect(screen.getByText("Una marca no vive en una sola pieza.")).toBeInTheDocument();
   });
 
-  it("cada disciplina lleva su nombre y su frase en el mismo titular", () => {
+  it("cada tarjeta se nombra con su disciplina y lleva su frase debajo", () => {
     render(<Services {...PROPS} />);
 
-    expect(screen.getAllByRole("heading", { level: 3 })[0]).toHaveTextContent("Branding. Marcas que tienen algo que decir.");
+    expect(screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual(["Branding", "Motion"]);
+    expect(screen.getByText("Marcas que tienen algo que decir.")).toBeInTheDocument();
   });
 
   /** Sin oferta en el CMS no se pinta una lista vacia. */
