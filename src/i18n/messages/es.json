@@ -78,6 +78,7 @@
       "close": " que mueve a la acción."
     },
     "values": {
+      "label": "Proceso",
       "title": "Cómo lo hacemos",
       "titleHighlight": "hacemos",
       "intro": "Cinco decisiones que no se negocian por proyecto. Están en el orden en que las vas a notar: con quién hablas, cómo se decide, cómo se construye y cómo se mide.",
