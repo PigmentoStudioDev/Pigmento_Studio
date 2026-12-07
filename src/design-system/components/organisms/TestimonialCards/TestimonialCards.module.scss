@@ -26,41 +26,40 @@
   max-inline-size: 48ch;
 }
 
-// Pegadas y con filete, como alla: las cuatro en una fila desde lg, dos y dos en
-// tableta y una en movil.
+// La tira: a sangre, con los filetes de arriba y abajo de Armory. Las copias van en
+// fila y no se encogen, que es lo que deja algo que desplazar.
+.marquee {
+  overflow: hidden;
+  border-block: 1px solid theme.$border-subtle;
+}
+
+.track {
+  display: flex;
+  will-change: transform;
+}
+
 .list {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  display: flex;
+  flex: none;
   margin: 0;
   padding: 0;
-  border-block-start: 1px solid theme.$border-subtle;
   list-style: none;
-
-  @include breakpoint.breakpoint('md') {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  @include breakpoint.breakpoint('lg') {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
 }
 
 // Una si y una no un escalon de superficie, que es como Armory separa las tarjetas sin
 // hueco entre ellas.
 .card {
   display: grid;
+  flex: none;
   grid-template-columns: auto minmax(0, 1fr);
+  inline-size: brand.$testimonial-card-width;
   min-block-size: brand.$testimonial-card-block;
-  border-block-end: 1px solid theme.$border-subtle;
   border-inline-end: 1px solid theme.$border-subtle;
   background-color: theme.$background;
 
+  // Son seis por copia, par, asi la alternancia sigue igual al pasar de una a otra.
   &:nth-child(even) {
     background-color: theme.$layer-01;
-  }
-
-  &:last-child {
-    border-inline-end: 0;
   }
 }
 

@@ -366,12 +366,14 @@
           "company": "Empresa"
         },
         "fifth": {
+          "title": "Volvimos antes de terminar",
           "quote": "Volvimos con el segundo proyecto antes de terminar el primero.",
           "author": "Nombre Apellido",
           "role": "Cargo",
           "company": "Empresa"
         },
         "sixth": {
+          "title": "Entendieron el negocio",
           "quote": "Entendieron el negocio en la primera llamada. El resto fue hablar de cómo, no de qué.",
           "author": "Nombre Apellido",
           "role": "Cargo",

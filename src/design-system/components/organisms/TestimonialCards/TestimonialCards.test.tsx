@@ -19,8 +19,8 @@ describe("TestimonialCards", () => {
 
     expect(screen.getByRole("heading", { level: 2, name: "Lo que dicen" })).toHaveAttribute("id", "resenas");
     expect(screen.getAllByRole("figure")).toHaveLength(2);
-    expect(screen.getByText("Ana Ruiz")).toBeInTheDocument();
-    expect(screen.getByText("Directora, Casa")).toBeInTheDocument();
+    expect(screen.getAllByRole("figure")[0]).toHaveTextContent("Ana Ruiz");
+    expect(screen.getAllByRole("figure")[0]).toHaveTextContent("Directora, Casa");
   });
 
   it("el titular de cada resena es un h3 y la empresa del carril no se lee dos veces", () => {
@@ -28,6 +28,14 @@ describe("TestimonialCards", () => {
 
     expect(screen.getByRole("heading", { level: 3, name: "Volvieron" })).toBeInTheDocument();
     expect(screen.getAllByText("Casa")[0].closest("[aria-hidden]")).not.toBeNull();
+  });
+
+  /** La tira repite la coleccion para cerrar el bucle; el lector oye cada cita una vez. */
+  it("las copias de la tira quedan fuera del arbol de accesibilidad", () => {
+    const { container } = render(<TestimonialCards {...PROPS} />);
+
+    expect(container.querySelectorAll("ul").length).toBeGreaterThan(1);
+    expect(screen.getAllByRole("list")).toHaveLength(1);
   });
 
   it("sin citas no se monta", () => {

@@ -333,7 +333,9 @@ $radius-stack-card: $radius-06;
 /// lg): con menos, el indice y el nombre ya no caben en una linea.
 $service-card-min: 16rem;
 /// Las tarjetas de resenas de armory.framer (2026-12-07): alla miden 378 x 470 a
-/// pantalla completa. Su alto minimo deja aire entre el titular y la cita.
+/// pantalla completa; en la tira se queda su ancho. Su alto minimo deja aire entre el
+/// titular y la cita.
+$testimonial-card-width: 23.625rem;
 $testimonial-card-block: 26rem;
 /// El cuadrado de las pildoras de thelonelypixel: 5px, en la tinta.
 $pill-dot-size: 0.3125rem;
