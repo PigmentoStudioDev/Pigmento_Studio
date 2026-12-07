@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { ProjectPiece, WorkProject } from "@/cms/projects";
 import { compose, STACK_CAP } from "./case-composition";
-import { buildProjectCase, nextProject } from "./project-case";
+import { buildProjectCase, caseRows, nextProject } from "./project-case";
 
 const wide = (n: number): ProjectPiece => ({ src: `/w${n}.jpg`, alt: `w${n}`, width: 1600, height: 900 });
 const tall = (n: number): ProjectPiece => ({ src: `/t${n}.jpg`, alt: `t${n}`, width: 800, height: 1000 });
@@ -44,3 +44,29 @@ describe("nextProject", () => {
     expect(nextProject([work("a")], "a")).toBeUndefined();
   });
 });
+
+describe("caseRows", () => {
+  const at = (src: string, frame: "wide" | "classic" | "portrait" | "square") => ({ src, alt: src, width: 1, height: 1, frame });
+  const cover = { src: "/cover.jpg", alt: "cover", width: 1, height: 1 };
+
+  it("RB-caso-partido: portada a lo ancho, verticales sueltas de dos en dos y pares con un mismo marco", () => {
+    const rows = caseRows(cover, [
+      { layout: "single", pieces: [at("/v1", "portrait")] },
+      { layout: "wide", pieces: [at("/h1", "wide")] },
+      { layout: "single", pieces: [at("/v2", "portrait")] },
+      { layout: "single", pieces: [at("/v3", "square")] },
+      { layout: "offset", pieces: [at("/h2", "classic"), at("/v4", "portrait")] },
+      { layout: "single", pieces: [at("/v5", "portrait")] },
+    ]);
+
+    expect(rows.map((row) => row.map((piece) => `${piece.src}:${piece.frame}`))).toEqual([
+      ["/cover.jpg:wide"],
+      ["/v1:classic"],
+      ["/h1:wide"],
+      ["/v2:portrait", "/v3:portrait"],
+      ["/h2:portrait", "/v4:portrait"],
+      ["/v5:classic"],
+    ]);
+  });
+});
+

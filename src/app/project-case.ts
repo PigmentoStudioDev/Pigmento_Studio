@@ -1,6 +1,6 @@
 import type { ProjectPiece, WorkProject } from "@/cms/projects";
 import type { Figure } from "@/design-system/components/organisms/Figures/Figures";
-import type { CaseFramedPiece, CaseMediaGroup } from "@/design-system/components/molecules/CaseMedia/CaseMedia";
+import type { CaseFrame, CaseFramedPiece, CaseMediaGroup, CasePiece } from "@/design-system/components/molecules/CaseMedia/CaseMedia";
 import { compose, STACK_CAP, stripFrame } from "./case-composition";
 
 /**
@@ -138,4 +138,51 @@ export function nextProject(projects: WorkProject[], slug: string): WorkProject 
   const at = projects.findIndex((project) => project.slug === slug);
   if (projects.length < 2) return undefined;
   return projects[(at + 1) % projects.length];
+}
+
+const TALL: ReadonlySet<CaseFrame> = new Set(["portrait", "square"]);
+
+/** Dos piezas a medias comparten marco: con dos alturas la fila no alinea. */
+function pair(a: CaseFramedPiece, b: CaseFramedPiece): CaseFramedPiece[] {
+  const frame: CaseFrame = TALL.has(a.frame) || TALL.has(b.frame) ? "portrait" : "classic";
+  return [
+    { ...a, frame },
+    { ...b, frame },
+  ];
+}
+
+/**
+ * Las filas del caso partido: la portada a lo ancho y despues cada pieza en el orden del
+ * caso, una a lo ancho o dos a medias. Las verticales sueltas se emparejan entre si: una
+ * vertical sola a tres cuartos de ventana mide tres pantallas, y en la referencia
+ * (zapiensdesign.com) las verticales siempre van de dos en dos.
+ */
+export function caseRows(cover: CasePiece, groups: CaseMediaGroup[]): CaseFramedPiece[][] {
+  const rows: CaseFramedPiece[][] = [[{ ...cover, frame: "wide" }]];
+  let lone: CaseFramedPiece | undefined;
+  const flush = () => {
+    if (lone) rows.push([{ ...lone, frame: "classic" }]);
+    lone = undefined;
+  };
+
+  for (const piece of groups.flatMap((group) => (group.pieces.length > 1 ? [group.pieces] : group.pieces.map((one) => [one])))) {
+    if (piece.length > 1) {
+      flush();
+      for (let at = 0; at < piece.length; at += 2) {
+        rows.push(at + 1 < piece.length ? pair(piece[at], piece[at + 1]) : [{ ...piece[at], frame: "classic" }]);
+      }
+    } else if (TALL.has(piece[0].frame)) {
+      if (lone) {
+        rows.push(pair(lone, piece[0]));
+        lone = undefined;
+      } else {
+        lone = piece[0];
+      }
+    } else {
+      flush();
+      rows.push([piece[0]]);
+    }
+  }
+  flush();
+  return rows;
 }

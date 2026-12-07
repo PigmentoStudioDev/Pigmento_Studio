@@ -527,7 +527,9 @@
     "credits": "Créditos",
     "awards": "Reconocimientos",
     "live": "Ver el sitio",
-    "next": "Siguiente proyecto"
+    "next": "Siguiente proyecto",
+    "facts": "Ficha",
+    "panel": "Sobre el proyecto"
   },
   "contact": {
     "metaTitle": "Contacto",

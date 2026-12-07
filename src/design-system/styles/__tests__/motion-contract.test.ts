@@ -191,6 +191,12 @@ describe('contrato de motion', () => {
          e: brand.$duration-double;
 
          /*
+          * Fuera de la escala de ratio a proposito: el desplegable del caso partido es
+          * el de zapiensdesign.com con su tiempo (decision de Karen, 2026-12-07).
+          */
+         h: brand.$duration-case;
+
+         /*
           * Los pasos de DESFASE tambien son escala de marca, aunque no sean
           * duraciones: no caben en ella — el escalon mas corto son 0.15s, que en una
           * palabra de seis letras es casi un segundo solo de retardo — pero salen

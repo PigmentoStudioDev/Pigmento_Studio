@@ -23,11 +23,10 @@ import { duration, EXIT_EASE, REVEAL_EASE } from "./tokens";
  * Los paneles viven en el DOM del componente y se leen por `data-transition-panel`:
  * en el orden 1 y 2, como en el original.
  *
- * **Donde hay View Transitions, la cortina no sale**: la pagina misma se encoge a placa
- * y vuela mientras la nueva sube (la coreografia esta en `_app.scss`). La transicion
- * arranca en el clic sin esperar la ruta: la ruta se monta mientras la vieja se encoge,
- * y si no llego cuando las placas van a volar, la animacion se detiene ahi hasta que
- * llegue. La cortina queda para el navegador que no la tiene.
+ * **Donde hay View Transitions, la cortina no sale**: la pagina nueva barre a la vieja,
+ * que se queda quieta (la coreografia de zapiensdesign.com, en `_app.scss`). La
+ * transicion arranca en el clic y el barrido espera en pausa a que la ruta se monte.
+ * La cortina queda para el navegador que no la tiene.
  */
 
 /** El atributo del <html> que enciende la coreografia nativa, con la familia del destino. */
@@ -255,15 +254,13 @@ export function usePageTransition(
 
       void transition.updateCallbackDone.catch(() => undefined).then(() => navigate(run));
 
-      // Las placas vuelan al paso base. Si la ruta no llego, se detiene todo ahi: la
-      // vieja queda encogida esperando, en vez de que suba una placa vacia.
+      // El barrido no arranca hasta que la ruta llega: la vieja se queda quieta, como
+      // en la referencia, en vez de que la nueva barra una pagina vacia.
       void transition.ready
         .then(() => {
-          setTimeout(() => {
-            if (landed || current !== run) return;
-            held = viewAnimations();
-            held.forEach((animation) => animation.pause());
-          }, duration("base") * 1000);
+          if (landed || current !== run) return;
+          held = viewAnimations();
+          held.forEach((animation) => animation.pause());
         })
         .catch(() => undefined);
 
