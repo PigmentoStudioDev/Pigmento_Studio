@@ -6,12 +6,13 @@
 @use '@carbon/react/scss/spacing';
 @use '@carbon/react/scss/theme';
 
-// La cabecera de Armory: chip, titular y entradilla apilados a la izquierda, en la
-// medida de las demas secciones; las tarjetas van a sangre, como alla.
+// La cabecera del hero, como la de servicios: chip, titular y entradilla apilados al
+// centro, en la medida de las demas secciones; las tarjetas van a sangre.
 .header {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  text-align: center;
   gap: spacing.$spacing-05;
   margin-block-end: spacing.$spacing-10;
   padding-inline: spacing.$spacing-06;
@@ -22,8 +23,14 @@
   }
 }
 
+.header h2 {
+  max-inline-size: 18ch;
+  text-wrap: balance;
+}
+
 .intro p {
   max-inline-size: 48ch;
+  text-wrap: balance;
 }
 
 // La tira, a sangre. Las copias van en fila y no se encogen, que es lo que deja algo
