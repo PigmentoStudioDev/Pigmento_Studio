@@ -119,7 +119,9 @@ export function WorkCases({
               {...cursorAttributes("scramble", caseLabel)}
             >
               <span className={styles.frame} data-case-frame="">
-                <Image className={styles.image} src={item.image.src} alt="" fill sizes={PIECE_SIZES} />
+                <span className={styles.drift} data-case-drift="">
+                  <Image className={styles.image} src={item.image.src} alt="" fill sizes={PIECE_SIZES} />
+                </span>
               </span>
             </Link>
 

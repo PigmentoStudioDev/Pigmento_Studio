@@ -6,14 +6,14 @@ import { loadMotion, whenIdle, type MatchMedia } from "./gsap";
 import { BRAND_EASE, EASE_LINEAR, REVEAL_EASE, duration } from "./tokens";
 
 /**
- * El juego de scroll de la rejilla de casos, portado del Portafolio de Naomi Greene
- * (que a su vez lo toma de obscurastudio y mont-rural), con los tiempos y curvas de la
- * escala de Pigmento:
+ * El juego de scroll de la rejilla de casos. La rejilla es la del Portafolio de Naomi
+ * Greene; cortina y parallax se calcan del original, obscurastudio.webflow.io
+ * (addImageReveal y animateImgParallax de su slater-app), con la escala de Pigmento:
  *
- * - Cortina: cada portada entra de abajo arriba con clip-path y la foto se asienta de
- *   mas cerca a su escala de reposo.
- * - Parallax: la foto recorre su marco mientras el marco cruza la pantalla. La escala
- *   de reposo cubre ese recorrido, asi el borde nunca asoma.
+ * - Cortina: el marco se abre de arriba abajo (como obscura, no al reves) y la foto se
+ *   asienta de 1.25 a su tamano real.
+ * - Parallax: la capa de la foto es mas alta que el marco ($work-case-drift-block) y
+ *   baja de -20% a 0 mientras el marco cruza la pantalla, en un solo sentido.
  * - Desfase: en dos columnas la derecha se adelanta un poco al scroll; dentro de su
  *   columna una tarjeta siempre va mas avanzada que la de abajo, y nunca se montan.
  *
@@ -23,12 +23,11 @@ import { BRAND_EASE, EASE_LINEAR, REVEAL_EASE, duration } from "./tokens";
 const SELECTOR = {
   card: "[data-case-card]",
   frame: "[data-case-frame]",
+  drift: "[data-case-drift]",
 };
 
-/** Recorrido del parallax, en % del alto de la foto, hacia cada lado. */
-const PARALLAX = 6;
-/** La escala de reposo que cubre el recorrido: 1 + 2 x parallax. */
-const REST = 1 + (2 * PARALLAX) / 100;
+/** Desde donde baja la capa de la foto, en % de su alto. Atado a $work-case-drift-block. */
+const PARALLAX_SHIFT = -20;
 /** De donde se asienta la foto al entrar. */
 const ENTRY_SCALE = 1.25;
 /** Cuanto se adelanta la columna derecha: 3% del recorrido. Con mas se lee rota. */
@@ -62,23 +61,24 @@ export function useWorkCases<T extends HTMLElement>() {
 
           cards.forEach((card) => {
             const frame = card.querySelector<HTMLElement>(SELECTOR.frame);
-            const image = frame?.querySelector<HTMLElement>("img");
-            if (!frame || !image) return;
+            const drift = frame?.querySelector<HTMLElement>(SELECTOR.drift);
+            const image = drift?.querySelector<HTMLElement>("img");
+            if (!frame || !drift || !image) return;
 
             gsap
               .timeline({ scrollTrigger: { trigger: frame, start: `clamp(${REVEAL_START})`, once: true } })
               .fromTo(
                 frame,
-                { clipPath: "inset(100% 0% 0% 0%)" },
-                { clipPath: "inset(0% 0% 0% 0%)", duration: duration("double"), ease: REVEAL_EASE },
+                { clipPath: "inset(0% 0% 100% 0%)" },
+                { clipPath: "inset(0% 0% 0% 0%)", duration: duration("double"), ease: BRAND_EASE },
               )
-              .fromTo(image, { scale: ENTRY_SCALE }, { scale: REST, duration: duration("onehalf", 2), ease: BRAND_EASE }, "<");
+              .fromTo(image, { scale: ENTRY_SCALE }, { scale: 1, duration: duration("onehalf", 2), ease: REVEAL_EASE }, "<");
 
             gsap.fromTo(
-              image,
-              { yPercent: -PARALLAX },
+              drift,
+              { yPercent: PARALLAX_SHIFT },
               {
-                yPercent: PARALLAX,
+                yPercent: 0,
                 ease: EASE_LINEAR,
                 scrollTrigger: { trigger: frame, start: "clamp(top bottom)", end: "clamp(bottom top)", scrub: true },
               },
