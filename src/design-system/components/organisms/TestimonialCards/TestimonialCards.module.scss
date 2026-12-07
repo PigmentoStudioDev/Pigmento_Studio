@@ -1,6 +1,7 @@
 @use '../../../styles/carbon-config';
 
 @use '../../../styles/brand' as brand;
+@use '../../../styles/rule';
 @use '../../../styles/type' as brandtype;
 @use '@carbon/react/scss/breakpoint';
 @use '@carbon/react/scss/spacing';
@@ -77,7 +78,7 @@
   align-items: center;
   justify-content: space-between;
   padding: spacing.$spacing-05 spacing.$spacing-04;
-  border-inline-end: 1px solid theme.$border-subtle;
+  @include rule.dotted(inline-end);
 }
 
 .index {
@@ -105,7 +106,7 @@
 
   margin: 0;
   padding: spacing.$spacing-06 spacing.$spacing-06 spacing.$spacing-05 spacing.$spacing-05;
-  border-block-end: 1px solid theme.$border-subtle;
+  @include rule.dotted(block-end);
   font-weight: inherit;
 }
 

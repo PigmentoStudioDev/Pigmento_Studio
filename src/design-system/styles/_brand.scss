@@ -681,6 +681,12 @@ $marquee-logo-ratio-exponent: -0.5;
 /// debajo del pivote y salgan negros en vez de grises lavados sobre la tira blanca.
 $marquee-logo-color-filter: grayscale(1) brightness(0.75) contrast(2.5);
 
+/// El filete punteado (styles/_rule.scss): punto, paso y cuanta tinta del tema lleva.
+/// El paso es el de la referencia (Portfolio27); 28% es su tinta "faint".
+$rule-dot-size: 1px;
+$rule-dot-pitch: spacing.$spacing-02;
+$rule-dot-ink: 28%;
+
 /// Fondo de la tira de logos a color en zona clara: blanco puro. Varios logos de
 /// cliente traen su placa blanca, y sobre el gris del papel se leian como cajas.
 $surface-logo-strip: colors.$white;

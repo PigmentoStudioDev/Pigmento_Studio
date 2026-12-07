@@ -4,6 +4,7 @@
 @use '../../../styles/carbon-config';
 
 @use '../../../styles/brand' as brand;
+@use '../../../styles/rule';
 @use '../../../styles/type' as brandtype;
 @use '@carbon/react/scss/breakpoint';
 @use '@carbon/react/scss/spacing';
@@ -114,7 +115,7 @@
   justify-content: space-between;
   gap: spacing.$spacing-05;
   padding: spacing.$spacing-05;
-  border-block: 1px solid theme.$border-subtle;
+  @include rule.dotted(block-start, block-end);
 }
 
 // Cifras de ancho fijo: con las proporcionales "[01]" cambia de ancho entre tarjetas.
