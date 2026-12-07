@@ -4,29 +4,29 @@ import { Link } from "@/i18n/navigation";
 import { useWorkCases } from "../../../motion/useWorkCases";
 import { Icon } from "../../atoms/Icon/Icon";
 import { SlideLabel } from "../../molecules/SlideLabel/SlideLabel";
-import styles from "./ValueRows.module.scss";
+import styles from "./ValueStack.module.scss";
 
 /**
- * Como trabaja el estudio, en filas separadas por un filete como el "Latest" de
- * sylvain.co (2026-12-07): indice y titulo a la izquierda, el texto en la columna
- * derecha de la rejilla de Trabajo destacado. Sustituye a la rueda de tarjetas, que
- * hablaba otro idioma (giro, radio 16, centrado) y ocupaba 860px para cinco frases.
+ * Como trabaja el estudio, en las tarjetas apiladas de thelonelypixel.co.uk/pricing
+ * (extract del 2026-12-07, reglas del mirror): cada tarjeta se pega arriba y la
+ * siguiente sube encima, solo con `position: sticky`. Dentro, el bloque de
+ * zapiensdesign.com/services: indice y nombre a la izquierda, el texto a la derecha.
  *
- * La cabecera es la linea de las secciones de encima, y la entrada del texto la misma.
+ * La cabecera es la linea de las secciones de encima.
  */
-export interface ValueRow {
+export interface ValueItem {
   title: string;
   text: string;
 }
 
-export interface ValueRowsProps {
+export interface ValueStackProps {
   title: string;
-  values: ValueRow[];
+  values: ValueItem[];
   cta: { label: string; href: string };
   titleId?: string;
 }
 
-export function ValueRows({ title, values, cta, titleId }: ValueRowsProps) {
+export function ValueStack({ title, values, cta, titleId }: ValueStackProps) {
   const rootRef = useWorkCases<HTMLDivElement>({ columnLead: false });
 
   if (values.length === 0) return null;
@@ -47,14 +47,12 @@ export function ValueRows({ title, values, cta, titleId }: ValueRowsProps) {
 
       <ol className={styles.list}>
         {values.map((value, index) => (
-          <li key={value.title} className={styles.row} data-case-card="">
-            <div className={styles.line} data-case-line="">
-              <div className={styles.head}>
-                <span className={styles.index}>[{String(index + 1).padStart(2, "0")}]</span>
-                <h3 className={styles.name}>{value.title}</h3>
-              </div>
-              <p className={styles.text}>{value.text}</p>
+          <li key={value.title} className={styles.card} data-case-card="">
+            <div className={styles.head} data-case-line="">
+              <span className={styles.index}>[{String(index + 1).padStart(2, "0")}]</span>
+              <h3 className={styles.name}>{value.title}</h3>
             </div>
+            <p className={styles.text}>{value.text}</p>
           </li>
         ))}
       </ol>

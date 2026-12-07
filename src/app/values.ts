@@ -1,4 +1,4 @@
-import type { ValueRowsProps } from "@/design-system/components/organisms/ValueRows/ValueRows";
+import type { ValueStackProps } from "@/design-system/components/organisms/ValueStack/ValueStack";
 
 /**
  * Los valores del estudio. Viven en app/ por lo mismo que el resto del contenido.
@@ -12,10 +12,7 @@ type Translate = (key: string, values?: Record<string, string | number>) => stri
 
 const KEYS = ["direct", "tested", "sameTable", "criteria", "measured"] as const;
 
-// El solido de cada valor: dos personas que se hablan, la esfera que se pone a prueba,
-// la mesa comun, el sello que dura y los escalones que se miden.
-
-export function getValues(t: Translate): ValueRowsProps {
+export function getValues(t: Translate): ValueStackProps {
   return {
     title: t("title"),
     values: KEYS.map((key) => ({ title: t(`cards.${key}.title`), text: t(`cards.${key}.text`) })),

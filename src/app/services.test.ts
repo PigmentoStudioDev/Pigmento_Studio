@@ -1,21 +1,24 @@
 import { describe, expect, it } from 'vitest';
-import type { ServicePageContent } from './service-pages';
-import { getServices } from './services';
+import type { WorkProject } from '@/cms/projects';
+import { serviceImage } from './services';
 
-const t = (key: string) => key;
+const piece = (src: string) => ({ src, alt: '', width: 100, height: 100 });
+const project = (slug: string, discipline: WorkProject['discipline'], gallery?: string[]): WorkProject => ({
+  slug,
+  title: slug,
+  client: slug,
+  ...(discipline ? { discipline } : {}),
+  image: piece(`/${slug}-cover.png`),
+  ...(gallery ? { gallery: gallery.map(piece) } : {}),
+});
 
-const page = (claim: string, names: string[]) =>
-  ({ hero: { title: claim }, offer: { items: names.map((name) => ({ name, paragraphs: [] })) } }) as unknown as ServicePageContent;
+describe('serviceImage', () => {
+  /** La portada ya sale en Trabajo destacado: la galeria va primero para no repetirla. */
+  it('toma la galeria del primer proyecto de la disciplina, cae a su portada y sin proyecto no hay foto', () => {
+    const projects = [project('a', 'web'), project('b', 'branding', ['/b1.png']), project('c', 'web', ['/c1.png'])];
 
-describe('getServices', () => {
-  /** La home no reescribe la oferta: frase y placas son las de la pagina del servicio. */
-  it('toma la frase y lo que se contrata de la pagina de cada disciplina', () => {
-    const { services } = getServices(t, { web: page('Experiencias que funcionan.', ['Tiendas en linea', 'Diseno UX/UI']) });
-    const web = services.find((s) => s.key === 'web');
-    const motion = services.find((s) => s.key === 'motion');
-
-    expect(web).toMatchObject({ claim: 'Experiencias que funcionan.', deliverables: ['Tiendas en linea', 'Diseno UX/UI'] });
-    expect(motion?.claim).toBeUndefined();
-    expect(motion?.deliverables).toEqual([]);
+    expect(serviceImage(projects, 'branding')?.src).toBe('/b1.png');
+    expect(serviceImage(projects, 'web')?.src).toBe('/a-cover.png');
+    expect(serviceImage(projects, 'motion')).toBeNull();
   });
 });

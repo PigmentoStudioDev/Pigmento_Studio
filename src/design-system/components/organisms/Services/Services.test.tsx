@@ -6,15 +6,8 @@ import { Services, type ServicesProps } from "./Services";
 const PROPS: ServicesProps = {
   title: "Cuatro disciplinas que trabajan juntas.",
   services: [
-    {
-      key: "branding",
-      name: "Branding",
-      claim: "Marcas que tienen algo que decir.",
-      text: "Nombre y sistema.",
-      family: "pink",
-      deliverables: ["Estrategia de marca", "Identidad de marca"],
-    },
-    { key: "motion", name: "Motion", text: "Animacion y video.", family: "periwinkle", deliverables: [] },
+    { key: "branding", name: "Branding", text: "Nombre y sistema.", image: { src: "/portfolio/01.png", width: 522, height: 522 } },
+    { key: "motion", name: "Motion", text: "Animacion y video." },
   ],
   titleId: "servicios",
 };
@@ -27,19 +20,19 @@ describe("Services", () => {
     expect(screen.getByText("Una marca no vive en una sola pieza.")).toBeInTheDocument();
   });
 
-  it("cada disciplina lleva su nombre y su frase en el mismo titular", () => {
+  it("cada disciplina es un h3 con su indice al lado", () => {
     render(<Services {...PROPS} />);
 
-    expect(screen.getAllByRole("heading", { level: 3 })[0]).toHaveTextContent("Branding. Marcas que tienen algo que decir.");
+    expect(screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual(["Branding", "Motion"]);
+    expect(screen.getByText("[02]")).toBeInTheDocument();
   });
 
-  /** Sin oferta en el CMS no se pinta una lista vacia. */
-  it("las placas son lo que se contrata, y sin oferta no hay lista", () => {
-    render(<Services {...PROPS} />);
+  it("la foto es decorativa y sin foto la tarjeta no pinta marco", () => {
+    const { container } = render(<Services {...PROPS} />);
 
-    expect(screen.getByText("Identidad de marca")).toBeInTheDocument();
-    const motion = screen.getAllByRole("heading", { level: 3 })[1].closest("li");
-    expect(motion?.querySelectorAll("ul")).toHaveLength(0);
+    expect(container.querySelectorAll("img")).toHaveLength(1);
+    expect(container.querySelector("img")).toHaveAttribute("alt", "");
+    expect(screen.queryByRole("img")).toBeNull();
   });
 
   it("sin servicios no se monta", () => {
