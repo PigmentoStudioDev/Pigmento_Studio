@@ -9,8 +9,9 @@ Sitio del estudio. Next 16 (App Router, Turbopack) + React 19 + IBM Carbon v11 +
 El nombre ya es la idea: pigmento es color depositado sobre un soporte. El sitio tiene
 tres capas y cada pieza nueva se mide contra ellas (decision de Karen, 2026-10-26).
 
-- **Papel — el borrador.** El soporte en reposo: el grano de las superficies, el papel
-  WebGL quieto y su pulso lento. Es FONDO, nunca contenido, y no tiene color propio:
+- **Papel — el borrador.** El soporte en reposo: el papel WebGL quieto y su pulso lento.
+  Las superficies del tema van lisas, sin grano CSS (decision de Karen, 2026-12-07:
+  el ruido agrisaba todo lo claro; limpieza como zapiensdesign.com). Es FONDO, nunca contenido, y no tiene color propio:
   toma la tinta de su zona. El pulso es papel y no trazo, porque late sin que nadie
   actue.
 - **Pigmento — la marca.** Las familias candy. Se DEPOSITA, no se vierte: resalte de un

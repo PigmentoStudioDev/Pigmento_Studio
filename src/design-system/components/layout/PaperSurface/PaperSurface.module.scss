@@ -7,8 +7,8 @@
 // exige que la superficie cree su propio contexto de apilamiento (`isolation:
 // isolate`); si no, el papel se iria detras del fondo de la pagina.
 //
-// Sin fondo propio: hasta que el canvas pinta, se ve el de la superficie con su grano
-// CSS, que es tambien lo que queda si no hay WebGL2. El radio se hereda para que el
+// Sin fondo propio: hasta que el canvas pinta, se ve el color liso de la superficie,
+// que es tambien lo que queda si no hay WebGL2. El radio se hereda para que el
 // canvas no asome por las esquinas de una placa redondeada.
 .paper {
   position: absolute;

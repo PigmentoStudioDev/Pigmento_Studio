@@ -3,7 +3,6 @@
 // literal 'IBM Plex Sans' que next/font no registra.
 @use '../../../styles/carbon-config';
 
-@use '../../../styles/grain' as grain;
 @use '../../../styles/type' as brandtype;
 @use '@carbon/react/scss/breakpoint';
 @use '@carbon/react/scss/spacing';
@@ -27,7 +26,6 @@ $icon-inline-size: 0.74em;
   background-color: theme.$background;
   color: theme.$text-primary;
 
-  @include grain.surface;
 }
 
 // Las dos filas son la MISMA lista de enlaces que el menu, en su tamano pequeno y

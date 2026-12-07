@@ -5,7 +5,6 @@
 
 @use '../../../styles/brand' as brand;
 @use '../../../styles/candy';
-@use '../../../styles/grain' as grain;
 @use '@carbon/react/scss/breakpoint';
 @use '@carbon/react/scss/spacing';
 @use '@carbon/react/scss/theme';
@@ -29,18 +28,14 @@ $panel-inline-margin: spacing.$spacing-06;
   margin-inline: $panel-inline-margin;
   padding: spacing.$spacing-12 spacing.$spacing-10;
   // Una placa, no una franja: sin esquina, era la unica superficie cuadrada entre
-  // botones en pildora y tarjetas redondeadas. El grano es fondo, asi que lo recorta.
+  // botones en pildora y tarjetas redondeadas.
   border-radius: brand.$radius-plate;
   background-color: theme.$background;
   color: theme.$text-primary;
-
-  // El grano tambien aqui: es una superficie de fondo plano como las demas, y sin el
-  // seria la unica caja lisa de la pagina.
-  @include grain.surface;
 }
 
 // En la pagina de un servicio la placa toma su gradiente, fondo y tinta juntos. Va
-// despues de `.panel` para ganarle el `background-image` del grano.
+// despues de `.panel` para ganarle el fondo.
 .familyPink {
   @include candy.surface('pink');
 }

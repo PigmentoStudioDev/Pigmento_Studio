@@ -16,8 +16,8 @@ import styles from "./PaperSurface.module.scss";
  * anillo: el clic es del control.
  *
  * El motor llega con `import()` y despues de gsap: son ~10 KB que no entran en el JS
- * inicial, y la placa ya se ve bien antes con su grano CSS. Sin WebGL2, con el
- * contexto perdido o si el gobernador lo retira por lentitud, el grano CSS se queda.
+ * inicial, y la placa ya se ve bien antes con su color liso. Sin WebGL2, con el
+ * contexto perdido o si el gobernador lo retira por lentitud, se queda el color liso.
  * Con reduced motion el papel es estatico; al cambiar esa preferencia el canvas se
  * rehace, porque un canvas cuyo contexto se libero no puede pedir otro.
  */
@@ -63,7 +63,7 @@ export function PaperSurface({ hostSelector }: PaperSurfaceProps) {
     };
 
     const restart = () => {
-      start().catch((error: unknown) => console.warn("[paper] no arranco, se queda el grano CSS", error));
+      start().catch((error: unknown) => console.warn("[paper] no arranco, se queda el fondo liso", error));
     };
 
     restart();

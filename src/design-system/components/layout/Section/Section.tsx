@@ -24,8 +24,6 @@ export type SectionTheme = ThemeAssignment;
  */
 export type SectionWidth = "content" | "wide" | "full" | "strip";
 export type SectionSpacing = "none" | "compact" | "default" | "loose";
-/** `solid` pinta solo el color del tema, sin grano. */
-export type SectionSurface = "grain" | "solid";
 
 export interface SectionProps {
   children: ReactNode;
@@ -51,12 +49,6 @@ export interface SectionProps {
    * termina en su propio aire, como la corona de tarjetas bajo sus controles.
    */
   spacingEnd?: SectionSpacing;
-  /**
-   * El fondo es del tema en los dos casos —blanco en claro, oscuro en oscuro—; lo
-   * que cambia es el grano. Una seccion llena de imagenes lo pide liso: el ruido
-   * sobre el hueco entre fotos se lee como suciedad, no como textura.
-   */
-  surface?: SectionSurface;
   /** Ancla de navegacion. En Payload sale del blockName del bloque. */
   id?: string;
   /**
@@ -101,7 +93,6 @@ export function Section({
   spacing = "default",
   spacingStart,
   spacingEnd,
-  surface = "grain",
   id,
   labelledBy,
 }: SectionProps) {
@@ -115,7 +106,6 @@ export function Section({
     SPACING[spacing],
     spacingStart ? SPACING_START[spacingStart] : undefined,
     spacingEnd ? SPACING_END[spacingEnd] : undefined,
-    surface === "solid" ? styles.surfaceSolid : undefined,
   ]
     .filter(Boolean)
     .join(" ");
