@@ -33,6 +33,12 @@ export interface WorkCase {
 }
 
 export interface WorkCasesProps {
+  /**
+   * `strip`, la cabecera de las demas secciones; `line`, una sola linea con el nombre
+   * y el atajo, como el "Featured" de sylvain.co: para cuando la frase de encima ya
+   * hace de titular de la seccion.
+   */
+  header?: "strip" | "line";
   title: string;
   titleHighlight?: string;
   label: string;
@@ -68,6 +74,7 @@ const FRAME: Record<Frame, string> = {
 const PIECE_SIZES = "(max-width: 42rem) 100vw, 33vw";
 
 export function WorkCases({
+  header = "strip",
   title,
   titleHighlight,
   label,
@@ -84,6 +91,19 @@ export function WorkCases({
 
   return (
     <div className={styles.root}>
+      {header === "line" ? (
+        <div className={`${styles.line} ${styles.sectionLine}`}>
+          <h2 id={titleId} className={`${styles.client} ${styles.sectionTitle}`}>
+            {title}
+          </h2>
+          <Link className={styles.link} href={ctaHref}>
+            {ctaLabel}
+            <span className={styles.linkIcon} aria-hidden="true">
+              <Icon name="arrow-right" />
+            </span>
+          </Link>
+        </div>
+      ) : (
       <div className={styles.header}>
         <StripHeader
           title={title}
@@ -99,6 +119,7 @@ export function WorkCases({
           </Button>
         </div>
       </div>
+      )}
 
       <ul className={styles.cases}>
         {filled.map((item, caseIndex) => {

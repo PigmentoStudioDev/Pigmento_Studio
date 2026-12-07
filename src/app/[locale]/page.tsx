@@ -115,9 +115,10 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
       {/* El trabajo, despues de decir que hacemos y antes de lo que se puede
           contratar: primero como se ve, luego la oferta. */}
       {/* Un bloque por caso en tres columnas, como zapiensdesign.com (2026-12-07): los
-          carriles con anchos libres no caian en ninguna columna de la pagina. */}
+          carriles con anchos libres no caian en ninguna columna de la pagina. La frase
+          del manifiesto hace de titular; aqui solo queda la linea, como en sylvain.co. */}
       <Section width="full" spacing="loose" labelledBy={WORK_TITLE_ID}>
-        <WorkCases {...getWorkCases(tWork, projects)} titleId={WORK_TITLE_ID} highlightFamily="pink" />
+        <WorkCases {...getWorkCases(tWork, projects)} header="line" titleId={WORK_TITLE_ID} />
       </Section>
 
       {/* ACTO III — la oferta y como se trabaja. Empieza aqui: quien acaba de ver las
