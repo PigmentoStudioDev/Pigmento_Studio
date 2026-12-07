@@ -49,7 +49,7 @@
 // El hueco entre aspa y etiqueta se cierra al abrir. Es un detalle de un pixel que
 // nadie nombra y que hace que el boton se sienta pulsado, no conmutado.
 .isOpen {
-  gap: spacing.$spacing-01;
+  gap: spacing.$spacing-02;
 }
 
 .label {
@@ -79,13 +79,15 @@
   transform: translateY(6px);
 }
 
-// En aspa: las dos barras se juntan en el centro y giran en sentidos opuestos.
+// En aspa: las dos barras se juntan en el centro y giran en sentidos opuestos. A
+// largo entero el aspa mide lo que la altura de mayuscula de la etiqueta (16 / raiz 2),
+// y 3.5 y no 4 la centra en esa altura: a 75% y en 4 quedaba chica y medio pixel baja.
 .isOpen .bar {
-  transform: translateY(4px) rotate(-45deg) scaleX(0.75);
+  transform: translateY(3.5px) rotate(-45deg);
 }
 
 .isOpen .bar:last-child {
-  transform: translateY(4px) rotate(45deg) scaleX(0.75);
+  transform: translateY(3.5px) rotate(45deg);
 }
 
 @media (prefers-reduced-motion: reduce) {
