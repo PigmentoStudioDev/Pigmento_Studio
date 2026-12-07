@@ -1,7 +1,6 @@
 @use '../../../styles/carbon-config';
 
 @use '../../../styles/brand' as brand;
-@use '../../../styles/candy';
 @use '../../../styles/component-tokens' as component;
 @use '@carbon/react/scss/theme';
 
@@ -127,40 +126,40 @@
     opacity brand.$duration-quarter brand.$ease-default;
 }
 
-// Reposo: placa vacia con su contorno. La cortina que sube es el relleno, y por eso
-// el color de hover vive en la lonja y no en la placa.
+// Las mismas placas solidas del Button: primaria y secundaria son una pareja de
+// tintas invertida, y la cortina del hover sube con la tinta de la otra.
 .emphasisSecondary .bg {
-  border: 1px solid theme.$interactive;
+  border: 1px solid theme.$text-primary;
+  background-color: theme.$background;
 }
 
 .emphasisSecondary .slice {
-  background-color: theme.$interactive;
+  background-color: theme.$text-primary;
 }
 
 .emphasisSecondary .faceDefault {
-  color: theme.$interactive;
+  color: theme.$text-primary;
 }
 
 .emphasisSecondary .faceHover {
   color: theme.$text-inverse;
 }
 
-// La placa del Button primario, la misma: el azul de catalogo de `button-primary` era
-// el unico control primario del sitio que no era carbon. El barrido del hover es la
-// misma placa con mas luz, como el hover del Button.
 .emphasisPrimary .bg {
-  @include candy.control;
+  border: 1px solid theme.$text-primary;
+  background-color: theme.$text-primary;
 }
 
 .emphasisPrimary .slice {
-  @include candy.control;
-
-  filter: brightness(1.35);
+  background-color: theme.$background;
 }
 
-// Fijo en los dos modos, como la placa que tiene debajo.
-.emphasisPrimary .face {
-  color: brand.$text-on-control-ink;
+.emphasisPrimary .faceDefault {
+  color: theme.$text-inverse;
+}
+
+.emphasisPrimary .faceHover {
+  color: theme.$text-primary;
 }
 
 .root:disabled {

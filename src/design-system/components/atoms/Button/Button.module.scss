@@ -1,7 +1,6 @@
 @use '../../../styles/carbon-config';
 
 @use '../../../styles/brand' as brand;
-@use '../../../styles/candy';
 @use '../../../styles/roll' as roll;
 @use '../../../styles/type' as brandtype;
 @use '../../../styles/component-tokens' as component;
@@ -138,53 +137,51 @@
   color: theme.$text-on-color-disabled;
 }
 
-// La placa repite el patron del candy en gris: de oscuro a carbon, mismo angulo y
-// misma media. El tono se queda en las tarjetas — un boton de color compite con lo
-// que tiene alrededor, que es lo que tiene que ganar.
+// Editorial: placas solidas, sin gradiente (Karen, 2026-12-07). La primaria y la
+// secundaria son la misma pareja de tintas invertida —texto del tema sobre fondo de
+// pagina y al reves— y el hover de cada una pasa a la de la otra. Salen de tokens del
+// tema, asi que en modo oscuro se invierten solas.
 .emphasisPrimary .bg {
-  @include candy.control;
+  border: 1px solid theme.$text-primary;
+  background-color: theme.$text-primary;
 }
 
-// Fijo en los dos modos, como la placa que tiene debajo.
 .emphasisPrimary .inner {
-  color: brand.$text-on-control-ink;
+  color: theme.$text-inverse;
 }
 
-// Aclara la placa entera en vez de cambiarle el color. Los tokens
-// button-primary-hover/-active se quedan fuera a proposito: sustituirle el color a un
-// gradiente de tres paradas lo convierte en otro material a medio gesto, cuando lo
-// que tiene que responder es cuanta luz recibe el que ya hay.
-.emphasisPrimary:hover:not(:disabled) .bg,
-.emphasisPrimary:focus-visible .bg {
-  filter: brightness(1.35);
-}
-
-.emphasisPrimary:active:not(:disabled) .bg {
-  filter: brightness(0.8);
-}
-
-// El caracter que entra al rodar llega en el color en el que se queda. El azul de
-// catalogo que usan las otras enfasis, sobre la placa de la familia, se lee como un
-// fallo de pintado y no como un gesto.
-.emphasisPrimary .text {
+// El caracter que entra al rodar llega en el color en el que se queda: el azul de
+// catalogo del rodado, sobre una placa solida, se lee como un fallo de pintado.
+.emphasisPrimary .text,
+.emphasisSecondary .text {
   --pg-char-shine: currentcolor;
 }
 
 .emphasisSecondary .bg {
-  background-color: transparent;
-  border: 1px solid theme.$interactive;
+  border: 1px solid theme.$text-primary;
+  background-color: theme.$background;
 }
 
 .emphasisSecondary .inner {
-  color: theme.$interactive;
+  color: theme.$text-primary;
 }
 
-.emphasisSecondary:hover:not(:disabled) .bg {
-  background-color: theme.$interactive;
-}
+@media (hover: hover) and (pointer: fine) {
+  .emphasisPrimary:hover:not(:disabled) .bg {
+    background-color: theme.$background;
+  }
 
-.emphasisSecondary:hover:not(:disabled) .inner {
-  color: theme.$text-inverse;
+  .emphasisPrimary:hover:not(:disabled) .inner {
+    color: theme.$text-primary;
+  }
+
+  .emphasisSecondary:hover:not(:disabled) .bg {
+    background-color: theme.$text-primary;
+  }
+
+  .emphasisSecondary:hover:not(:disabled) .inner {
+    color: theme.$text-inverse;
+  }
 }
 
 .emphasisGhost .bg {
