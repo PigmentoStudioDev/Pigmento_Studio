@@ -1,20 +1,23 @@
+"use client";
+
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import type { CycledCandyFamily } from "../../../theme/candy";
 import { cursorAttributes } from "../../../motion/cursor";
+import { useWorkCases } from "../../../motion/useWorkCases";
 import { Button } from "../../atoms/Button/Button";
 import { Icon } from "../../atoms/Icon/Icon";
-import { ScrollReveal } from "../../layout/ScrollReveal/ScrollReveal";
 import { StripHeader } from "../../molecules/StripHeader/StripHeader";
 import styles from "./WorkCases.module.scss";
 
 /**
- * Trabajo destacado como lo ordena zapiensdesign.com (2026-12-07): un bloque por caso,
- * con una linea de nombre, disciplina y "Ver caso", y debajo sus piezas en tres
- * columnas fijas. El ritmo lo dan las ALTURAS, con solo tres proporciones; los anchos
- * al azar de los carriles anteriores no caian en ninguna columna de la pagina.
+ * Trabajo destacado: una portada por caso en dos columnas parejas, como el Portafolio
+ * de Naomi Greene (2026-12-07). Una sola forma (cuadrada) y una sola imagen por caso:
+ * la portada carga el caso y la seccion respira. Debajo, el nombre, la disciplina y
+ * "Ver caso".
  *
- * Sin JS: las piezas son enlaces al caso y el cursor lo cambia el atributo.
+ * El movimiento (cortina, parallax y desfase de columna) lo pone useWorkCases; sin JS
+ * o con reduced-motion la rejilla se ve entera y quieta.
  */
 export interface WorkCaseImage {
   src: string;
@@ -28,8 +31,7 @@ export interface WorkCase {
   /** Ya traducida: "Branding", "Desarrollo web". */
   discipline?: string;
   href: string;
-  /** Hasta tres: la portada y las primeras de la galeria. */
-  images: WorkCaseImage[];
+  image: WorkCaseImage;
 }
 
 export interface WorkCasesProps {
@@ -46,32 +48,14 @@ export interface WorkCasesProps {
   cases: WorkCase[];
   ctaLabel: string;
   ctaHref: string;
-  /** "Ver caso": el enlace de cada linea y lo que dice el cursor sobre las piezas. */
+  /** "Ver caso": el enlace de cada tarjeta y lo que dice el cursor sobre la foto. */
   caseLabel: string;
   titleId?: string;
   highlightFamily?: CycledCandyFamily;
 }
 
-type Frame = "square" | "wide" | "tall";
-
-/**
- * Las tres filas de la referencia, en su orden: alternan donde cae la pieza alta para
- * que dos casos seguidos no repitan el mismo perfil.
- */
-const PATTERNS: Frame[][] = [
-  ["square", "wide", "tall"],
-  ["tall", "wide", "wide"],
-  ["wide", "tall", "square"],
-];
-
-const FRAME: Record<Frame, string> = {
-  square: styles.frameSquare,
-  wide: styles.frameWide,
-  tall: styles.frameTall,
-};
-
-/** Un tercio de la ventana en escritorio; en movil, toda. */
-const PIECE_SIZES = "(max-width: 42rem) 100vw, 33vw";
+/** Media ventana en escritorio; en movil, toda. */
+const PIECE_SIZES = "(max-width: 42rem) 100vw, 50vw";
 
 export function WorkCases({
   header = "strip",
@@ -86,14 +70,15 @@ export function WorkCases({
   titleId,
   highlightFamily,
 }: WorkCasesProps) {
-  const filled = cases.filter((item) => item.images.length > 0);
-  if (filled.length === 0) return null;
+  const rootRef = useWorkCases<HTMLDivElement>();
+
+  if (cases.length === 0) return null;
 
   return (
-    <div className={styles.root}>
+    <div ref={rootRef} className={styles.root}>
       {header === "line" ? (
-        <div className={`${styles.line} ${styles.sectionLine}`}>
-          <h2 id={titleId} className={`${styles.client} ${styles.sectionTitle}`}>
+        <div className={styles.sectionLine}>
+          <h2 id={titleId} className={styles.sectionTitle}>
             {title}
           </h2>
           <Link className={styles.link} href={ctaHref}>
@@ -104,64 +89,53 @@ export function WorkCases({
           </Link>
         </div>
       ) : (
-      <div className={styles.header}>
-        <StripHeader
-          title={title}
-          titleHighlight={titleHighlight}
-          label={label}
-          intro={intro}
-          titleId={titleId}
-          highlightFamily={highlightFamily}
-        />
-        <div className={styles.cta}>
-          <Button href={ctaHref} size="lg" icon="arrow-right">
-            {ctaLabel}
-          </Button>
+        <div className={styles.header}>
+          <StripHeader
+            title={title}
+            titleHighlight={titleHighlight}
+            label={label}
+            intro={intro}
+            titleId={titleId}
+            highlightFamily={highlightFamily}
+          />
+          <div className={styles.cta}>
+            <Button href={ctaHref} size="lg" icon="arrow-right">
+              {ctaLabel}
+            </Button>
+          </div>
         </div>
-      </div>
       )}
 
       <ul className={styles.cases}>
-        {filled.map((item, caseIndex) => {
-          const pattern = PATTERNS[caseIndex % PATTERNS.length];
+        {cases.map((item) => (
+          <li key={item.href + item.client} className={styles.case} data-case-card="">
+            {/* La foto repite el destino del enlace de abajo: fuera del tabulador y del
+                arbol de accesibilidad, para no anunciar dos enlaces iguales. */}
+            <Link
+              className={styles.photo}
+              href={item.href}
+              tabIndex={-1}
+              aria-hidden="true"
+              {...cursorAttributes("scramble", caseLabel)}
+            >
+              <span className={styles.frame} data-case-frame="">
+                <Image className={styles.image} src={item.image.src} alt="" fill sizes={PIECE_SIZES} />
+              </span>
+            </Link>
 
-          return (
-            <li key={item.href + item.client} className={styles.case}>
-              <ScrollReveal by="block">
-                <div className={styles.line}>
-                  <span className={styles.client}>{item.client}</span>
-                  <span className={styles.discipline}>{item.discipline}</span>
-                  {/* El nombre empieza por el texto visible: quien dicta "Ver caso" lo encuentra. */}
-                  <Link className={styles.link} href={item.href} aria-label={`${caseLabel}: ${item.client}`}>
-                    {caseLabel}
-                    <span className={styles.linkIcon} aria-hidden="true">
-                      <Icon name="arrow-right" />
-                    </span>
-                  </Link>
-                </div>
-              </ScrollReveal>
-
-              <ScrollReveal by="block" inner>
-                <div className={styles.pieces}>
-                  {item.images.slice(0, 3).map((image, index) => (
-                    // La pieza repite el destino de la linea: fuera del orden de tabulacion
-                    // y del arbol de accesibilidad, para no anunciar tres enlaces iguales.
-                    <Link
-                      key={image.src}
-                      className={`${styles.piece} ${FRAME[pattern[index]]}`}
-                      href={item.href}
-                      tabIndex={-1}
-                      aria-hidden="true"
-                      {...cursorAttributes("scramble", caseLabel)}
-                    >
-                      <Image className={styles.image} src={image.src} alt="" fill sizes={PIECE_SIZES} />
-                    </Link>
-                  ))}
-                </div>
-              </ScrollReveal>
-            </li>
-          );
-        })}
+            <div className={styles.line}>
+              <span className={styles.client}>{item.client}</span>
+              {item.discipline ? <span className={styles.discipline}>{item.discipline}</span> : null}
+              {/* El nombre empieza por el texto visible: quien dicta "Ver caso" lo encuentra. */}
+              <Link className={styles.link} href={item.href} aria-label={`${caseLabel}: ${item.client}`}>
+                {caseLabel}
+                <span className={styles.linkIcon} aria-hidden="true">
+                  <Icon name="arrow-right" />
+                </span>
+              </Link>
+            </div>
+          </li>
+        ))}
       </ul>
     </div>
   );

@@ -84,38 +84,29 @@ export function getWork(t: Translate, projects: WorkProject[]): WorkRowsProps {
   };
 }
 
-/** Cuantos casos caben en la home: una muestra, el archivo entero esta en /trabajo. */
-const FEATURED_CASES = 4;
-const PIECES_PER_CASE = 3;
+/** Cuantos casos caben en la home: tres filas de dos, el archivo entero esta en /trabajo. */
+const FEATURED_CASES = 6;
 
 function caseFromProject(t: Translate, project: WorkProject): WorkCase {
   return {
     client: project.client,
     ...(project.discipline ? { discipline: t(`disciplines.${project.discipline}`) } : {}),
     href: `/trabajo/${project.slug}`,
-    images: [project.image, ...(project.gallery ?? [])].slice(0, PIECES_PER_CASE),
+    image: project.image,
   };
 }
 
-/** Sin proyectos publicados (base de desarrollo), los marcadores de tres en tres. */
+/** Sin proyectos publicados (base de desarrollo), los marcadores. */
 function placeholderCase(t: Translate, caseIndex: number): WorkCase {
-  const first = placeholder(t, caseIndex * PIECES_PER_CASE);
+  const { client, discipline, image } = placeholder(t, caseIndex);
 
-  return {
-    client: first.client,
-    ...(first.discipline ? { discipline: first.discipline } : {}),
-    href: "/trabajo",
-    images: Array.from({ length: PIECES_PER_CASE }, (_, i) => IMAGES[(caseIndex * PIECES_PER_CASE + i) % IMAGES.length]),
-  };
+  return { client, ...(discipline ? { discipline } : {}), href: "/trabajo", image };
 }
 
 export function getWorkCases(t: Translate, projects: WorkProject[]): WorkCasesProps {
-  // Solo casos con las tres piezas: uno con portada sola deja dos columnas vacias.
-  // Si no llegan a cuatro se completa en orden, mejor un hueco que una home sin trabajo.
-  const complete = projects.filter((project) => 1 + (project.gallery?.length ?? 0) >= PIECES_PER_CASE);
-  const chosen = [...complete, ...projects.filter((project) => !complete.includes(project))].slice(0, FEATURED_CASES);
+  // En el orden del CMS: con una portada por caso ya no hace falta preferir los que tienen galeria.
   const cases = projects.length
-    ? chosen.map((project) => caseFromProject(t, project))
+    ? projects.slice(0, FEATURED_CASES).map((project) => caseFromProject(t, project))
     : Array.from({ length: FEATURED_CASES }, (_, i) => placeholderCase(t, i));
 
   return {
