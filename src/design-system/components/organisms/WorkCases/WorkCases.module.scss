@@ -77,8 +77,21 @@
   background-color: theme.$layer-01;
 }
 
+// El parallax mueve esta capa y la entrada escala la foto: dos transformaciones en
+// dos nodos, sin pisarse.
+.drift {
+  position: absolute;
+  inset: 0 0 auto;
+  block-size: brand.$work-case-drift-block;
+}
+
 .image {
   object-fit: cover;
+  transition: scale brand.$duration-case brand.$ease-default;
+}
+
+.photo:hover .image {
+  scale: brand.$work-case-hover-scale;
 }
 
 .line {
@@ -130,7 +143,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .link {
+  .link,
+  .image {
     transition: none;
   }
 }

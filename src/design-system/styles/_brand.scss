@@ -314,6 +314,14 @@ $contact-panel-inline-md: 75%;
 $contact-panel-inline-lg: 50%;
 $contact-panel-inline-xlg: 40%;
 
+/// La portada de un caso es mas alta que su marco, como en obscurastudio.webflow.io
+/// (2026-12-07): el parallax la recorre hacia abajo y el sobrante cubre el recorrido.
+/// Va atado a PARALLAX_SHIFT de useWorkCases: 20% de 135 son 27 de marco, menos que
+/// los 35 que sobran.
+$work-case-drift-block: 135%;
+/// Lo que crece la portada con el puntero encima: el gesto de "Next project" de obscura.
+$work-case-hover-scale: 1.05;
+
 /// La banda va en BLANCO Y NEGRO con contraste alto.
 ///
 /// Es la unica foto grande de la home y la unica que no es trabajo de un cliente: en
