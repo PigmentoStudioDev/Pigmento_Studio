@@ -64,6 +64,26 @@
   cursor: auto;
 }
 
+// La barra de scroll con la tinta del sitio: pulgar en el gris secundario del tema
+// sobre su fondo, fina, sin el gris de sistema. En :root y no en body porque es la
+// barra de la ventana, y desde ahi la heredan el panel y cualquier otro scroller. Va
+// con tokens del tema, asi que sigue al modo claro u oscuro sin regla aparte. Sin
+// transicion: WebKit parpadea en cada cambio de scrollbar-color.
+:root {
+  --pg-scrollbar-thumb: #{theme.$text-secondary};
+  --pg-scrollbar-track: #{theme.$background};
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--pg-scrollbar-thumb) var(--pg-scrollbar-track);
+}
+
+// Contraste alto: tinta plena, el pulgar no puede depender de un gris.
+@media (prefers-contrast: more) {
+  :root {
+    --pg-scrollbar-thumb: #{theme.$text-primary};
+  }
+}
+
 :root:has([data-topbar]) {
   --pg-topbar-offset: #{brand.$topbar-block-size};
 }
