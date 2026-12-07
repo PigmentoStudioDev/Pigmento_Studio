@@ -28,9 +28,12 @@
   background-color: theme.$layer-01;
   color: theme.$text-primary;
   translate: calc(100% + #{spacing.$spacing-03}) 0;
+  // Ida y vuelta con la misma curva y el mismo tiempo, como el `.wkp` de
+  // thelonelypixel: con $ease-exit en 0.3s el panel salia disparado y se leia como un
+  // corte. Es la excepcion escrita a "la salida es mas corta".
   transition-property: translate, display, overlay;
-  transition-duration: brand.$duration-half;
-  transition-timing-function: brand.$ease-exit;
+  transition-duration: brand.$duration-base;
+  transition-timing-function: brand.$ease-panel;
   transition-behavior: allow-discrete;
 
   @include breakpoint.breakpoint('md') {
@@ -60,24 +63,53 @@
 // transicion: el dialogo sigue abierto mientras vuelve a su sitio.
 .dialog[open]:where(:not([data-closing])) {
   translate: 0 0;
-  transition-duration: brand.$duration-case;
-  transition-timing-function: brand.$ease-case;
 
   @starting-style {
     translate: calc(100% + #{spacing.$spacing-03}) 0;
   }
 
-  // El mismo velo que el menu abierto: gris medio y la pagina difuminada debajo.
+  // El mismo velo que el menu abierto: gris medio y la pagina difuminada debajo. Entra
+  // con el panel y sin su curva: un velo que frena se nota como un parpadeo.
   &::backdrop {
     background-color: brand.$surface-header-overlay;
     backdrop-filter: blur(brand.$header-overlay-blur);
-    transition-duration: brand.$duration-case;
-    transition-timing-function: brand.$ease-case;
+    transition-duration: brand.$duration-base;
+    transition-timing-function: brand.$ease-natural;
 
     @starting-style {
       background-color: transparent;
+      backdrop-filter: blur(0);
     }
   }
+}
+
+// El contenido llega detras de la placa, pieza a pieza: con todo pegado a ella el panel
+// entero se leia como una imagen que se desliza. Solo a la ida; a la vuelta se va con
+// la placa.
+.dialog[open]:where(:not([data-closing])) :where(.head, .body > *) {
+  opacity: 1;
+  translate: 0 0;
+  transition-property: opacity, translate;
+  transition-duration: brand.$duration-base;
+  transition-timing-function: brand.$ease-panel;
+  transition-delay: brand.$duration-quarter;
+
+  @starting-style {
+    opacity: 0;
+    translate: 0 brand.$panel-content-rise;
+  }
+}
+
+.dialog[open]:where(:not([data-closing])) .body > :nth-child(1) {
+  transition-delay: calc(#{brand.$duration-quarter} + #{brand.$stagger-slice});
+}
+
+.dialog[open]:where(:not([data-closing])) .body > :nth-child(2) {
+  transition-delay: calc(#{brand.$duration-quarter} + #{brand.$stagger-slice} * 2);
+}
+
+.dialog[open]:where(:not([data-closing])) .body > :nth-child(n + 3) {
+  transition-delay: calc(#{brand.$duration-quarter} + #{brand.$stagger-slice} * 3);
 }
 
 .inner {
@@ -131,6 +163,10 @@
     &::backdrop {
       transition: none;
     }
+  }
+
+  .dialog[open] :where(.head, .body > *) {
+    transition: none;
   }
 }
 

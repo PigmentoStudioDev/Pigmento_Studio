@@ -766,3 +766,11 @@ $case-text-secondary: #666;
 /// (0.3 / 0.6), y por eso es token propio y el contrato de motion lo lista aparte.
 $duration-case: 0.4s;
 $ease-case: cubic-bezier(0.44, 0, 0.56, 1);
+
+/// El panel lateral: la curva del `.wkp` de thelonelypixel.com (extract 2026-12-07).
+/// Sale con casi toda la velocidad y la va soltando hasta el final: se lee como una
+/// placa con peso que se desliza y se posa, no como un tween que arranca y frena. La
+/// simetrica de $ease-case arrancaba lenta y el panel parecia empujado a mano.
+$ease-panel: cubic-bezier(0.22, 0.8, 0.2, 1);
+/// Lo que entra con el panel sube esto y se desfasa por $stagger-slice, como alli (12px).
+$panel-content-rise: spacing.$spacing-04;
