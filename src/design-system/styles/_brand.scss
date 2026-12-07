@@ -681,9 +681,14 @@ $marquee-logo-ratio-exponent: -0.5;
 /// debajo del pivote y salgan negros en vez de grises lavados sobre la tira blanca.
 $marquee-logo-color-filter: grayscale(1) brightness(0.75) contrast(2.5);
 
-/// Fondo de la tira de logos a color: blanco puro en los dos modos. Varios logos de
+/// Fondo de la tira de logos a color en zona clara: blanco puro. Varios logos de
 /// cliente traen su placa blanca, y sobre el gris del papel se leian como cajas.
 $surface-logo-strip: colors.$white;
+
+/// En zona oscura los mismos logos se invierten: la marca sale blanca y la placa,
+/// negra. `screen` borra ese negro sobre cualquier fondo oscuro, asi que la placa no
+/// se lee como caja aunque el fondo sea el del tema y no negro puro.
+$marquee-logo-color-filter-dark: #{$marquee-logo-color-filter} invert(1);
 
 /// Lo que mide una tarjeta de resena en la tira.
 ///

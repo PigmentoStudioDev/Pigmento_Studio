@@ -123,6 +123,7 @@ export function Marquee({
     // la toma theme/zone.ts, que es quien conoce la convencion de Carbon.
     logoTone === "ink" && isLightZone(zone) ? styles.onLight : undefined,
     logoTone === "color" ? styles.colorLogos : undefined,
+    logoTone === "color" && !isLightZone(zone) ? styles.colorLogosDark : undefined,
   ]
     .filter(Boolean)
     .join(" ");
