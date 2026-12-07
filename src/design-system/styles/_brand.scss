@@ -473,10 +473,15 @@ $duration-double: 1.2s;
 /// Los gestos que se MIRAN: arranca decidida y frena largo.
 $ease-default: cubic-bezier(0.625, 0.05, 0, 1);
 
-/// El cambio de pagina: simetrica, lenta en los dos extremos. Es la de la referencia
-/// de transiciones, calcada como sus tiempos: con la de la marca la placa salia
-/// disparada y no se leia el gesto.
-$ease-page: cubic-bezier(0.69, 0, 0.31, 1);
+/// El cambio de pagina: la cortina de zapiensdesign.com (ronda 3, 2026-12-07), calcada
+/// de su runtime de Framer. Arranca suave y llega casi lineal: la pagina nueva barre
+/// en $duration-case sin frenar al final, porque lo que queda detras ya no se mira.
+$ease-page: cubic-bezier(0.27, 0, 0.51, 1);
+
+/// Las paradas de una mascara alfa: de una mascara solo se lee la opacidad, asi que no
+/// son colores de la marca ni re-tematizan.
+$mask-opaque: #000;
+$mask-clear: transparent;
 
 /// El clic. Casi simetrica y corta: no hay gesto que leer sino una confirmacion.
 $ease-click: cubic-bezier(0.4, 0, 0.2, 1);
@@ -615,34 +620,6 @@ $glass-inner-glow: rgba(colors.$gray-10, 0.3);
 $glass-blur: 0.75em;
 $glass-saturation: 120%;
 
-/// ---------------------------------------------------------------------------
-/// Grano
-///
-/// La textura que llevan los fondos planos del tema. Va aqui y no en la hoja que la
-/// pinta por lo mismo que los valores del cristal: describe un MATERIAL — cuanto
-/// pesa el ruido y como de fino es— y ese material es el mismo en toda la pagina.
-/// ---------------------------------------------------------------------------
-
-/// Lado de la baldosa. El ruido se genera en un lienzo de este tamano y se repite;
-/// cuanto mas grande, mas tarda en notarse la repeticion y mas caro es rasterizarlo
-/// una vez.
-$grain-tile: 12.5rem;
-
-/// Cuantas veces cabe una oscilacion del ruido en cada pixel del lienzo. Es la
-/// perilla del TAMANO del grano: subirla lo afina hasta la sal y pimienta, bajarla
-/// lo engorda hasta la nube.
-$grain-frequency: 0.8;
-
-/// Capas de ruido superpuestas, cada una al doble de frecuencia. Con una sola el
-/// grano sale regular y se le ve el patron; tres es donde deja de leerse como
-/// generado.
-$grain-octaves: 3;
-
-/// El peso del ruido. Uno solo, oscuro: el grano texturiza las superficies claras y
-/// las oscuras quedan lisas. Hubo un peso claro para texturizar tambien el oscuro, y
-/// aclarar sobre negro lo volvia gris (ver _grain.scss).
-$grain-dark-opacity: 0.5;
-
 /// Altura a la que se normaliza un logo dentro de una tira. Es lo unico que se
 /// puede igualar por CSS entre marcas: sus proporciones y su peso optico son
 /// dispares, y forzar tambien el ancho las deformaria una a una.
@@ -690,3 +667,24 @@ $marquee-logo-invert: math.div(
   255 - color.channel($marquee-logo-ink, 'red', $space: rgb),
   255
 );
+
+// ---------------------------------------------------------------------------
+// El caso partido (CaseSplit): valores calcados de zapiensdesign.com, leidos de su
+// codigo (modulos de Framer del caso y del desplegable "Case/Dropdown"), por decision
+// de Karen (2026-12-07): esa pagina se ve como la referencia aunque se distinga del
+// resto del sitio. La referencia solo tiene modo claro, asi que la seccion va clara en
+// los dos modos y estos valores no re-tematizan.
+// ---------------------------------------------------------------------------
+
+/// Fondo de los desplegables del panel (su token #e6e6e6) y su hover (#ccc).
+$surface-case: #e6e6e6;
+$surface-case-hover: #ccc;
+/// Titular y texto (#121212) y lo secundario: la frase, los terminos y el texto que
+/// abre un desplegable. La referencia usa #757575, que sobre $surface-case da 3.7:1 y no
+/// llega a AA en 14px; #666 es otro gris de su propia paleta y da 4.6:1.
+$case-text: #121212;
+$case-text-secondary: #666;
+/// Abrir un desplegable: tween de 0.4s con su curva. No cabe en la escala de ratio
+/// (0.3 / 0.6), y por eso es token propio y el contrato de motion lo lista aparte.
+$duration-case: 0.4s;
+$ease-case: cubic-bezier(0.44, 0, 0.56, 1);

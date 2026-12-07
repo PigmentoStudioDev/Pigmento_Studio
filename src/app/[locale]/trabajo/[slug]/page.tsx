@@ -3,18 +3,14 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Section } from "@/design-system/components/layout/Section/Section";
-import { CaseGallery, CaseStrip } from "@/design-system/components/molecules/CaseMedia/CaseMedia";
 import { Figures } from "@/design-system/components/organisms/Figures/Figures";
-import { ProjectChapter } from "@/design-system/components/organisms/ProjectChapter/ProjectChapter";
 import { ProjectCredits } from "@/design-system/components/organisms/ProjectCredits/ProjectCredits";
-import { ProjectHero } from "@/design-system/components/organisms/ProjectHero/ProjectHero";
-import { ProjectNext } from "@/design-system/components/organisms/ProjectNext/ProjectNext";
+import { CaseSplit } from "@/design-system/components/organisms/CaseSplit/CaseSplit";
 import { ProjectQuote } from "@/design-system/components/organisms/ProjectQuote/ProjectQuote";
 import { getProjectBySlug, getProjectSlugs, getWorkProjects } from "@/cms/projects";
 import { routing } from "@/i18n/routing";
 import { alternatesFor } from "@/app/seo";
-import { SERVICE_FAMILY } from "@/app/pigment";
-import { buildProjectCase, nextProject, type ProjectCaseExtras } from "@/app/project-case";
+import { buildProjectCase, caseRows, nextProject, type ProjectCaseExtras } from "@/app/project-case";
 import { mockCaseExtras } from "@/app/project-case.mock";
 
 /**
@@ -81,38 +77,38 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/traba
       : []),
     ...(projectCase.location ? [{ term: t("location"), value: projectCase.location }] : []),
   ];
-  const disciplines = project.discipline
-    ? [{ label: tWork(`disciplines.${project.discipline}`), family: SERVICE_FAMILY[project.discipline] }]
-    : [];
+  // El caso partido no separa capitulos, galeria y tira: todo el trabajo va en la
+  // rejilla, en el orden del caso, y el texto en el panel.
+  const rows = caseRows(project.cover, [
+    ...projectCase.chapters.flatMap((chapter) => chapter.media),
+    ...projectCase.gallery,
+    ...projectCase.strip.map((piece) => ({ layout: "single" as const, pieces: [piece] })),
+  ]);
   const hasCredits = projectCase.credits.length > 0 || projectCase.awards.length > 0 || projectCase.liveUrl;
 
   return (
     <main id="main">
-      <Section width="wide" spacingStart="none" labelledBy="proyecto">
-        <ProjectHero
+      {/* Clara en los dos modos: es la pagina calcada de zapiensdesign.com, que solo
+          tiene modo claro (decision de Karen, 2026-12-07). */}
+      <Section width="full" spacing="none" theme={{ light: "light", dark: "light" }} labelledBy="proyecto">
+        <CaseSplit
           titleId="proyecto"
           title={project.title}
-          overline={t("overline")}
-          disciplines={disciplines}
-          facts={facts}
-          tagline={projectCase.tagline ?? project.summary}
-          cover={project.cover}
+          tagline={projectCase.tagline}
+          summary={project.summary}
           back={{ label: t("back"), href: "/trabajo" }}
+          rows={rows}
+          facts={[
+            ...(project.discipline ? [{ term: t("discipline"), value: tWork(`disciplines.${project.discipline}`) }] : []),
+            ...facts,
+          ]}
+          factsLabel={t("facts")}
+          sections={projectCase.chapters}
+          panelLabel={t("panel")}
+          galleryLabel={t("gallery")}
+          {...(next ? { next: { label: t("next"), title: next.title, href: `/trabajo/${next.slug}`, image: next.image } } : {})}
         />
       </Section>
-
-      {projectCase.chapters.map((chapter, index) => (
-        <Section key={chapter.key} id={chapter.key} width="wide" labelledBy={`capitulo-${chapter.key}`}>
-          <ProjectChapter
-            titleId={`capitulo-${chapter.key}`}
-            index={String(index + 1).padStart(2, "0")}
-            title={chapter.title}
-            paragraphs={chapter.paragraphs}
-            points={chapter.points}
-            media={chapter.media}
-          />
-        </Section>
-      ))}
 
       {projectCase.results.length > 0 ? (
         <Section width="wide" labelledBy="resultados">
@@ -123,18 +119,6 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/traba
       {projectCase.quote ? (
         <Section width="wide">
           <ProjectQuote {...projectCase.quote} />
-        </Section>
-      ) : null}
-
-      {projectCase.gallery.length > 0 ? (
-        <Section width="wide">
-          <CaseGallery groups={projectCase.gallery} label={t("gallery")} />
-        </Section>
-      ) : null}
-
-      {projectCase.strip.length > 0 ? (
-        <Section width="full" spacingStart="none">
-          <CaseStrip pieces={projectCase.strip} label={t("gallery")} />
         </Section>
       ) : null}
 
@@ -151,17 +135,6 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/traba
         </Section>
       ) : null}
 
-      {next ? (
-        <Section width="wide">
-          <ProjectNext
-            overline={t("next")}
-            title={next.title}
-            meta={next.discipline ? tWork(`disciplines.${next.discipline}`) : undefined}
-            href={`/trabajo/${next.slug}`}
-            image={next.image}
-          />
-        </Section>
-      ) : null}
     </main>
   );
 }

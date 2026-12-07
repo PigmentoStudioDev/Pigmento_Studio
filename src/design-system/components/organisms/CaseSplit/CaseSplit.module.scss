@@ -1,0 +1,327 @@
+@use '../../../styles/carbon-config';
+
+@use '../../../styles/brand' as brand;
+@use '../../../styles/type' as brandtype;
+@use '@carbon/react/scss/breakpoint';
+@use '@carbon/react/scss/spacing';
+@use '@carbon/react/scss/theme';
+
+// Medidas de zapiensdesign.com: margen de 24 a los lados, 8 entre piezas y entre
+// desplegables, 16 dentro de cada desplegable, radio 8 en todo.
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: spacing.$spacing-03;
+  // El aire de arriba descuenta la cabecera fija y la tira de avisos.
+  padding-block: calc(brand.$header-block-size + var(--pg-topbar-offset) + spacing.$spacing-10) spacing.$spacing-06;
+  padding-inline: spacing.$spacing-06;
+  color: brand.$case-text;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-block-end: spacing.$spacing-09;
+}
+
+.back {
+  @include brandtype.style('case-body');
+
+  margin-block-end: spacing.$spacing-05;
+  color: brand.$case-text;
+  text-decoration: none;
+  transition: color brand.$duration-tint brand.$ease-tint;
+
+  &:hover {
+    color: brand.$case-text-secondary;
+  }
+
+  &:focus-visible {
+    outline: 2px solid theme.$focus;
+    outline-offset: 2px;
+  }
+}
+
+.title,
+.tagline {
+  @include brandtype.style('case-title');
+
+  margin: 0;
+}
+
+.tagline {
+  color: brand.$case-text-secondary;
+}
+
+// Una columna hasta pantalla grande, con el panel arriba: en movil se lee antes de
+// bajar por las piezas, y va primero en el DOM para que el foco siga el mismo orden.
+// En grande, tres cuartos de trabajo a la izquierda y uno de panel a la derecha.
+.split {
+  display: flex;
+  flex-direction: column;
+  gap: spacing.$spacing-03;
+
+  @include breakpoint.breakpoint('lg') {
+    display: grid;
+    grid-template-areas: 'grid panel';
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.grid {
+  grid-area: grid;
+  display: flex;
+  flex-direction: column;
+  gap: spacing.$spacing-03;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// Una pieza a lo ancho o dos a medias: el reparto lo da cuantas trae la fila.
+.row {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: spacing.$spacing-03;
+}
+
+.piece {
+  overflow: hidden;
+  border-radius: brand.$radius-05;
+  background-color: brand.$surface-case;
+}
+
+.frameWide {
+  aspect-ratio: 16 / 9;
+}
+
+.frameClassic {
+  aspect-ratio: 4 / 3;
+}
+
+.framePortrait {
+  aspect-ratio: 4 / 5;
+}
+
+.frameSquare {
+  aspect-ratio: 1 / 1;
+}
+
+.media {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.panel {
+  grid-area: panel;
+
+  @include breakpoint.breakpoint('lg') {
+    align-self: stretch;
+  }
+}
+
+// Fijo bajo la cabecera mientras dura la rejilla: el padre se estira a su alto.
+.sticky {
+  display: flex;
+  flex-direction: column;
+  gap: spacing.$spacing-03;
+
+  @include breakpoint.breakpoint('lg') {
+    position: sticky;
+    inset-block-start: calc(brand.$header-block-size + var(--pg-topbar-offset) + spacing.$spacing-03);
+  }
+}
+
+.item {
+  border-radius: brand.$radius-05;
+  background-color: brand.$surface-case;
+
+  // El contenido abre a su alto natural; donde no hay interpolate-size, abre de golpe.
+  &::details-content {
+    overflow: clip;
+    block-size: 0;
+    contain: layout;
+    interpolate-size: allow-keywords;
+    // La salida es mas corta y con la curva de salida: lo que se cierra no se mira.
+    transition:
+      block-size brand.$duration-half brand.$ease-exit,
+      content-visibility brand.$duration-half brand.$ease-exit allow-discrete;
+  }
+
+  &[open]::details-content {
+    block-size: auto;
+    transition:
+      block-size brand.$duration-case brand.$ease-case,
+      content-visibility brand.$duration-case brand.$ease-case allow-discrete;
+  }
+}
+
+.summary {
+  @include brandtype.style('case-body');
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: spacing.$spacing-05;
+  padding: spacing.$spacing-05;
+  border-radius: brand.$radius-05;
+  list-style: none;
+  cursor: pointer;
+  transition: background-color brand.$duration-tint brand.$ease-tint;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &:hover {
+    background-color: brand.$surface-case-hover;
+  }
+
+  &:focus-visible {
+    outline: 2px solid theme.$focus;
+    outline-offset: -2px;
+  }
+}
+
+// El chevron del DS: apunta abajo en reposo y gira al abrirse. Mide lo que mide el
+// texto de la fila, como el de las preguntas frecuentes.
+.arrow {
+  display: inline-flex;
+  flex: none;
+  inline-size: 1em;
+  block-size: 1em;
+  transition: rotate brand.$duration-half brand.$ease-exit;
+
+  .item[open] & {
+    rotate: 180deg;
+    transition: rotate brand.$duration-case brand.$ease-case;
+  }
+}
+
+// La jerarquia del panel es de color y aire, no de tamano (zapiensdesign.com: todo a
+// 14/18). El titulo es lo unico oscuro; lo que abre va en gris, a 40 del titulo
+// (16 del summary + 24 aqui) y con 20 entre parrafos.
+.arrow svg {
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.facts,
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: calc(spacing.$spacing-05 + spacing.$spacing-02);
+  margin: 0;
+  padding: spacing.$spacing-06 spacing.$spacing-05 spacing.$spacing-05;
+  color: brand.$case-text-secondary;
+}
+
+.factList {
+  display: flex;
+  flex-direction: column;
+  gap: spacing.$spacing-05;
+  margin: 0;
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: spacing.$spacing-02;
+}
+
+.summaryText,
+.term,
+.value,
+.paragraph {
+  @include brandtype.style('case-body');
+
+  margin: 0;
+}
+
+// En la ficha se invierte a proposito: el dato es lo que se busca, el termino lo
+// nombra. El valor sube a oscuro y el termino se queda en gris.
+.value {
+  color: brand.$case-text;
+}
+
+.pointTitle {
+  font-weight: inherit;
+}
+
+// El siguiente caso, la variante "Next-case" del boton de zapiensdesign.com: pastilla
+// con la miniatura a la izquierda, que crece de 48 a 128 al pasar el puntero.
+.next {
+  display: flex;
+  align-items: center;
+  gap: spacing.$spacing-06;
+  padding: spacing.$spacing-02 spacing.$spacing-09 spacing.$spacing-02 spacing.$spacing-02;
+  border-radius: brand.$radius-05;
+  background-color: brand.$surface-case;
+  color: brand.$case-text;
+  text-decoration: none;
+  transition: background-color brand.$duration-tint brand.$ease-tint;
+
+  &:hover {
+    background-color: brand.$surface-case-hover;
+  }
+
+  &:focus-visible {
+    outline: 2px solid theme.$focus;
+    outline-offset: -2px;
+  }
+}
+
+.nextThumb {
+  flex: none;
+  overflow: hidden;
+  inline-size: spacing.$spacing-09;
+  aspect-ratio: 3 / 4;
+  border-radius: brand.$radius-03;
+  transition: inline-size brand.$duration-half brand.$ease-exit;
+
+  .next:hover & {
+    // 128 como en la referencia: la escala de Carbon salta de 96 a 160.
+    inline-size: calc(spacing.$spacing-12 + spacing.$spacing-07);
+    transition: inline-size brand.$duration-case brand.$ease-case;
+  }
+}
+
+.nextText {
+  display: flex;
+  flex-direction: column;
+}
+
+.nextLabel,
+.nextTitle {
+  @include brandtype.style('case-body');
+}
+
+.nextLabel {
+  color: brand.$case-text-secondary;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .next,
+  .nextThumb,
+  .next:hover .nextThumb {
+    transition: none;
+  }
+
+  .back,
+  .summary,
+  .arrow,
+  .item[open] .arrow {
+    transition: none;
+  }
+
+  .item::details-content,
+  .item[open]::details-content {
+    transition: none;
+  }
+}

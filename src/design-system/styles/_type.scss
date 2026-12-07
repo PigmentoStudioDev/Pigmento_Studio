@@ -155,6 +155,11 @@ $-styles: (
 
   'project-name': (size: 1.875rem, height: 1, tracking: 0, weight: 500),
 
+  // El caso partido, calcado de zapiensdesign.com: titular 40/48 y texto 14/18, los
+  // dos con tracking -1%. La familia sigue siendo la del sitio.
+  'case-title': (size: 2.5rem, height: 1.2, tracking: -0.01em, weight: 400),
+  'case-body': (size: 0.875rem, height: 1.2857, tracking: -0.01em, weight: 400),
+
   // El metadato: chip de seccion, distintivo, contador.
   //
   // La familia es lo que hace el trabajo, no el tamano. Contra un cuerpo de 16 la
