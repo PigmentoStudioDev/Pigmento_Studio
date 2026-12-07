@@ -64,23 +64,40 @@
   cursor: auto;
 }
 
-// La barra de scroll con la tinta del sitio: pulgar en el gris secundario del tema
-// sobre su fondo, fina, sin el gris de sistema. En :root y no en body porque es la
-// barra de la ventana, y desde ahi la heredan el panel y cualquier otro scroller. Va
-// con tokens del tema, asi que sigue al modo claro u oscuro sin regla aparte. Sin
-// transicion: WebKit parpadea en cada cambio de scrollbar-color.
+// La barra de scroll con la tinta del sitio: un pulgar recto y solido en la tinta
+// del tema sobre su fondo, como los botones. En :root porque es la barra de la
+// ventana, y desde ahi la toman el panel y cualquier otro scroller. Con tokens del
+// tema, asi que sigue al modo claro u oscuro sin regla aparte. Sin transicion:
+// WebKit parpadea en cada cambio de color de la barra.
 :root {
-  --pg-scrollbar-thumb: #{theme.$text-secondary};
+  --pg-scrollbar-thumb: #{theme.$text-primary};
   --pg-scrollbar-track: #{theme.$background};
-
-  scrollbar-width: thin;
-  scrollbar-color: var(--pg-scrollbar-thumb) var(--pg-scrollbar-track);
 }
 
-// Contraste alto: tinta plena, el pulgar no puede depender de un gris.
-@media (prefers-contrast: more) {
+// Chrome y Safari: los pseudo-elementos son la unica via a un pulgar recto. El
+// estandar solo pone color, y su pulgar es la pildora del sistema. Y se excluyen
+// entre si: con scrollbar-color o scrollbar-width puestos, Chrome ignora estos.
+::-webkit-scrollbar {
+  inline-size: brand.$scrollbar-size;
+  block-size: brand.$scrollbar-size;
+  background-color: var(--pg-scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 0;
+  background-color: var(--pg-scrollbar-thumb);
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background-color: var(--pg-scrollbar-track);
+}
+
+// Firefox no tiene los pseudo-elementos: el estandar, con la misma tinta.
+@supports not selector(::-webkit-scrollbar) {
   :root {
-    --pg-scrollbar-thumb: #{theme.$text-primary};
+    scrollbar-width: thin;
+    scrollbar-color: var(--pg-scrollbar-thumb) var(--pg-scrollbar-track);
   }
 }
 

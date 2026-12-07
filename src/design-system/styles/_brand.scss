@@ -263,6 +263,9 @@ $z-topbar: 110;
 /// lo apaga con el resto de la pagina cuando el menu se abre.
 $z-contact-dock: 80;
 
+/// Grosor de la barra de scroll: el escalon de 8 del gutter de la pagina.
+$scrollbar-size: spacing.$spacing-03;
+
 /// La cortina entre paginas: tapa la cabecera (100), la barra de promos y el enlace de
 /// salto (110), y queda debajo del cursor. Va por encima de 110 y no igualada: con el
 /// mismo numero, el orden lo decidiria el DOM y la cortina podria salir debajo.
