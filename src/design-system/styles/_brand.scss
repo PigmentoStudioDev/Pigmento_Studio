@@ -690,10 +690,15 @@ $rule-dot-pitch: spacing.$spacing-02;
 $dot-faint-light: #b9b9b9;
 $dot-faint-dark: #5c5b57;
 
-/// La trama de las bandas (rule.dot-grid): el punto redondo del original (.7px), cada 16px, una celda
-/// de la rejilla de spacing. Hace que el fondo de una banda deje de ser un plano
-/// (Karen, 2026-12-07) sin volver al grano, que agrisaba lo claro.
-$surface-dot-pitch: spacing.$spacing-05;
+/// La pantalla de puntos (rule.screen), calcada de thelonelypixel.co.uk (.crt): una
+/// capa fija sobre toda la ventana con un punto de 1px cada 4px. En claro oscurece
+/// (multiply, negro al 7%) y en oscuro aclara (screen, blanco al 7%), asi que el fondo
+/// deja de ser un plano sin cambiar su color. Por encima de la cabecera y por debajo
+/// del cursor, como alla.
+$screen-dot-light: rgba(colors.$black, 0.07);
+$screen-dot-dark: rgba(colors.$white, 0.07);
+$screen-mask: colors.$black;
+$z-screen: 250;
 
 /// Fondo de la tira de logos a color en zona clara: blanco puro. Varios logos de
 /// cliente traen su placa blanca, y sobre el gris del papel se leian como cajas.

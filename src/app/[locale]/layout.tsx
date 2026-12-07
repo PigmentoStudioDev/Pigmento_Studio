@@ -7,6 +7,7 @@ import { ContactPanel } from "@/design-system/components/organisms/ContactPanel/
 import { getFinalCta } from "../cta";
 import { sendContact } from "../contact-action";
 import { CustomCursor } from "@/design-system/components/layout/CustomCursor/CustomCursor";
+import { DotScreen } from "@/design-system/components/layout/DotScreen/DotScreen";
 import { PageTransition } from "@/design-system/components/layout/PageTransition/PageTransition";
 import { SmoothScroll } from "@/design-system/components/layout/SmoothScroll/SmoothScroll";
 import { SiteFooter } from "@/design-system/components/organisms/SiteFooter/SiteFooter";
@@ -182,6 +183,7 @@ export default async function RootLayout({
           <SmoothScroll />
           {/* El cursor del sitio. Cambia de forma por el atributo `data-cursor` de lo
               que tiene debajo, asi que ningun bloque tiene que montarlo ni conocerlo. */}
+          <DotScreen />
           <CustomCursor />
           {/* La cortina entre paginas. Se monta una vez aqui para que sobreviva a cada
               navegacion: montarla dentro de una ruta la destruiria con la pagina que tapa. */}
