@@ -8,8 +8,6 @@ const PROPS: FooterDirectoryProps = {
   brand: "Pigmento Studio®",
   homeHref: "/",
   tagline: "Estudio de diseño de marca y crecimiento en Ciudad de México.",
-  copyright: "© 2026 Pigmento Studio. Todos los derechos reservados.",
-  backToTop: "Volver arriba",
   columns: [
     {
       title: "Estudio",
@@ -65,28 +63,12 @@ describe("FooterDirectory", () => {
   });
 
   /**
-   * `#top` lo entiende el navegador sin que exista ningun elemento con ese id, asi
-   * que la vuelta arriba sigue funcionando con el JS caido.
-   */
-  it("la vuelta arriba es un enlace nativo", () => {
-    render(<FooterDirectory {...PROPS} />);
-
-    expect(screen.getByRole("link", { name: "Volver arriba" })).toHaveAttribute("href", "#top");
-  });
-
-  it("firma con el aviso de derechos que recibe", () => {
-    render(<FooterDirectory {...PROPS} />);
-
-    expect(screen.getByText(PROPS.copyright)).toBeInTheDocument();
-  });
-
-  /**
    * El circuito TS ↔ Sass: una clase que el TSX pide y la hoja no declara no sale
    * rota, sale AUSENTE — `styles.x` es undefined y se convierte en cadena vacia.
    * Contar es lo unico que ve ese hueco.
    */
   it("todas las clases que pone existen en la hoja", () => {
-    const usadas = ["root", "grid", "brand", "name", "tagline", "column", "columnTitle", "close", "copyright", "top"];
+    const usadas = ["root", "grid", "brand", "name", "tagline", "column", "columnTitle"];
 
     expect(usadas.filter((clase) => clase in styles)).toHaveLength(usadas.length);
   });

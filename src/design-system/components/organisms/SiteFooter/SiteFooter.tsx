@@ -1,66 +1,54 @@
-import { Icon } from "../../atoms/Icon/Icon";
 import { ScrollReveal } from "../../layout/ScrollReveal/ScrollReveal";
 import { FooterDirectory, type FooterDirectoryProps } from "../../molecules/FooterDirectory/FooterDirectory";
-import { NavLinkList, type NavLinkItem } from "../../molecules/NavLinkList/NavLinkList";
+import type { NavLinkItem } from "../../molecules/NavLinkList/NavLinkList";
+import { themeZoneClass } from "../../../theme/zone";
 import styles from "./SiteFooter.module.scss";
 
 /**
- * El pie del sitio, en dos partes y en este orden: el DIRECTORIO —mapa del sitio,
- * firma y vuelta arriba, que es lo que cualquier pie tiene que hacer— y encima de el
- * la DECLARACION: una sola linea a sangre, la flecha y el nombre al que apunta, entre
- * dos filas de metadatos.
+ * El pie del sitio sobre el de armory.framer (extract del 2026-12-07): oscuro en los
+ * dos modos, el DIRECTORIO en columnas iguales con filetes —marca, mapa, redes y
+ * legales—, debajo el nombre a sangre como su wordmark y, al pie de todo, la firma y
+ * la vuelta arriba.
  *
- * El directorio va primero en el documento y el nombre al final porque el nombre es el
- * cierre de la pagina: cualquier cosa despues de un cierre se lee como un apendice.
+ * El nombre es el cierre de la pagina; la firma va despues porque es letra pequena,
+ * como alla el copyright centrado bajo el wordmark.
  *
- * La fila es la MISMA lista de enlaces que el menu, en su tamano pequeno y en
- * horizontal: un pie y un menu son el mismo tipo de navegacion, y con dos
- * componentes distintos dejan de moverse igual en cuanto alguien toque uno.
+ * Oscuro FIJO y no por modo: el pie cierra la pagina, y con el tema claro se fundia
+ * con la tira de logos de encima sin que se supiera donde acababa una y empezaba el
+ * otro. La zona es la de Carbon (`cds--g100`), asi que los tokens del interior
+ * resuelven solos en su paleta.
  *
- * Va montado por el layout y NO dentro de un Section, al contrario que los demas
- * organismos. Un <footer> dentro de <section> deja de ser el landmark contentinfo:
- * la regla de HTML es que solo lo es cuando no esta anidado en section, article,
- * aside ni nav. Es chrome de pagina, como la cabecera, y no un bloque que el CMS
- * vaya a colocar entre otros.
+ * Va montado por el layout y NO dentro de un Section: un <footer> dentro de <section>
+ * deja de ser el landmark contentinfo.
  *
- * Es server component entero. Lo unico que cruza al navegador es NavLinkList, que
- * ya cruzaba por el rodado de su texto.
+ * Server component entero; lo que cruza es NavLinkList, que ya cruzaba por su rodado.
  *
  * Props serializables: un bloque de Payload lo alimenta 1:1.
  */
 export interface SiteFooterProps {
-  /** El mapa del sitio, la firma y la vuelta arriba. Encima de todo lo demas. */
+  /** El mapa del sitio con la marca, las redes y los legales. */
   directory: FooterDirectoryProps;
-  /** La linea grande: la flecha y el destino al que apunta. */
+  /** La linea grande: el destino al que apunta el nombre. */
   handle: NavLinkItem;
-  /** Fila inferior: redes, contacto, sitio. */
-  links: NavLinkItem[];
-  /** Nombre accesible de esa lista. */
-  linksLabel: string;
+  /** Ya compuesta y traducida: "© 2026 Pigmento Studio. Todos los derechos reservados." */
+  copyright: string;
+  /** La etiqueta visible de la vuelta arriba. */
+  backToTop: string;
 }
 
-export function SiteFooter({
-  directory,
-  handle,
-  links,
-  linksLabel,
-}: SiteFooterProps) {
+export function SiteFooter({ directory, handle, copyright, backToTop }: SiteFooterProps) {
   return (
-    <footer className={styles.root}>
-      {/* El directorio entra por bloque y no por lineas por lo mismo que las filas:
-          sus columnas son listas de enlaces que ya parten su texto para rodarlo. */}
-      <ScrollReveal by="block">
-        <FooterDirectory {...directory} />
-      </ScrollReveal>
+    <footer className={`${styles.root} ${themeZoneClass("g100")}`}>
+      {/* El directorio entra por bloque y no por lineas: sus columnas son listas de
+          enlaces que ya parten su texto para rodarlo. */}
+      <div className={styles.measure}>
+        <ScrollReveal by="block">
+          <FooterDirectory {...directory} />
+        </ScrollReveal>
+      </div>
 
-      {/* La linea grande entra SIN gesto, a proposito. Es lo mas alto del pie y lo
-          ultimo de la pagina: moverla la convierte en el remate de una entrada en
-          vez de en el cierre, y compite con el marquee que lleva al lado. Las dos
-          filas de enlaces si entran — son secundarias y el movimiento las ordena. */}
+      {/* La linea grande entra SIN gesto: es el cierre, no el remate de una entrada. */}
       <p className={styles.line}>
-        <span className={styles.icon}>
-          <Icon name="arrow" />
-        </span>
         <a
           className={styles.word}
           href={handle.href}
@@ -75,14 +63,16 @@ export function SiteFooter({
         </a>
       </p>
 
-      {/* Llega como CAJA y no partida por lineas: es una lista de enlaces que ya parte
-          su texto en caracteres para rodarlo, y dos particiones sobre los mismos nodos
-          se pelean. */}
-      <ScrollReveal by="block">
-        <div className={`${styles.row} ${styles.bottom}`}>
-          <NavLinkList direction="row" size="small" label={linksLabel} items={links} />
-        </div>
-      </ScrollReveal>
+      {/* Sin gesto de entrada: es lo ultimo de la pagina y un revelado atado al
+          scroll nunca llega a dispararse donde ya no se puede bajar mas. */}
+      <div className={`${styles.measure} ${styles.close}`}>
+        <p className={styles.copyright}>{copyright}</p>
+        {/* `#top` lo entiende el navegador sin ningun elemento con ese id: la vuelta
+            arriba funciona aunque el JS falle. */}
+        <a className={styles.top} href="#top">
+          {backToTop}
+        </a>
+      </div>
     </footer>
   );
 }

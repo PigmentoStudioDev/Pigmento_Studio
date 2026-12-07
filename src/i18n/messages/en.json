@@ -51,7 +51,11 @@
     "marketing": "Marketing",
     "web": "Web development",
     "rights": "All rights reserved.",
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "contact": "Contact",
+    "columnSocial": "Social",
+    "instagram": "Instagram",
+    "instagramName": "Pigmento Studio on Instagram (opens in a new tab)"
   },
   "home": {
     "hero": {
