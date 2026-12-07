@@ -74,32 +74,41 @@ describe("WorkIndex", () => {
   it("arranca con Todos marcado y todos los proyectos", () => {
     render(<WorkIndex {...PROPS} />);
 
-    expect(disciplineGroup().getByRole("radio", { name: "Todos" })).toBeChecked();
-    expect(sectorGroup().getByRole("radio", { name: "Todos" })).toBeChecked();
+    expect(disciplineGroup().getByRole("radio", { name: /^Todos \(/ })).toBeChecked();
+    expect(sectorGroup().getByRole("radio", { name: /^Todos \(/ })).toBeChecked();
     expect(screen.getAllByRole("link")).toHaveLength(ITEMS.length);
   });
 
   it("filtrar deja solo la disciplina elegida, actualiza el contador y Todos lo deshace", () => {
     render(<WorkIndex {...PROPS} />);
 
-    fireEvent.click(disciplineGroup().getByRole("radio", { name: "Web" }));
+    fireEvent.click(disciplineGroup().getByRole("radio", { name: /^Web \(/ }));
 
     expect(hrefs()).toEqual(["/trabajo/tres", "/trabajo/cuatro"]);
-    expect(screen.getByText("(2)")).toBeInTheDocument();
-    expect(disciplineGroup().getByRole("radio", { name: "Todos" })).not.toBeChecked();
+    expect(within(screen.getByRole("group", { name: "Vista" })).getByText("(2)")).toBeInTheDocument();
+    expect(disciplineGroup().getByRole("radio", { name: /^Todos \(/ })).not.toBeChecked();
 
-    fireEvent.click(disciplineGroup().getByRole("radio", { name: "Todos" }));
+    fireEvent.click(disciplineGroup().getByRole("radio", { name: /^Todos \(/ }));
     expect(screen.getAllByRole("link")).toHaveLength(ITEMS.length);
   });
 
   it("filtrar por sector deja solo sus proyectos y se combina con la disciplina", () => {
     render(<WorkIndex {...PROPS} />);
 
-    fireEvent.click(sectorGroup().getByRole("radio", { name: "Moda" }));
+    fireEvent.click(sectorGroup().getByRole("radio", { name: /^Moda \(/ }));
     expect(hrefs()).toEqual(["/trabajo/dos", "/trabajo/cuatro"]);
 
-    fireEvent.click(disciplineGroup().getByRole("radio", { name: "Web" }));
+    fireEvent.click(disciplineGroup().getByRole("radio", { name: /^Web \(/ }));
     expect(hrefs()).toEqual(["/trabajo/cuatro"]);
+  });
+
+  /** Una opcion que dejaria la rejilla vacia se apaga; la cuenta ya cruza con el otro grupo. */
+  it("cada opcion cuenta lo que deja y se apaga en cero", () => {
+    render(<WorkIndex {...PROPS} />);
+    fireEvent.click(sectorGroup().getByRole("radio", { name: /^Moda \(/ }));
+
+    expect(disciplineGroup().getByRole("radio", { name: "Branding (1)" })).toBeEnabled();
+    expect(disciplineGroup().getByRole("radio", { name: "Todos (2)" })).toBeChecked();
   });
 
   /** Limpiar devuelve los dos grupos a Todos, y solo aparece cuando hay algo que limpiar. */
@@ -107,19 +116,19 @@ describe("WorkIndex", () => {
     render(<WorkIndex {...PROPS} />);
     expect(screen.queryByRole("button", { name: "Limpiar" })).toBeNull();
 
-    fireEvent.click(sectorGroup().getByRole("radio", { name: "Moda" }));
-    fireEvent.click(disciplineGroup().getByRole("radio", { name: "Web" }));
+    fireEvent.click(sectorGroup().getByRole("radio", { name: /^Moda \(/ }));
+    fireEvent.click(disciplineGroup().getByRole("radio", { name: /^Web \(/ }));
     fireEvent.click(screen.getByRole("button", { name: "Limpiar" }));
 
     expect(screen.getAllByRole("link")).toHaveLength(ITEMS.length);
-    expect(disciplineGroup().getByRole("radio", { name: "Todos" })).toBeChecked();
-    expect(sectorGroup().getByRole("radio", { name: "Todos" })).toBeChecked();
+    expect(disciplineGroup().getByRole("radio", { name: /^Todos \(/ })).toBeChecked();
+    expect(sectorGroup().getByRole("radio", { name: /^Todos \(/ })).toBeChecked();
   });
 
   it("el filtro se conserva al cambiar de vista", () => {
     render(<WorkIndex {...PROPS} />);
 
-    fireEvent.click(screen.getByRole("radio", { name: "Branding" }));
+    fireEvent.click(screen.getByRole("radio", { name: /^Branding \(/ }));
     fireEvent.click(screen.getByRole("button", { name: "Ver en lista" }));
 
     expect(screen.getAllByRole("link")).toHaveLength(2);
