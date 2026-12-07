@@ -92,7 +92,7 @@ export function ServiceStatement({
 
       {cta ? (
         <div className={styles.cta}>
-          <Button href={cta.href} emphasis="primary" size="lg" icon="arrow">
+          <Button href={cta.href} emphasis="primary" size="lg" icon="arrow-right">
             {cta.label}
           </Button>
         </div>

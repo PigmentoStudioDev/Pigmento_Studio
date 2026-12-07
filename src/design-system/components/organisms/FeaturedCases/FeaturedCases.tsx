@@ -150,10 +150,10 @@ export function FeaturedCases({ label, cases, labels, titleId }: FeaturedCasesPr
           {/* La flecha es una sola y apunta a la derecha: la de atras es la misma
               reflejada, en un envoltorio para no pisar la escala del gesto de pulsar. */}
           <span className={styles.previous}>
-            <IconButton icon="arrow" label={labels.previous} disabled={index === 0} onClick={() => go(-1)} />
+            <IconButton icon="arrow-right" label={labels.previous} disabled={index === 0} onClick={() => go(-1)} />
           </span>
           <IconButton
-            icon="arrow"
+            icon="arrow-right"
             label={labels.next}
             emphasis="primary"
             disabled={index >= cases.length - 1}

@@ -333,7 +333,7 @@ export function ContactForm({ copy, locale, topics, fields = {}, onSubmit }: Con
 
             {onSubmit ? (
               <div className={styles.submitRow}>
-                <Button type="submit" size="lg" icon="arrow" disabled={sending}>
+                <Button type="submit" size="lg" icon="arrow-right" disabled={sending}>
                   {sending ? copy.sending : copy.submit}
                 </Button>
               </div>

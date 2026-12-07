@@ -15,6 +15,7 @@ const STROKED: IconName[] = [
   "check",
   "dash",
   "arrow-up-right",
+  "arrow-right",
   "globe",
   "close",
 ];

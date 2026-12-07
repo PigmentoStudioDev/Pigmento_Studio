@@ -99,7 +99,7 @@ export function WorkRows({
             {/* Arriba y no al final de las filas: el bloque entero se queda fijo mientras
                 pasan, y un boton al final solo se veria cuando ya se ha terminado. */}
             <div className={styles.cta}>
-              <Button href={ctaHref} size="lg" icon="arrow">
+              <Button href={ctaHref} size="lg" icon="arrow-right">
                 {ctaLabel}
               </Button>
             </div>
@@ -146,14 +146,14 @@ export function WorkRows({
               {/* La de atras es la misma flecha reflejada, como en los casos. */}
               <span className={styles.previous}>
                 <IconButton
-                  icon="arrow"
+                  icon="arrow-right"
                   label={labels.previous}
                   disabled={edge.start}
                   onClick={() => stepRows(rootRef.current, -1)}
                 />
               </span>
               <IconButton
-                icon="arrow"
+                icon="arrow-right"
                 label={labels.next}
                 disabled={edge.end}
                 onClick={() => stepRows(rootRef.current, 1)}

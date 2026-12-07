@@ -178,7 +178,11 @@ $-styles: (
   // mayusculas, asi que vuelve a cero, como en los controles.
   'label': (size: 0.8125rem, height: 1, tracking: 0, weight: 500, family: 'mono'),
 
-  // Etiquetas de control — boton, conmutador de menu. Comparten FAMILIA con el
+  // Etiquetas de control — boton, conmutador de menu. En la sans desde 2026-12-07
+  // (unificacion con zapiensdesign.com): la mono en una pastilla se leia como otro
+  // sitio pegado; queda para el metadato. Lo de abajo es la razon anterior.
+  //
+  // Comparten FAMILIA con el
   // metadato: en la pagina solo hay DOS familias y cada una dice una cosa, mono
   // para lo que es maquina, accion o etiqueta, y la sans para el contenido.
   //
@@ -195,9 +199,9 @@ $-styles: (
   //
   // El interlineado 1 es de los tres, y no es cosmetico: es la caja de 1em que
   // roll.surface() da por supuesta para calcular el recorte.
-  'control-s': (size: 1rem, height: 1, tracking: 0, weight: 500, family: 'mono'),
-  'control-m': (size: 1.125rem, height: 1, tracking: 0, weight: 500, family: 'mono'),
-  'control-l': (size: 1.25rem, height: 1, tracking: 0, weight: 500, family: 'mono')
+  'control-s': (size: 1rem, height: 1, tracking: 0, weight: 500),
+  'control-m': (size: 1.125rem, height: 1, tracking: 0, weight: 500),
+  'control-l': (size: 1.25rem, height: 1, tracking: 0, weight: 500)
 );
 
 /// Aplica un estilo de la escala de marca.

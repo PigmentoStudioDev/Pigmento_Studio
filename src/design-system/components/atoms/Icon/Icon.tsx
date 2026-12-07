@@ -27,6 +27,7 @@ export type IconName =
   | "moon"
   | "arrow"
   | "arrow-up-right"
+  | "arrow-right"
   | "chevron"
   | "sound"
   | "mute"
@@ -121,6 +122,16 @@ const ICONS: Record<IconName, IconDefinition> = {
   "arrow-up-right": {
     stroke: true,
     paths: ["M7 7h10v10", "M7 17 17 7"],
+  },
+
+  /**
+   * La flecha de los controles: avanzar, ver mas, enviar. La senal del pie se leia
+   * como "retorno" dentro de una pastilla; esta es la de Lucide (ISC), en la reticula
+   * de 24 y al grosor del resto de interfaz.
+   */
+  "arrow-right": {
+    stroke: true,
+    paths: ["M5 12h14", "m12 5 7 7-7 7"],
   },
 
   /**

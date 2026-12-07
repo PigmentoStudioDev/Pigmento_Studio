@@ -93,7 +93,7 @@ export function StripHeader({
         <SectionHead label={title} id={titleId} />
         {intro ? (
           <div className={styles.quietIntro}>
-            <ScrollReveal>
+            <ScrollReveal inner>
               <div className={styles.introGroup}>
               <Prose text={intro} className={styles.intro} />
             </div>
@@ -125,7 +125,7 @@ export function StripHeader({
         ) : null}
 
         {intro ? (
-          <ScrollReveal>
+          <ScrollReveal inner>
             <div className={styles.introGroup}>
               <Prose text={intro} className={styles.intro} />
             </div>

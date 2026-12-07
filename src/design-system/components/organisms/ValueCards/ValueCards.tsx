@@ -165,7 +165,7 @@ export function ValueCards({
         {cta ? (
           <ScrollReveal by="block">
             <div className={styles.cta}>
-              <Button href={cta.href} emphasis="primary" size="lg" icon="arrow">
+              <Button href={cta.href} emphasis="primary" size="lg" icon="arrow-right">
                 {cta.label}
               </Button>
             </div>
@@ -229,7 +229,7 @@ export function ValueCards({
                   {/* La flecha es una sola y apunta a la derecha: la de atras es la misma
                       reflejada, en un envoltorio para no pisar la escala del gesto de pulsar. */}
                   <span className={styles.previous}>
-                    <IconButton icon="arrow" label={labels.previous} onClick={byHand(() => go(-1))} />
+                    <IconButton icon="arrow-right" label={labels.previous} onClick={byHand(() => go(-1))} />
                   </span>
 
                   <div role="group" aria-label={labels.picker} className={styles.dots}>
@@ -245,7 +245,7 @@ export function ValueCards({
                     ))}
                   </div>
 
-                  <IconButton icon="arrow" label={labels.next} emphasis="primary" onClick={byHand(() => go(1))} />
+                  <IconButton icon="arrow-right" label={labels.next} emphasis="primary" onClick={byHand(() => go(1))} />
                 </ControlBar>
               </div>
             ) : null}
