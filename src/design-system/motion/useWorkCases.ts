@@ -41,7 +41,12 @@ const REVEAL_START = "top 80%";
 /** De donde sube la linea del caso (obscura, addTextBaseAnimation). */
 const LINE_RISE = "0.5em";
 
-export function useWorkCases<T extends HTMLElement>() {
+export interface WorkCasesMotionOptions {
+  /** Adelantar la columna derecha. Solo tiene sentido en la rejilla de dos. */
+  columnLead?: boolean;
+}
+
+export function useWorkCases<T extends HTMLElement>({ columnLead = true }: WorkCasesMotionOptions = {}) {
   const rootRef = useRef<T>(null);
 
   useEffect(() => {
@@ -106,7 +111,7 @@ export function useWorkCases<T extends HTMLElement>() {
             }
 
             // Una columna en movil: no hay derecha que adelantar.
-            if (isMobileLandscape) return;
+            if (isMobileLandscape || !columnLead) return;
             const right = card.offsetLeft >= (card.parentElement?.offsetWidth ?? 0) / 2;
             if (!right) return;
 
@@ -133,7 +138,7 @@ export function useWorkCases<T extends HTMLElement>() {
       cancelled = true;
       mm?.revert();
     };
-  }, []);
+  }, [columnLead]);
 
   return rootRef;
 }

@@ -4,11 +4,15 @@ import { describe, expect, it } from "vitest";
 import { Services, type ServicesProps } from "./Services";
 
 const PROPS: ServicesProps = {
-  label: "Servicios",
   title: "Cuatro disciplinas que trabajan juntas.",
-  intro: "Una marca no vive en una sola pieza.",
   services: [
-    { key: "branding", name: "Branding", text: "Nombre y sistema.", family: "pink" },
+    {
+      key: "branding",
+      name: "Branding",
+      text: "Nombre y sistema.",
+      family: "pink",
+      image: { src: "/portfolio/01.png", width: 500, height: 500 },
+    },
     { key: "motion", name: "Motion", text: "Animacion y video.", family: "periwinkle" },
   ],
   titleId: "servicios",
@@ -38,10 +42,13 @@ describe("Services", () => {
     expect(screen.getByRole("list").tagName).toBe("OL");
   });
 
-  it("cada disciplina se distingue por su color, sin iconografia ni imagenes", () => {
+  /** La portada es decorativa: el nombre de la disciplina ya esta en su h3. */
+  it("la portada de la disciplina es decorativa y sin ella la tarjeta sigue", () => {
     const { container } = render(<Services {...PROPS} />);
 
-    expect(container.querySelectorAll("img, canvas")).toHaveLength(0);
+    const images = container.querySelectorAll("img");
+    expect(images).toHaveLength(1);
+    expect(images[0]).toHaveAttribute("alt", "");
   });
 
   it("sin servicios no se monta", () => {
