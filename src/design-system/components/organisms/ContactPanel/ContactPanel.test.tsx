@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ContactPanel, type ContactPanelProps } from "./ContactPanel";
 
@@ -141,11 +141,6 @@ describe("ContactPanel con boton fijo", () => {
 
   /** Arriba el "Hablemos" de la cabecera ya esta a la vista: el fijo solo sale al bajar. */
   it("aparece al bajar y se esconde al volver arriba", async () => {
-    vi.spyOn(window, "requestAnimationFrame").mockImplementation((cb) => {
-      cb(0);
-      // 0 y no un id: el frame ya corrio, no queda ninguno pendiente que esperar.
-      return 0;
-    });
     render(<ContactPanel {...PROPS} dockLabel="Hablemos" />);
     // Escondido es inert, y un subarbol inert no esta en el arbol de accesibilidad.
     const dock = () => document.querySelector(".dock")!;
@@ -153,20 +148,22 @@ describe("ContactPanel con boton fijo", () => {
     expect(dock()).not.toHaveAttribute("data-visible");
 
     scrollTo(window.innerHeight);
-    expect(dock()).toHaveAttribute("data-visible");
+    await waitFor(() => expect(dock()).toHaveAttribute("data-visible"));
 
     expect(screen.getByRole("link", { name: "Hablemos" })).toHaveAttribute("href", expect.stringContaining("/contacto"));
 
     scrollTo(0);
-    expect(dock()).not.toHaveAttribute("data-visible");
+    await waitFor(() => expect(dock()).not.toHaveAttribute("data-visible"));
   });
 
   /** En /contacto el formulario ya es la pagina: un boton que lo abre no lleva a ningun sitio. */
-  it("no aparece en la propia pagina de contacto", () => {
+  it("no aparece en la propia pagina de contacto", async () => {
     window.history.replaceState(null, "", "/contacto");
     render(<ContactPanel {...PROPS} dockLabel="Hablemos" />);
 
     scrollTo(window.innerHeight);
+    // Un frame para que un listener, si lo hubiera, alcanzara a pintar.
+    await new Promise((resolve) => requestAnimationFrame(resolve));
 
     expect(document.querySelector(".dock")).not.toHaveAttribute("data-visible");
   });
