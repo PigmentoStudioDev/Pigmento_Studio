@@ -7,6 +7,8 @@ import { Section } from "@/design-system/components/layout/Section/Section";
 import { Manifesto } from "@/design-system/components/organisms/Manifesto/Manifesto";
 import { Services } from "@/design-system/components/organisms/Services/Services";
 import { ValueRows } from "@/design-system/components/organisms/ValueRows/ValueRows";
+import { TestimonialGrid } from "@/design-system/components/organisms/TestimonialGrid/TestimonialGrid";
+import { getHomeTestimonials } from "../testimonials";
 import { Marquee } from "@/design-system/components/molecules/Marquee/Marquee";
 import { WorkCases } from "@/design-system/components/organisms/WorkCases/WorkCases";
 import { HeroStatement } from "@/design-system/components/organisms/HeroStatement/HeroStatement";
@@ -49,6 +51,7 @@ import { CLIENT_LOGOS } from "../client-logos";
 const VALUES_TITLE_ID = "valores";
 const WORK_TITLE_ID = "trabajo";
 const SERVICES_TITLE_ID = "servicios";
+const TESTIMONIALS_TITLE_ID = "resenas";
 
 // Titulo y descripcion los hereda del layout; lo propio de la home es su canonical y
 // la pareja de idiomas, que el layout no puede saber por ruta.
@@ -81,6 +84,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   const tValues = await getTranslations("home.values");
   const tWork = await getTranslations("home.work");
   const tServices = await getTranslations("home.services");
+  const tTestimonials = await getTranslations("home.testimonials");
   const work = getWorkCases(tWork, projects);
   const shownSlugs = projects.slice(0, work.cases.length).map((project) => project.slug);
 
@@ -140,9 +144,6 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
       {/* La banda con la foto del equipo se fue a /nosotros (ronda 2 de Pigmento,
           2026-11-23): la foto es del estudio, no de la oferta. */}
 
-      {/* Los testimonios salieron de la home hasta que haya citas reales (decision de
-          Karen, 2026-12-07): eran marcadores con "Nombre Apellido", y una cita
-          inventada en la pagina de un estudio no se puede arreglar despues. */}
 
       {/* El proceso salio de aqui a las paginas de servicio (reunion con Pigmento,
           2026-10-22): cada disciplina tiene sus fases y su entregable, y uno general en
@@ -156,6 +157,12 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
           (decision de Karen, 2026-10-26). */}
       <Section width="measure" spacing="loose" labelledBy={VALUES_TITLE_ID}>
         <ValueRows {...getValues(tValues)} titleId={VALUES_TITLE_ID} />
+      </Section>
+
+      {/* Lo que dice el estudio, quien lo confirma y, en la tira, para quien se hizo.
+          Con marcadores hasta que lleguen las resenas reales (Karen, 2026-12-07). */}
+      <Section width="measure" spacing="loose" labelledBy={TESTIMONIALS_TITLE_ID}>
+        <TestimonialGrid {...getHomeTestimonials(tTestimonials)} titleId={TESTIMONIALS_TITLE_ID} />
       </Section>
 
       {/* La tira de logos, ahora con los clientes reales (ronda 2 de Pigmento,
