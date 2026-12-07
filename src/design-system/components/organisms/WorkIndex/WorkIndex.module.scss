@@ -21,7 +21,8 @@
   padding-inline: spacing.$spacing-05;
 }
 
-// Fija abajo y centrada, como la de la referencia.
+// Fija abajo y centrada, como la de la referencia. Placa solida en la tinta del tema,
+// como los botones primarios: sobre fotos, un velo translucido se leia sucio.
 .bar {
   position: fixed;
   inset-block-end: spacing.$spacing-07;
@@ -30,13 +31,32 @@
   display: flex;
   align-items: center;
   gap: spacing.$spacing-06;
-  padding-block: spacing.$spacing-04;
-  padding-inline: spacing.$spacing-05;
+  padding-block: spacing.$spacing-03;
+  padding-inline: spacing.$spacing-05 spacing.$spacing-03;
   translate: -50% 0;
-  border-radius: brand.$radius-05;
-  background-color: brand.$surface-header-overlay;
-  backdrop-filter: blur(1.875rem);
-  color: brand.$text-on-control-ink;
+  border-radius: brand.$radius-control-square;
+  background-color: theme.$text-primary;
+  color: theme.$text-inverse;
+  transition:
+    translate brand.$duration-base brand.$ease-panel,
+    opacity brand.$duration-base brand.$ease-panel,
+    visibility brand.$duration-base brand.$ease-panel;
+}
+
+// Al llegar al final baja fuera de la pantalla y se apaga, con la salida corta.
+.bar[data-hidden] {
+  translate: -50% calc(100% + #{spacing.$spacing-07});
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    translate brand.$duration-half brand.$ease-exit,
+    opacity brand.$duration-half brand.$ease-exit,
+    visibility brand.$duration-half brand.$ease-exit;
+}
+
+// El final de la rejilla: cuando entra en pantalla, la barra se va.
+.end {
+  block-size: 1px;
 }
 
 .heading {
@@ -74,18 +94,25 @@
   cursor: pointer;
   transition: background-color brand.$duration-half brand.$ease-default;
 
+  &:hover {
+    // Un velo de la tinta clara sobre la placa: aclara sin cambiar de material.
+    background-color: color-mix(in srgb, #{theme.$text-inverse} 12%, transparent);
+  }
+
   &[aria-pressed='true'] {
-    background-color: theme.$layer-02;
+    background-color: theme.$background;
     color: theme.$text-primary;
   }
 
   &:focus-visible {
-    outline: 2px solid theme.$focus;
+    outline: 2px solid theme.$focus-inverse;
     outline-offset: 2px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .bar,
+  .bar[data-hidden],
   .button {
     transition: none;
   }
