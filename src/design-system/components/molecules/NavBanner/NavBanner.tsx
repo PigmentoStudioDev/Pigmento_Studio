@@ -50,6 +50,11 @@ export function NavBanner({ href, title, cta, tags, image, gallery, onNavigate }
           alt={image.alt}
           width={image.width}
           height={image.height}
+          // El banner llena su columna del menu, que solo existe desde lg (~26% de la ventana).
+          sizes="30vw"
+          // El menu cerrado esta en el DOM y cerca de la ventana: lazy no lo frena, asi que
+          // al menos no compite con lo que si se ve.
+          fetchPriority="low"
           className={styles.image}
         />
       ) : null}
