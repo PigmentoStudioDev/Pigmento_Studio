@@ -352,7 +352,7 @@ $hidden-scale: 0.95;
 // Una columna destacada, con fondo propio. Es una superficie, asi que lleva un
 // escalon de la escala y no una pildora.
 .groupFeatured {
-  background-color: theme.$layer-02;
+  background-color: theme.$layer-01;
   border-radius: brand.$radius-card;
 }
 

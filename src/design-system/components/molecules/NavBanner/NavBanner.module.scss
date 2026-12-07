@@ -24,14 +24,14 @@
   // El aire lo lleva .content, no la tarjeta: la corona tiene que llegar a los
   // bordes. Su gracia es justamente que las miniaturas asomen recortadas, y un
   // padding en la tarjeta las despegaria del canto dejando una banda muerta.
-  background-color: theme.$layer-02;
+  background-color: theme.$layer-01;
   color: theme.$text-primary;
   text-decoration: none;
   transition: background-color brand.$duration-tint brand.$ease-tint;
 }
 
 .root:hover {
-  background-color: theme.$layer-hover-02;
+  background-color: theme.$layer-hover-01;
 }
 
 .root:focus-visible {
