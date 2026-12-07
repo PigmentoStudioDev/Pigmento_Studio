@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { buildWorkGridRows } from "../ProjectGrid/workGrid";
 import { ProjectGrid } from "../ProjectGrid/ProjectGrid";
 import { ProjectList } from "../ProjectList/ProjectList";
@@ -69,10 +69,30 @@ function ListIcon() {
 
 const ALL = "all";
 
+/**
+ * La barra fija se va cuando el final de la rejilla entra en pantalla: alli ya no hay
+ * nada que cambiar de vista, y la barra taparia la ultima fila y el pie.
+ */
+function useBarHidden() {
+  const endRef = useRef<HTMLDivElement>(null);
+  const [hidden, setHidden] = useState(false);
+
+  useEffect(() => {
+    const end = endRef.current;
+    if (!end || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(([entry]) => setHidden(entry.isIntersecting));
+    observer.observe(end);
+    return () => observer.disconnect();
+  }, []);
+
+  return { endRef, hidden };
+}
+
 export function WorkIndex({ items, filters, sectors, title, titleId, labels }: WorkIndexProps) {
   const [view, setView] = useState<WorkView>("grid");
   const [filter, setFilter] = useState(ALL);
   const [sector, setSector] = useState(ALL);
+  const { endRef, hidden: barHidden } = useBarHidden();
 
   const visible = items.filter(
     (item) => (filter === ALL || item.discipline === filter) && (sector === ALL || item.sector === sector),
@@ -123,7 +143,15 @@ export function WorkIndex({ items, filters, sectors, title, titleId, labels }: W
       ) : (
         <ProjectList key={`${filter}-${sector}`} items={visible} />
       )}
-      <div className={styles.bar} role="group" aria-label={labels.viewSwitch}>
+      <div ref={endRef} className={styles.end} aria-hidden="true" />
+      {/* inert escondida: fuera de la vista tampoco se tabula hasta ella. */}
+      <div
+        className={styles.bar}
+        role="group"
+        aria-label={labels.viewSwitch}
+        data-hidden={barHidden || undefined}
+        inert={barHidden}
+      >
         <span className={styles.heading}>
           <span className={styles.title}>{title}</span>
           <span className={styles.count}>({visible.length})</span>

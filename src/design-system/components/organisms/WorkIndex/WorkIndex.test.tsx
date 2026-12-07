@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { axe } from "jest-axe";
-import { describe, expect, it } from "vitest";
+import { act } from "react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { WorkIndex, type WorkIndexItem } from "./WorkIndex";
 
 const IMAGE = { src: "/portfolio/01.png", alt: "Portada", width: 520, height: 700 };
@@ -148,5 +149,32 @@ describe("WorkIndex", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Ver en lista" }));
     expect(await axe(container)).toHaveNoViolations();
+  });
+});
+
+describe("WorkIndex barra fija", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  /** Al llegar al final de la rejilla la barra se va: taparia la ultima fila y el pie. */
+  it("se esconde cuando el final de la rejilla entra en pantalla y vuelve al subir", () => {
+    let notify: (entries: { isIntersecting: boolean }[]) => void = () => undefined;
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        constructor(callback: typeof notify) {
+          notify = callback;
+        }
+        observe() {}
+        disconnect() {}
+      },
+    );
+    render(<WorkIndex {...PROPS} />);
+    const bar = () => document.querySelector('[aria-label="Vista"]')!;
+
+    expect(bar()).not.toHaveAttribute("data-hidden");
+    act(() => notify([{ isIntersecting: true }]));
+    expect(bar()).toHaveAttribute("data-hidden");
+    act(() => notify([{ isIntersecting: false }]));
+    expect(bar()).not.toHaveAttribute("data-hidden");
   });
 });
