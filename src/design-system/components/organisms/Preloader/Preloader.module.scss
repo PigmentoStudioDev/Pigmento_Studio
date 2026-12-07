@@ -1,85 +1,79 @@
 @use '../../../styles/carbon-config';
 
 @use '../../../styles/brand' as brand;
+@use '../../../styles/type' as brandtype;
+@use '@carbon/react/scss/breakpoint';
+@use '@carbon/react/scss/spacing';
 @use '@carbon/react/scss/theme';
 
-/// El logo de la cabecera esta medido para la barra; en el panel preside la pantalla.
-$-mark-scale: 1.75;
-
-@keyframes pg-preloader-rise {
-  from {
-    translate: 0 110%;
-    opacity: 0;
-  }
-}
-
-// El vertice izquierdo arranca por debajo del panel: primero solo sube la esquina
-// derecha, y la inclinacion se aplana a la vez que el borde llega arriba.
-@keyframes pg-preloader-leave {
-  from {
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 130%);
-  }
-
-  to {
-    clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
-  }
-}
-
-@keyframes pg-preloader-lift {
-  to {
-    translate: 0 calc(-1 * #{brand.$preloader-lift});
-    opacity: 0;
-  }
-}
-
 // Solo existe mientras la pagina esta marcada como loading: sin el atributo no se
-// pinta, y asi ni el sin-JS ni la segunda visita ven un panel.
+// pinta, y asi ni el sin-JS ni la segunda visita ven un panel. Durante la salida la
+// pagina ya esta `ready`, y la segunda regla lo mantiene hasta que termina de fundirse.
 .panel {
   display: none;
   position: fixed;
   inset: 0;
   z-index: brand.$z-preloader;
-  place-items: center;
+  align-items: center;
+  padding-inline: spacing.$spacing-07;
   background-color: theme.$background;
   color: theme.$text-primary;
 }
 
-// Durante la salida la pagina ya esta `ready`: sin la segunda regla el panel se
-// esconde al empezar a abrirse y la salida se cancela antes de verse.
 [data-page-status='loading'] .panel,
 .panel[data-preloader='leaving'] {
-  display: grid;
+  display: flex;
 }
 
-// La escala va en la mascara y no en el logo: escalado dentro de ella, el recorte
-// seguiria midiendo la caja pequena.
-.mask {
-  display: block;
-  overflow: clip;
-  scale: $-mark-scale;
+// Las palabras a los extremos y la pila al centro, como en Hyperiux; en movil se
+// apilan en columna para que la pila desplegada no las pise.
+.row {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+
+  @include breakpoint.breakpoint-down('lg') {
+    flex-direction: column;
+    justify-content: center;
+    gap: brand.$preloader-stack-gap;
+  }
 }
 
-.mark {
-  display: block;
+.word,
+.count {
+  @include brandtype.style('lead');
+
+  opacity: 0;
 }
 
-.panel[data-preloader='entering'] .mark {
-  animation: pg-preloader-rise brand.$duration-half brand.$ease-default backwards;
+.stack {
+  position: relative;
+  inline-size: brand.$preloader-stack-size;
+  block-size: brand.$preloader-stack-size;
 }
 
-// Entrada y salida suman 0.6s con la escala de marca: el preloader no retiene la
-// primera pantalla mas que eso.
-.panel[data-preloader='leaving'] {
-  animation: pg-preloader-leave brand.$duration-half brand.$ease-default both;
+.frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: brand.$radius-piece;
+  background-color: theme.$layer-01;
+  opacity: 0;
 }
 
-// Al salir, al logo lo corta el borde del panel, no su mascara.
-.panel[data-preloader='leaving'] .mask {
-  overflow: visible;
+.image {
+  object-fit: cover;
 }
 
-.panel[data-preloader='leaving'] .mark {
-  animation: pg-preloader-lift brand.$duration-half brand.$ease-default both;
+// El progreso real de la carga, de 000 a 100. Cifras de ancho fijo para que no baile.
+.count {
+  position: absolute;
+  inset-block-end: spacing.$spacing-07;
+  inset-inline: 0;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: theme.$text-secondary;
 }
 
 // El script no marca loading con esta preferencia, asi que el panel nunca se pinta;
@@ -88,11 +82,6 @@ $-mark-scale: 1.75;
   [data-page-status='loading'] .panel,
   .panel[data-preloader='leaving'] {
     display: none;
-  }
-
-  .panel[data-preloader='leaving'],
-  .panel[data-preloader='entering'] .mark,
-  .panel[data-preloader='leaving'] .mark {
-    animation: none;
+    transition: none;
   }
 }

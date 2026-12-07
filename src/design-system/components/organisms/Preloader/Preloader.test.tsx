@@ -1,68 +1,54 @@
-import { fireEvent, render } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { render, waitFor } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { PAGE_STATUS, PRELOADER_SEEN_KEY } from "../../../motion/pageReady";
 import { Preloader } from "./Preloader";
 
 const html = () => document.documentElement;
 
-function mount() {
-  const { container } = render(<Preloader />);
-  const panel = container.firstElementChild as HTMLElement;
-  const mark = panel.firstElementChild?.firstElementChild as HTMLElement;
+const IMAGES = Array.from({ length: 9 }, (_, index) => ({
+  src: `/media/portada-${index}.webp`,
+  width: 800,
+  height: 800,
+}));
 
-  return { container, panel, mark };
+function mount() {
+  return render(<Preloader images={IMAGES} start="Pigmento" end="Studio" />);
 }
 
 describe("Preloader", () => {
   afterEach(() => {
     html().removeAttribute(PAGE_STATUS);
     sessionStorage.removeItem(PRELOADER_SEEN_KEY);
+    vi.restoreAllMocks();
   });
 
-  // Sin la marca lo esconde la hoja: en el DOM se queda, invisible para todos.
-  it("sin la marca de loading queda en espera y oculto", () => {
-    const { panel } = mount();
+  // Sin la marca lo esconde la hoja, y las portadas no se piden: la segunda visita
+  // no descarga nada.
+  it("sin la marca de loading queda oculto y sin pedir las portadas", () => {
+    const { container } = mount();
+    const panel = container.firstElementChild as HTMLElement;
 
-    expect(panel).toHaveAttribute("data-preloader", "entering");
     expect(panel).toHaveAttribute("aria-hidden", "true");
+    expect(container.querySelectorAll("img")).toHaveLength(0);
   });
 
-  it("encadena entrada y salida, y marca la pagina lista al empezar a abrirse", () => {
+  it("con la marca apila como mucho siete portadas", () => {
     html().setAttribute(PAGE_STATUS, "loading");
-    const { container, panel, mark } = mount();
+    const { container } = mount();
 
-    fireEvent.animationEnd(mark);
-    expect(panel).toHaveAttribute("data-preloader", "leaving");
-    expect(html()).toHaveAttribute(PAGE_STATUS, "loading");
+    expect(container.querySelectorAll("[data-preloader-frame]")).toHaveLength(7);
+  });
 
-    // La pagina queda lista al empezar la salida, con el panel aun encima.
-    fireEvent.animationStart(panel);
+  // Sin motion no hay coreografia que esperar: la pagina entra ya y el panel se va.
+  it("con reduced-motion marca la pagina lista y se retira", async () => {
+    html().setAttribute(PAGE_STATUS, "loading");
+    vi.spyOn(window, "matchMedia").mockImplementation(
+      (query: string) => ({ matches: query.includes("reduce"), media: query }) as MediaQueryList,
+    );
+    const { container } = mount();
+
+    await waitFor(() => expect(container).toBeEmptyDOMElement());
     expect(html()).toHaveAttribute(PAGE_STATUS, "ready");
     expect(sessionStorage.getItem(PRELOADER_SEEN_KEY)).toBe("1");
-    expect(panel).toBeInTheDocument();
-
-    fireEvent.animationEnd(panel);
-    expect(container).toBeEmptyDOMElement();
-  });
-
-  it("la entrada solo la cierra la marca, no el logo que lleva dentro ni el panel", () => {
-    html().setAttribute(PAGE_STATUS, "loading");
-    const { panel, mark } = mount();
-
-    fireEvent.animationEnd(mark.firstElementChild as HTMLElement);
-    fireEvent.animationEnd(panel);
-
-    expect(panel).toHaveAttribute("data-preloader", "entering");
-  });
-
-  it("la salida no la cierra el logo que sube con el panel", () => {
-    html().setAttribute(PAGE_STATUS, "loading");
-    const { panel, mark } = mount();
-
-    fireEvent.animationEnd(mark);
-    fireEvent.animationEnd(mark);
-
-    expect(panel).toBeInTheDocument();
-    expect(panel).toHaveAttribute("data-preloader", "leaving");
   });
 });

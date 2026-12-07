@@ -7,12 +7,14 @@
  */
 export const PAGE_STATUS = "data-page-status";
 export const PRELOADER_SEEN_KEY = "pg:preloader";
+export const FORCE_PARAM = "preloader";
 
 export function pageStatusScript(): string {
   return (
     "(function(){try{" +
     "if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;" +
-    `if(sessionStorage.getItem('${PRELOADER_SEEN_KEY}'))return;` +
+    // `?preloader` lo fuerza aunque ya se haya visto en la sesion: para revisarlo.
+    `if(!/[?&]${FORCE_PARAM}\\b/.test(location.search)&&sessionStorage.getItem('${PRELOADER_SEEN_KEY}'))return;` +
     `document.documentElement.setAttribute('${PAGE_STATUS}','loading')` +
     "}catch(e){}})()"
   );

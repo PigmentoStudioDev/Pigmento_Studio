@@ -1,64 +1,90 @@
 "use client";
 
-import { useState, type AnimationEvent } from "react";
-import { Logo } from "../../atoms/Logo/Logo";
-import { markPageReady } from "../../../motion/pageReady";
+import Image from "next/image";
+import { useCallback, useState, useSyncExternalStore } from "react";
+import { isPageLoading, markPageReady } from "../../../motion/pageReady";
+import { usePreloaderStack } from "../../../motion/usePreloaderStack";
 import { themeZoneClass } from "../../../theme/zone";
 import styles from "./Preloader.module.scss";
 
 /**
- * Panel de carga: el logo sube desde su mascara, se sostiene y el panel se retira
- * hacia arriba con el borde inclinado, llevandose el logo. Los tiempos viven en la
- * hoja; aqui solo se encadenan los estados por `animationend`.
+ * El panel de carga: el Stack Loader de Hyperiux Vault sobre carbon, con las portadas
+ * del estudio. No es un adorno con tiempo fijo: la pila se queda apilada hasta que sus
+ * fotos estan decodificadas, las fuentes listas y el documento cargado, y el contador
+ * de abajo es ese progreso (motion/usePreloaderStack.ts).
  *
- * Se pinta en el HTML para estar desde la primera pintura; la hoja lo esconde salvo
- * que el script de pageReady haya marcado la pagina como `loading`.
- *
- * La pagina se marca lista en `animationstart` de la salida, y eso es un evento que
- * el navegador dispara al TERMINAR el retardo de la animacion: por eso la salida no
- * lleva retardo, que si no la pagina tarda en arrancar lo que dura el retardo.
+ * Se pinta en el HTML para tapar desde la primera pintura; la hoja lo esconde salvo
+ * que el script de pageReady haya marcado la pagina como `loading`. Las fotos solo se
+ * piden cuando el panel va a correr: en la segunda visita no se descarga nada.
  */
-type Phase = "entering" | "leaving" | "done";
+export interface PreloaderImage {
+  src: string;
+  width: number;
+  height: number;
+}
+
+export interface PreloaderProps {
+  images: PreloaderImage[];
+  /** Las dos palabras a los lados de la pila. */
+  start: string;
+  end: string;
+}
+
+/** Las que caben en la columna desplegada sin salirse de la pantalla. */
+const MAX_IMAGES = 7;
+const STACK_SIZES = "18rem";
 
 // Oscuro en los dos modos: es un telon, no una seccion que se invierta con el sitio.
 const PANEL_ZONE = "g100";
 
-// Cada fase la cierra un elemento distinto y las animaciones de los hijos burbujean.
-function isOwn(event: AnimationEvent<HTMLElement>): boolean {
-  return event.target === event.currentTarget;
-}
+const noSubscribe = () => () => undefined;
 
-export function Preloader() {
-  const [phase, setPhase] = useState<Phase>("entering");
+export function Preloader({ images, start, end }: PreloaderProps) {
+  // En el servidor nunca corre; en el navegador lo decide el script de antes de pintar.
+  const loading = useSyncExternalStore(noSubscribe, isPageLoading, () => false);
+  const [leaving, setLeaving] = useState(false);
+  // Al salir la pagina ya no esta `loading`, y el panel sigue corriendo hasta fundirse.
+  const active = loading || leaving;
+  const [done, setDone] = useState(false);
 
-  function handleMarkEnd(event: AnimationEvent<HTMLSpanElement>) {
-    if (isOwn(event) && phase === "entering") setPhase("leaving");
-  }
+  const onReveal = useCallback(() => {
+    setLeaving(true);
+    markPageReady();
+  }, []);
+  const onDone = useCallback(() => setDone(true), []);
 
-  // La pagina arranca cuando el panel EMPIEZA a abrirse: el contenido ya entra
-  // mientras la cortina se retira.
-  function handlePanelStart(event: AnimationEvent<HTMLDivElement>) {
-    if (isOwn(event) && phase === "leaving") markPageReady();
-  }
+  const rootRef = usePreloaderStack<HTMLDivElement>(active, { onReveal, onDone });
 
-  function handlePanelEnd(event: AnimationEvent<HTMLDivElement>) {
-    if (isOwn(event) && phase === "leaving") setPhase("done");
-  }
+  if (done) return null;
 
-  if (phase === "done") return null;
+  const stack = images.slice(0, MAX_IMAGES);
 
   return (
     <div
+      ref={rootRef}
       aria-hidden="true"
       className={[styles.panel, themeZoneClass(PANEL_ZONE)].join(" ")}
-      data-preloader={phase}
-      onAnimationStart={handlePanelStart}
-      onAnimationEnd={handlePanelEnd}
+      data-preloader={leaving ? "leaving" : "entering"}
     >
-      <span className={styles.mask}>
-        <span className={styles.mark} onAnimationEnd={handleMarkEnd}>
-          <Logo preload />
+      <div className={styles.row}>
+        <span className={styles.word} data-preloader-word="">
+          {start}
         </span>
+        <div className={styles.stack} data-preloader-stack="">
+          {active
+            ? stack.map((image, index) => (
+                <div key={`${image.src}-${index}`} className={styles.frame} data-preloader-frame="">
+                  <Image className={styles.image} src={image.src} alt="" fill sizes={STACK_SIZES} loading="eager" />
+                </div>
+              ))
+            : null}
+        </div>
+        <span className={styles.word} data-preloader-word="">
+          {end}
+        </span>
+      </div>
+      <span className={styles.count} data-preloader-count="">
+        000
       </span>
     </div>
   );
