@@ -84,8 +84,8 @@ export function getWork(t: Translate, projects: WorkProject[]): WorkRowsProps {
   };
 }
 
-/** Un ciclo de la galeria (7+5, a sangre, 5+7); el archivo entero esta en /trabajo. */
-const FEATURED_CASES = 5;
+/** Cuantos casos caben en la home: tres filas de dos, el archivo entero esta en /trabajo. */
+const FEATURED_CASES = 6;
 
 function caseFromProject(t: Translate, project: WorkProject): WorkCase {
   return {

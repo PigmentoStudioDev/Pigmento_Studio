@@ -32,8 +32,7 @@
   align-items: baseline;
   justify-content: space-between;
   gap: spacing.$spacing-05;
-  // Holgura para la pieza que sube: a 110 recorre 100px mientras cruza la pantalla.
-  margin-block-end: spacing.$spacing-12;
+  margin-block-end: spacing.$spacing-07;
 }
 
 // Un escalon sobre las lineas de caso: con el mismo cuerpo se leia como un caso mas.
@@ -44,14 +43,12 @@
   font-weight: inherit;
 }
 
-// La galeria de obscura en un ciclo de cinco: 7+5, una a sangre, 5+7. Sus
-// proporciones estan elegidas para que cada pareja tenga la misma altura (8.5/7 a
-// siete columnas mide lo que 6/7 a cinco); lo que las desacompasa es el scroll.
+// Dos columnas parejas con el gutter de 8 de la pagina y aire de bloque entre filas.
+// align-content: start para que una fila no estire la tarjeta mas corta.
 .cases {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  // Entre filas, mas que lo que baja una pieza a 90 (100px) frente a la de sangre, quieta.
-  gap: spacing.$spacing-13 spacing.$spacing-03;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: spacing.$spacing-09 spacing.$spacing-03;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -63,27 +60,7 @@
 
 .case {
   display: grid;
-  grid-column: span 7;
   align-content: start;
-  --case-ratio: #{brand.$work-case-ratio-wide};
-
-  &:nth-child(5n + 2),
-  &:nth-child(5n + 4) {
-    grid-column: span 5;
-    --case-ratio: #{brand.$work-case-ratio-tall};
-  }
-
-  &:nth-child(5n + 3) {
-    grid-column: 1 / -1;
-    --case-ratio: #{brand.$work-case-ratio-bleed};
-  }
-
-  @include breakpoint.breakpoint-down('md') {
-    &,
-    &:nth-child(n) {
-      grid-column: 1 / -1;
-    }
-  }
 }
 
 .photo {
@@ -94,7 +71,7 @@
   position: relative;
   display: block;
   overflow: hidden;
-  aspect-ratio: var(--case-ratio);
+  aspect-ratio: 1 / 1;
   border-radius: brand.$radius-piece;
   background-color: theme.$layer-01;
 }

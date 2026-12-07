@@ -50,7 +50,7 @@ describe('getWorkCases', () => {
   it('toma los casos en orden, con su portada y su pagina', () => {
     const { cases } = getWorkCases(t, [1, 2, 3, 4, 5, 6, 7].map(project));
 
-    expect(cases.map((c) => c.client)).toEqual([1, 2, 3, 4, 5].map((n) => `Cliente real ${n}`));
+    expect(cases.map((c) => c.client)).toEqual([1, 2, 3, 4, 5, 6].map((n) => `Cliente real ${n}`));
     expect(cases[1]).toMatchObject({ href: '/trabajo/proyecto-2', image: { src: '/p2.jpg' } });
   });
 });
