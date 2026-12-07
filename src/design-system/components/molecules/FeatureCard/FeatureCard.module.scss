@@ -82,7 +82,9 @@
 // El numero de paso: misma escala que la cifra de /nosotros, en el gris del tema para
 // que el orden se lea sin competir con el nombre.
 .step {
-  @include brandtype.style('figure');
+  // Indice, no cifra: va como las etiquetas de seccion. A 56px era el unico tamano
+  // de la home entre la entradilla (30) y los titulares (80).
+  @include brandtype.style('label');
 
   color: theme.$text-secondary;
 }

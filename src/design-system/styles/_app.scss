@@ -78,6 +78,9 @@ body {
   // alrededor del video. Misma regresion que la familia tipografica de arriba, y
   // por el mismo motivo.
   margin: 0;
+  // Sin esto, lo que no pide color hereda el negro puro del navegador: la frase del
+  // manifiesto salia #000 junto a titulares en $text-primary.
+  color: theme.$text-primary;
 }
 
 // Los controles de formulario no heredan la familia: el navegador les pone la suya

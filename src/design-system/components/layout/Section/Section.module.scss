@@ -22,14 +22,19 @@
   // moverla a _carbon-config obligaria a index.scss a dejar de configurar el suyo
   // y cambiaria la referencia sin marca de theme-contract.test.ts.
   background-color: theme.$background;
+  // El color tambien se resuelve aqui: el que hereda del <body> ya viene calculado
+  // con el tema del sitio, y una seccion con otro tema leeria el de fuera.
+  color: theme.$text-primary;
   inline-size: 100%;
 }
 
 .inner {
   margin-inline: auto;
   // El aire lateral es del contenedor, no del organismo: asi todas las secciones
-  // de una pagina alinean su contenido en la misma linea vertical.
-  padding-inline: spacing.$spacing-05;
+  // de una pagina alinean su contenido en la misma linea vertical. 24 y no 16: es el
+  // que ya ponen los organismos a sangre (trabajo, valores), y con dos margenes el
+  // texto saltaba 8px de una seccion a otra. El mismo margen que zapiensdesign.com.
+  padding-inline: spacing.$spacing-06;
 }
 
 .widthContent .inner {
