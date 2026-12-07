@@ -5,6 +5,7 @@ import { useMarquee } from "../../../motion/useMarquee";
 import { Heading } from "../../atoms/Heading/Heading";
 import { SectionChip } from "../../atoms/SectionChip/SectionChip";
 import { Subheading } from "../../atoms/Subheading/Subheading";
+import { ScrollHighlight } from "../../layout/ScrollHighlight/ScrollHighlight";
 import { ScrollReveal } from "../../layout/ScrollReveal/ScrollReveal";
 import type { Testimonial } from "../Testimonials/Testimonials";
 import styles from "./TestimonialCards.module.scss";
@@ -64,11 +65,13 @@ export function TestimonialCards({
             <SectionChip>{label}</SectionChip>
           </ScrollReveal>
         ) : null}
-        <ScrollReveal by="lines">
-          <Heading level={2} size="heading" id={titleId} highlight={titleHighlight} highlightFamily={highlightFamily}>
-            {title}
-          </Heading>
-        </ScrollReveal>
+        <ScrollHighlight>
+          <ScrollReveal by="lines">
+            <Heading level={2} size="heading" id={titleId} highlight={titleHighlight} highlightFamily={highlightFamily}>
+              {title}
+            </Heading>
+          </ScrollReveal>
+        </ScrollHighlight>
         {intro ? (
           <div className={styles.intro}>
             <ScrollReveal by="lines">
