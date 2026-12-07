@@ -198,6 +198,7 @@ export default async function RootLayout({
             closeLabel={tCta("close")}
             form={form}
             onSubmit={sendContact}
+            dockLabel={t("cta")}
           />
           {children}
           {/* Chrome de pagina, como la cabecera: va aqui y no envuelto en un

@@ -259,6 +259,10 @@ $surface-raised-dark: color.mix(colors.$gray-90, colors.$gray-100, 50%);
 /// un enlace valido con el menu abierto. Debajo del preloader (200).
 $z-topbar: 110;
 
+/// El "Hablemos" fijo abajo a la derecha: por debajo del difuminado del menu (90), que
+/// lo apaga con el resto de la pagina cuando el menu se abre.
+$z-contact-dock: 80;
+
 /// La cortina entre paginas: tapa la cabecera (100), la barra de promos y el enlace de
 /// salto (110), y queda debajo del cursor. Va por encima de 110 y no igualada: con el
 /// mismo numero, el orden lo decidiria el DOM y la cortina podria salir debajo.
@@ -774,3 +778,5 @@ $ease-case: cubic-bezier(0.44, 0, 0.56, 1);
 $ease-panel: cubic-bezier(0.22, 0.8, 0.2, 1);
 /// Lo que entra con el panel sube esto y se desfasa por $stagger-slice, como alli (12px).
 $panel-content-rise: spacing.$spacing-04;
+/// De donde sube el "Hablemos" fijo al aparecer: lo justo para que se lea que llega.
+$contact-dock-rise: spacing.$spacing-05;
