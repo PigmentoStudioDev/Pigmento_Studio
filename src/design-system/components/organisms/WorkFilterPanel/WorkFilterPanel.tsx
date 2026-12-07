@@ -76,6 +76,9 @@ export function WorkFilterPanel({ groups, allValue, onChange, labels }: WorkFilt
                   />
                   <span className={styles.marker} aria-hidden="true" />
                   <span>{option.label}</span>
+                  {/* Sin el espacio suelto el nombre accesible es "Branding(2)"; en la flex
+                      un texto solo de espacio no ocupa sitio, el hueco lo pone el gap. */}
+                  {option.count !== undefined ? " " : null}
                   {option.count !== undefined ? <span className={styles.count}>({option.count})</span> : null}
                 </label>
               );
