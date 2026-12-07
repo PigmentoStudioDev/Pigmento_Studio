@@ -42,7 +42,11 @@
 }
 
 .widthWide .inner {
-  max-inline-size: brand.$container-wide;
+  // El mismo techo que `strip`, con su aire de 24. Con el de la reticula (1584) las
+  // cabeceras de `wide` arrancaban 168px mas adentro que las de los organismos a
+  // sangre en cualquier pantalla de mas de 1632: tres bordes distintos en una home.
+  // La linea de lectura no sufre, porque las entradillas van en media columna.
+  max-inline-size: brand.$container-full;
 }
 
 .widthFull .inner {
