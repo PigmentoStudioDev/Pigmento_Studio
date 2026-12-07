@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { announceTopLayer } from "../../../motion/topLayer";
+import { getThemeMode } from "../../../theme/mode";
+import { themeZoneClass, zoneUnder, type ThemeZone } from "../../../theme/zone";
 import { pauseSmoothScroll, resumeSmoothScroll } from "../../../motion/useSmoothScroll";
 import { Button } from "../../atoms/Button/Button";
 import { IconButton } from "../../atoms/IconButton/IconButton";
@@ -43,9 +45,14 @@ const DOCK_AFTER_VIEWPORT = 0.5;
 /**
  * Aparece al bajar media ventana y se va al volver arriba, donde el "Hablemos" de la
  * cabecera ya esta a la vista. En la propia pagina de contacto no sale nunca.
+ *
+ * Toma ademas la zona de lo que tiene debajo, como el cursor: sobre el pie oscuro el
+ * boton primario se invierte solo, porque sus colores son tokens de la zona.
  */
-function useDockVisible(path: string, enabled: boolean): boolean {
+function useDock(path: string, enabled: boolean) {
+  const dockRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
+  const [zone, setZone] = useState<ThemeZone | null>(null);
 
   useEffect(() => {
     if (!enabled || routeOf(window.location.pathname) === path) return;
@@ -54,6 +61,16 @@ function useDockVisible(path: string, enabled: boolean): boolean {
     const update = () => {
       frame = 0;
       setVisible(window.scrollY > window.innerHeight * DOCK_AFTER_VIEWPORT);
+
+      const dock = dockRef.current;
+      // jsdom declara elementsFromPoint pero no el elementFromPoint en el que se apoya.
+      if (!dock || typeof document.elementFromPoint !== "function") return;
+      const box = dock.getBoundingClientRect();
+      // Lo que hay DEBAJO del boton: el primero de la pila que no es el propio boton.
+      const under = document
+        .elementsFromPoint(box.left + box.width / 2, box.top + box.height / 2)
+        .find((element) => !dock.contains(element));
+      setZone(zoneUnder(under ?? null, getThemeMode()));
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -67,7 +84,7 @@ function useDockVisible(path: string, enabled: boolean): boolean {
     };
   }, [path, enabled]);
 
-  return visible;
+  return { dockRef, visible, zone };
 }
 
 /** El prefijo de idioma (`/en`) no cambia el destino. */
@@ -89,7 +106,7 @@ function outside(event: PointerEvent, dialog: HTMLDialogElement): boolean {
 
 export function ContactPanel({ path, label, title, intro, closeLabel, form, onSubmit, dockLabel }: ContactPanelProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const dockVisible = useDockVisible(path, Boolean(dockLabel));
+  const { dockRef, visible: dockVisible, zone: dockZone } = useDock(path, Boolean(dockLabel));
   const titleId = useId();
 
   const close = useCallback(async () => {
@@ -160,7 +177,12 @@ export function ContactPanel({ path, label, title, intro, closeLabel, form, onSu
     <>
       {dockLabel ? (
         // inert mientras esta escondido: fuera de la vista tampoco se tabula hasta el.
-        <div className={styles.dock} data-visible={dockVisible ? "" : undefined} inert={!dockVisible}>
+        <div
+          ref={dockRef}
+          className={dockZone ? `${styles.dock} ${themeZoneClass(dockZone)}` : styles.dock}
+          data-visible={dockVisible ? "" : undefined}
+          inert={!dockVisible}
+        >
           <Button href={path} size="lg" icon="arrow-right">
             {dockLabel}
           </Button>

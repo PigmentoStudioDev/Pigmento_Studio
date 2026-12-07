@@ -144,3 +144,21 @@ const LIGHT_ZONES: readonly ThemeZone[] = ["white", "g10"];
 export function isLightZone(zone: ThemeZone): boolean {
   return LIGHT_ZONES.includes(zone);
 }
+
+const ZONES: readonly ThemeZone[] = ["white", "g10", "g90", "g100"];
+const ZONE_SELECTOR = ZONES.map((zone) => `.${themeZoneClass(zone)}`).join(", ");
+
+/**
+ * La zona de lo que hay en un punto de la pantalla, para lo que flota encima y tiene
+ * que leerse sobre ello. Gana el ancestro mas cercano que diga algo: una asignacion
+ * por modo (las secciones) o una zona escrita (el pie, que es g100 en los dos modos).
+ * Sin ninguno, la del sitio.
+ */
+export function zoneUnder(element: Element | null, mode: ThemeMode): ThemeZone {
+  const marked = element?.closest(`${THEMED_SELECTOR}, ${ZONE_SELECTOR}`);
+  if (!marked || marked === document.documentElement) return resolveZone(mode);
+
+  const assignment = readThemeAssignment(marked);
+  if (assignment) return resolveZone(mode, assignment);
+  return ZONES.find((zone) => marked.classList.contains(themeZoneClass(zone))) ?? resolveZone(mode);
+}
