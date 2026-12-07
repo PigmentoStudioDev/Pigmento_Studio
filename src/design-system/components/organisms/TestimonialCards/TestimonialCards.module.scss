@@ -26,11 +26,10 @@
   max-inline-size: 48ch;
 }
 
-// La tira: a sangre, con los filetes de arriba y abajo de Armory. Las copias van en
-// fila y no se encogen, que es lo que deja algo que desplazar.
+// La tira, a sangre. Las copias van en fila y no se encogen, que es lo que deja algo
+// que desplazar.
 .marquee {
   overflow: hidden;
-  border-block: 1px solid theme.$border-subtle;
 }
 
 .track {
@@ -38,29 +37,29 @@
   will-change: transform;
 }
 
+// El hueco y el radio de la tira del hero (HeroBand): 16 entre piezas y el radio de
+// pieza. El hueco tambien va al final de cada copia, para que el salto entre una
+// copia y la siguiente mida lo mismo que entre dos tarjetas.
 .list {
   display: flex;
   flex: none;
+  gap: spacing.$spacing-05;
   margin: 0;
-  padding: 0;
+  padding: 0 spacing.$spacing-05 0 0;
   list-style: none;
 }
 
-// Una si y una no un escalon de superficie, que es como Armory separa las tarjetas sin
-// hueco entre ellas.
+// Cada tarjeta es una superficie propia, sin filete por fuera: la capa sobre el
+// blanco de la pagina, como las tarjetas de servicios sobre su banda.
 .card {
   display: grid;
   flex: none;
   grid-template-columns: auto minmax(0, 1fr);
   inline-size: brand.$testimonial-card-width;
   min-block-size: brand.$testimonial-card-block;
-  border-inline-end: 1px solid theme.$border-subtle;
-  background-color: theme.$background;
-
-  // Son seis por copia, par, asi la alternancia sigue igual al pasar de una a otra.
-  &:nth-child(even) {
-    background-color: theme.$layer-01;
-  }
+  overflow: clip;
+  border-radius: brand.$radius-piece;
+  background-color: theme.$layer-01;
 }
 
 // El carril: el numero arriba, donde Armory pone la marca, y la empresa en vertical
