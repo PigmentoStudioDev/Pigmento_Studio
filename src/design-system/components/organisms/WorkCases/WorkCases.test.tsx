@@ -44,3 +44,15 @@ describe("WorkCases en linea", () => {
     expect(screen.getByRole("link", { name: /Ver todo el trabajo/ })).toHaveAttribute("href", expect.stringContaining("/trabajo"));
   });
 });
+
+describe("WorkCases con cierre", () => {
+  /** Quien llega al pie de la rejilla tiene el archivo entero a mano, al mismo destino que el atajo de arriba. */
+  it("el cierre bajo la rejilla lleva al archivo", () => {
+    render(<WorkCases {...PROPS} header="line" closingLabel="Ver todos los proyectos" />);
+
+    expect(screen.getByRole("link", { name: /Ver todos los proyectos/ })).toHaveAttribute(
+      "href",
+      expect.stringContaining("/trabajo"),
+    );
+  });
+});
