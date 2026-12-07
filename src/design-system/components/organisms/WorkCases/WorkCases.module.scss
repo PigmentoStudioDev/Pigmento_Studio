@@ -107,6 +107,12 @@
   color: theme.$text-secondary;
 }
 
+.closing {
+  display: flex;
+  justify-content: center;
+  margin-block-start: spacing.$spacing-10;
+}
+
 // El unico boton de la tarjeta, al otro extremo de la linea del caso.
 .caseCta {
   margin-inline-start: auto;

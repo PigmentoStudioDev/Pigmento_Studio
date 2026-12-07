@@ -49,6 +49,8 @@ export interface WorkCasesProps {
   cases: WorkCase[];
   ctaLabel: string;
   ctaHref: string;
+  /** El cierre bajo la rejilla, al mismo destino que `ctaHref`: quien llega al final ya no ve el de arriba. */
+  closingLabel?: string;
   /** "Ver caso": el enlace de cada tarjeta y lo que dice el cursor sobre la foto. */
   caseLabel: string;
   titleId?: string;
@@ -68,6 +70,7 @@ export function WorkCases({
   cases,
   ctaLabel,
   ctaHref,
+  closingLabel,
   caseLabel,
   titleId,
   highlightFamily,
@@ -142,6 +145,14 @@ export function WorkCases({
           </li>
         ))}
       </ul>
+
+      {closingLabel ? (
+        <div className={styles.closing}>
+          <Button href={ctaHref} size="lg" icon="arrow-right">
+            {closingLabel}
+          </Button>
+        </div>
+      ) : null}
     </div>
   );
 }

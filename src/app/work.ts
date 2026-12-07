@@ -116,6 +116,7 @@ export function getWorkCases(t: Translate, projects: WorkProject[]): WorkCasesPr
     intro: t("intro"),
     ctaLabel: t("cta"),
     ctaHref: "/trabajo",
+    closingLabel: t("allProjects"),
     caseLabel: t("viewCase"),
     cases,
   };
