@@ -1,5 +1,5 @@
 import type { TestimonialsProps } from "@/design-system/components/organisms/Testimonials/Testimonials";
-import type { TestimonialGridProps } from "@/design-system/components/organisms/TestimonialGrid/TestimonialGrid";
+import type { TestimonialSpiralProps } from "@/design-system/components/organisms/TestimonialSpiral/TestimonialSpiral";
 
 /**
  * Lo que dicen los clientes.
@@ -35,13 +35,14 @@ export function getTestimonials(t: Translate): TestimonialsProps {
 }
 
 /**
- * Las de la home: la cabecera de linea y cuatro como maximo, dos filas de dos.
+ * Las de la home: el titular y cuatro como maximo, que la espiral repite para llenar
+ * el cilindro.
  *
  * TODO(copy): marcadores hasta que Pigmento pase resenas reales (pedidas por Karen,
  * 2026-12-07). Publicar una es sustituir su entrada en es y en.
  */
 const HOME_MAX = 4;
 
-export function getHomeTestimonials(t: Translate): TestimonialGridProps {
+export function getHomeTestimonials(t: Translate): TestimonialSpiralProps {
   return { title: t("title"), testimonials: getTestimonials(t).testimonials.slice(0, HOME_MAX) };
 }
