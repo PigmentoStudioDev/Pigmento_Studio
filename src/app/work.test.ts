@@ -49,8 +49,8 @@ describe('getWorkCases', () => {
   const withGallery = (n: number): WorkProject => ({
     ...project(n),
     gallery: [
-      { src: `/p${n}-a.jpg`, width: 100, height: 100 },
-      { src: `/p${n}-b.jpg`, width: 100, height: 100 },
+      { src: `/p${n}-a.jpg`, alt: '', width: 100, height: 100 },
+      { src: `/p${n}-b.jpg`, alt: '', width: 100, height: 100 },
     ],
   });
 
