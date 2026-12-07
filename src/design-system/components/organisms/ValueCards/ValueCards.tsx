@@ -165,7 +165,7 @@ export function ValueCards({
         {cta ? (
           <ScrollReveal by="block">
             <div className={styles.cta}>
-              <Button href={cta.href} emphasis="primary" icon="arrow">
+              <Button href={cta.href} emphasis="primary" size="lg" icon="arrow">
                 {cta.label}
               </Button>
             </div>

@@ -69,7 +69,7 @@ export function HeroStatement({
         {ctaLabel && ctaHref ? (
           <div className={styles.cta}>
             <ScrollReveal by="block">
-              <Button href={ctaHref} size="lg" icon="arrow-up-right">
+              <Button href={ctaHref} size="lg" icon="arrow">
                 {ctaLabel}
               </Button>
             </ScrollReveal>

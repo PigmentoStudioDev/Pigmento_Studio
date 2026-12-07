@@ -130,7 +130,7 @@ function NavLink({ item, onNavigate }: { item: NavLinkItem; onNavigate?: () => v
             {icon}
             <span className={styles.text}>{item.label}</span>
           </span>
-          {item.tag ? <Tag tone="progress">{item.tag}</Tag> : null}
+          {item.tag ? <Tag>{item.tag}</Tag> : null}
         </span>
       </li>
     );
@@ -160,7 +160,7 @@ function NavLink({ item, onNavigate }: { item: NavLinkItem; onNavigate?: () => v
             {item.label}
           </span>
         </span>
-        {item.tag ? <Tag tone="progress">{item.tag}</Tag> : null}
+        {item.tag ? <Tag>{item.tag}</Tag> : null}
       </Anchor>
     </li>
   );
