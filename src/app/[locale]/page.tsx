@@ -14,6 +14,7 @@ import { WorkCases } from "@/design-system/components/organisms/WorkCases/WorkCa
 import { HeroStatement } from "@/design-system/components/organisms/HeroStatement/HeroStatement";
 import { getHero } from "../hero";
 import { getFeaturedPieces, getWorkProjects } from "@/cms/projects";
+import { getService } from "@/cms/services";
 import { getManifesto } from "../manifesto";
 import { getServices } from "../services";
 import { getValues } from "../values";
@@ -79,14 +80,20 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   // Las mismas piezas que el escaparate del menu, y ahi esta la gracia: el
   // manifiesto ensena trabajo dos strips antes del portafolio sin duplicarlo.
   // Consultas independientes: en serie sumarian sus tiempos al primer byte.
-  const [pieces, projects] = await Promise.all([getFeaturedPieces(locale), getWorkProjects(locale)]);
+  const [pieces, projects, branding, web, motion, marketing] = await Promise.all([
+    getFeaturedPieces(locale),
+    getWorkProjects(locale),
+    getService("branding", locale),
+    getService("web", locale),
+    getService("motion", locale),
+    getService("marketing", locale),
+  ]);
   const tHero = await getTranslations("home.hero");
   const tValues = await getTranslations("home.values");
   const tWork = await getTranslations("home.work");
   const tServices = await getTranslations("home.services");
   const tTestimonials = await getTranslations("home.testimonials");
   const work = getWorkCases(tWork, projects);
-  const shownSlugs = projects.slice(0, work.cases.length).map((project) => project.slug);
 
   return (
     <main id="main">
@@ -138,7 +145,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         theme={{ light: "raised", dark: "raised" }}
         labelledBy={SERVICES_TITLE_ID}
       >
-        <Services {...getServices(tServices, projects, shownSlugs)} titleId={SERVICES_TITLE_ID} />
+        <Services {...getServices(tServices, { branding, web, motion, marketing })} titleId={SERVICES_TITLE_ID} />
       </Section>
 
       {/* La banda con la foto del equipo se fue a /nosotros (ronda 2 de Pigmento,

@@ -4,51 +4,43 @@ import { describe, expect, it } from "vitest";
 import { Services, type ServicesProps } from "./Services";
 
 const PROPS: ServicesProps = {
-  title: "Cuatro disciplinas que trabajan juntas.",
+  title: "Servicios",
   services: [
     {
       key: "branding",
       name: "Branding",
+      claim: "Marcas que tienen algo que decir.",
       text: "Nombre y sistema.",
       family: "pink",
-      image: { src: "/portfolio/01.png", width: 500, height: 500 },
+      deliverables: ["Estrategia de marca", "Identidad de marca"],
     },
-    { key: "motion", name: "Motion", text: "Animacion y video.", family: "periwinkle" },
+    { key: "motion", name: "Motion", text: "Animacion y video.", family: "periwinkle", deliverables: [] },
   ],
   titleId: "servicios",
 };
 
 describe("Services", () => {
-  it("el titular lleva el id que nombra la seccion", () => {
+  it("el indice se nombra con el titular de la seccion y salta a cada disciplina", () => {
     render(<Services {...PROPS} />);
 
     expect(screen.getByRole("heading", { level: 2 })).toHaveAttribute("id", "servicios");
+    const index = screen.getByRole("navigation", { name: "Servicios" });
+    expect(index.querySelectorAll("a")[1]).toHaveAttribute("href", "#servicio-motion");
   });
 
-  it("cada tarjeta se nombra solo por el servicio, sin el numero, y no navega", () => {
+  it("cada disciplina lleva su nombre y su frase en el mismo titular", () => {
     render(<Services {...PROPS} />);
 
-    expect(screen.queryByRole("link")).not.toBeInTheDocument();
-    expect(screen.getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent)).toEqual([
-      "Branding",
-      "Motion",
-    ]);
+    expect(screen.getAllByRole("heading", { level: 3 })[0]).toHaveTextContent("Branding. Marcas que tienen algo que decir.");
   });
 
-  it("las disciplinas se leen como lista ordenada", () => {
+  /** Sin oferta en el CMS no se pinta una lista vacia. */
+  it("las placas son lo que se contrata, y sin oferta no hay lista", () => {
     render(<Services {...PROPS} />);
 
-    expect(screen.getAllByRole("listitem")).toHaveLength(2);
-    expect(screen.getByRole("list").tagName).toBe("OL");
-  });
-
-  /** La portada es decorativa: el nombre de la disciplina ya esta en su h3. */
-  it("la portada de la disciplina es decorativa y sin ella la tarjeta sigue", () => {
-    const { container } = render(<Services {...PROPS} />);
-
-    const images = container.querySelectorAll("img");
-    expect(images).toHaveLength(1);
-    expect(images[0]).toHaveAttribute("alt", "");
+    expect(screen.getByText("Identidad de marca")).toBeInTheDocument();
+    const motion = document.getElementById("servicio-motion");
+    expect(motion?.querySelectorAll("ul")).toHaveLength(0);
   });
 
   it("sin servicios no se monta", () => {

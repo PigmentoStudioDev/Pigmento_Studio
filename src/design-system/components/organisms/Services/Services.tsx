@@ -1,34 +1,29 @@
 "use client";
 
-import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 import type { CycledCandyFamily } from "../../../theme/candy";
 import { useWorkCases } from "../../../motion/useWorkCases";
 import styles from "./Services.module.scss";
 
 /**
- * Las cuatro disciplinas como los "Design Principles" de zapiensdesign.com
- * (2026-12-07): tarjetas neutras en el gutter de 8, la portada de un proyecto real de
- * esa disciplina arriba, indice y nombre en una fila y el texto debajo. El color del
- * servicio queda en una muestra junto al indice: cuatro placas saturadas juntas no
- * destacaban ninguna.
+ * Las cuatro disciplinas como zapiensdesign.com/services (extract del 2026-12-07,
+ * medidas tomadas del mirror): un indice pegado a la izquierda que marca la disciplina
+ * que se esta leyendo, y por disciplina un bloque bajo un filete con el nombre y su
+ * frase en dos tonos, el texto abajo y, a la derecha, lo que se contrata en placas.
  *
- * La cabecera es la linea de Trabajo destacado, y el movimiento el mismo
- * (useWorkCases): dos secciones seguidas no pueden entrar de dos maneras.
+ * El marcador del indice es la muestra del color del servicio: el cuadrado de Zapiens
+ * con el pigmento de cada disciplina.
  */
-export interface ServiceImage {
-  src: string;
-  width: number;
-  height: number;
-}
-
 export interface ServiceItem {
   key: string;
   name: string;
+  /** La frase del servicio, la del hero de su pagina. Va detras del nombre, en gris. */
+  claim?: string;
   text: string;
   /** El color del servicio. */
   family: CycledCandyFamily;
-  /** La portada de un proyecto de esta disciplina. Sin ella la tarjeta va sin foto. */
-  image?: ServiceImage;
+  /** Lo que se contrata: las lineas de la oferta de su pagina. */
+  deliverables: string[];
 }
 
 export interface ServicesProps {
@@ -44,43 +39,88 @@ const SWATCH: Record<CycledCandyFamily, string> = {
   lime: styles.swatchLime,
 };
 
-/** Un cuarto de ventana en escritorio, la mayor parte en el carril de movil. */
-const PIECE_SIZES = "(max-width: 42rem) 80vw, 25vw";
+const anchorOf = (key: string) => `servicio-${key}`;
+
+/** El bloque cuenta como "el que se lee" cuando su filete cruza el tercio alto. */
+const READING_BAND = "-30% 0px -60% 0px";
+
+function useActiveKey(keys: string[]) {
+  const [active, setActive] = useState(keys[0]);
+  const listRef = useRef<HTMLOListElement>(null);
+
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const hit = entries.find((entry) => entry.isIntersecting);
+        const key = hit ? (hit.target as HTMLElement).dataset.serviceKey : undefined;
+        if (key) setActive(key);
+      },
+      { rootMargin: READING_BAND },
+    );
+    list.querySelectorAll<HTMLElement>("[data-service-key]").forEach((block) => observer.observe(block));
+    return () => observer.disconnect();
+  }, [keys.length]);
+
+  return { active, listRef };
+}
 
 export function Services({ title, services, titleId }: ServicesProps) {
   const rootRef = useWorkCases<HTMLDivElement>({ columnLead: false });
+  const { active, listRef } = useActiveKey(services.map((service) => service.key));
 
   if (services.length === 0) return null;
 
   return (
     <div ref={rootRef} className={styles.root}>
-      <div className={styles.sectionLine}>
-        <h2 id={titleId} className={styles.sectionTitle}>
+      <nav className={styles.index} aria-labelledby={titleId}>
+        <h2 id={titleId} className={styles.indexTitle}>
           {title}
         </h2>
-      </div>
+        <ul className={styles.indexList}>
+          {services.map((service) => (
+            <li key={service.key}>
+              <a
+                className={styles.indexLink}
+                href={`#${anchorOf(service.key)}`}
+                aria-current={active === service.key ? "true" : undefined}
+              >
+                <span className={`${styles.swatch} ${SWATCH[service.family]}`} aria-hidden="true" />
+                {service.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
-      <ol className={styles.list}>
-        {services.map((service, index) => (
-          <li key={service.key} className={styles.item} data-case-card="">
-            {service.image ? (
-              <span className={styles.frame} data-case-frame="">
-                <span className={styles.drift} data-case-drift="">
-                  <Image className={styles.image} src={service.image.src} alt="" fill sizes={PIECE_SIZES} />
-                </span>
-              </span>
-            ) : null}
-
-            <div className={styles.body} data-case-line="">
-              <div className={styles.head}>
-                <span className={styles.index}>
-                  <span className={`${styles.swatch} ${SWATCH[service.family]}`} aria-hidden="true" />
-                  [{String(index + 1).padStart(2, "0")}]
-                </span>
-                <h3 className={styles.name}>{service.name}</h3>
-              </div>
+      <ol ref={listRef} className={styles.list}>
+        {services.map((service) => (
+          <li
+            key={service.key}
+            id={anchorOf(service.key)}
+            className={styles.block}
+            data-service-key={service.key}
+            data-case-card=""
+          >
+            <div className={styles.copy} data-case-line="">
+              <h3 className={styles.heading}>
+                {service.name}.
+                {service.claim ? <span className={styles.claim}> {service.claim}</span> : null}
+              </h3>
               <p className={styles.text}>{service.text}</p>
             </div>
+
+            {service.deliverables.length > 0 ? (
+              <ul className={styles.plates}>
+                {service.deliverables.map((item) => (
+                  <li key={item} className={styles.plate}>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </li>
         ))}
       </ol>
