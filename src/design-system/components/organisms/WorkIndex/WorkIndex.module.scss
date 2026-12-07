@@ -14,6 +14,24 @@
   @include a11y.visually-hidden;
 }
 
+// Los dos filtros en una fila, a la derecha y bajo la cabecera fija. En pantalla estrecha
+// se desliza en horizontal en vez de partirse: el margen automatico del primero empuja a
+// la derecha y, al desbordar, vale cero y deja alcanzable el principio (justify-content
+// flex-end lo esconderia fuera del scroll).
+.filters {
+  display: flex;
+  align-items: center;
+  gap: spacing.$spacing-04;
+  padding-block: 15svh spacing.$spacing-05;
+  padding-inline: spacing.$spacing-05;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  > :first-child {
+    margin-inline-start: auto;
+  }
+}
+
 // Fija abajo y centrada, como la de la referencia.
 .bar {
   position: fixed;

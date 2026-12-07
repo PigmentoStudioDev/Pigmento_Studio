@@ -84,21 +84,26 @@ export function WorkIndex({ items, filters, sectors, title, titleId, labels }: W
       <h1 id={titleId} className={styles.hiddenTitle}>
         {title}
       </h1>
-      <WorkFilter
-        options={options}
-        value={filter}
-        onChange={setFilter}
-        count={visible.length}
-        labels={{ group: labels.filterLabel, results: labels.filterResults }}
-      />
-      <WorkFilter
-        options={sectorOptions}
-        value={sector}
-        onChange={setSector}
-        count={visible.length}
-        readout={false}
-        labels={{ group: labels.filterSectorLabel, results: labels.filterResults }}
-      />
+      {/* Una sola fila y sin contador arriba (ronda 3 de Pigmento, 2026-12-07): el primer
+          proyecto tiene que entrar en el primer pantallazo. La cifra sigue en la barra fija. */}
+      <div className={styles.filters}>
+        <WorkFilter
+          options={options}
+          value={filter}
+          onChange={setFilter}
+          count={visible.length}
+          readout={false}
+          labels={{ group: labels.filterLabel, results: labels.filterResults }}
+        />
+        <WorkFilter
+          options={sectorOptions}
+          value={sector}
+          onChange={setSector}
+          count={visible.length}
+          readout={false}
+          labels={{ group: labels.filterSectorLabel, results: labels.filterResults }}
+        />
+      </div>
       {/* La clave remonta la vista al filtrar: el gesto de entrada de las filas se rearma. */}
       {view === "grid" ? (
         <ProjectGrid

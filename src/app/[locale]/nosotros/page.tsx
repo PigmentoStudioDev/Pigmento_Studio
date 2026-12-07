@@ -10,7 +10,6 @@ import { AboutNumbers } from "@/design-system/components/organisms/AboutNumbers/
 import { ImageBand } from "@/design-system/components/organisms/ImageBand/ImageBand";
 import { Faq } from "@/design-system/components/organisms/Faq/Faq";
 import { FinalCta } from "@/design-system/components/organisms/FinalCta/FinalCta";
-import { Process } from "@/design-system/components/organisms/Process/Process";
 import { ServicesList } from "@/design-system/components/organisms/ServicesList/ServicesList";
 import { Team } from "@/design-system/components/organisms/Team/Team";
 import { Testimonials } from "@/design-system/components/organisms/Testimonials/Testimonials";
@@ -22,13 +21,11 @@ import { BAND_IMAGE_FILENAME } from "@/app/band";
 import { getSiteImage } from "@/cms/media";
 import { getFaq } from "@/app/faq";
 import { getFigures } from "@/app/figures";
-import { getProcess } from "@/app/process";
 import { alternatesFor } from "@/app/seo";
 import { getTeam } from "@/app/team";
 import { getTestimonials } from "@/app/testimonials";
 
 const INTRO_TITLE_ID = "nosotros-titulo";
-const PROCESS_TITLE_ID = "proceso";
 const SERVICES_ID = "servicios";
 const NUMBERS_ID = "numeros";
 const TEAM_TITLE_ID = "equipo";
@@ -37,12 +34,13 @@ const CTA_TITLE_ID = "contacto";
 
 /**
  * Nosotros. Parte de la estructura de la pagina About de la referencia (byhuman.mx/about)
- * y la completa con lo que Pigmento ya tiene escrito: el proceso, la comparacion con una
- * agencia o un freelance, los testimonios y las preguntas frecuentes.
+ * y la completa con lo que Pigmento ya tiene escrito: los testimonios y las preguntas
+ * frecuentes.
  *
  * Orden (ronda 2 de Pigmento, 2026-11-23): apertura, foto del equipo, numeros,
- * proceso, servicios, equipo, testimonios, preguntas y contacto. La comparacion con
- * agencia y freelance salio: el cliente no la incluyo en el orden nuevo.
+ * servicios, equipo, testimonios, preguntas y contacto. La comparacion con agencia y
+ * freelance salio: el cliente no la incluyo en el orden nuevo. El proceso salio en la
+ * ronda 3 (2026-12-07): el cliente lo ve repetido; sigue en la home.
  *
  * Sigue fuera de la referencia, a proposito: Press (no hay blog) y Clients (sin logos en el
  * CMS, y su titular gigante no es de esta pagina).
@@ -66,13 +64,12 @@ export default async function Nosotros({ params }: PageProps<"/[locale]/nosotros
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
 
-  const [t, tServices, tFigures, tTeam, tProcess, tTestimonials, tFaq, tCta, members, bandImage] =
+  const [t, tServices, tFigures, tTeam, tTestimonials, tFaq, tCta, members, bandImage] =
     await Promise.all([
       getTranslations("about"),
       getTranslations("home.services"),
       getTranslations("home.figures"),
       getTranslations("home.team"),
-      getTranslations("home.process"),
       getTranslations("home.testimonials"),
       getTranslations("home.faq"),
       getTranslations("home.cta"),
@@ -105,10 +102,6 @@ export default async function Nosotros({ params }: PageProps<"/[locale]/nosotros
         <AboutSection label={t("sections.numbers")} labelId={NUMBERS_ID}>
           <AboutNumbers figures={getFigures(tFigures).figures} />
         </AboutSection>
-      </Section>
-
-      <Section width="strip" spacing="loose" labelledBy={PROCESS_TITLE_ID}>
-        <Process {...getProcess(tProcess)} titleId={PROCESS_TITLE_ID} quietHeader />
       </Section>
 
       <Section width="strip" spacing="none">
