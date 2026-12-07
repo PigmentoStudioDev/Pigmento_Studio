@@ -99,6 +99,17 @@ $cta-shift: spacing.$spacing-09;
     outline: 2px solid theme.$focus;
     outline-offset: -2px;
   }
+
+  // El vinetado es de la tarjeta y no de la caja del nombre: medido desde media tarjeta,
+  // el nombre se apoya siempre en la parte densa, ocupe lo que ocupe.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background-image: linear-gradient(transparent brand.$project-card-scrim-start, brand.$project-card-scrim);
+    pointer-events: none;
+  }
 }
 
 // Mas alta que el marco: el parallax la baja de -20% a 0 mientras el marco cruza la pantalla.
@@ -124,7 +135,7 @@ $cta-shift: spacing.$spacing-09;
   gap: spacing.$spacing-05;
   padding-block: spacing.$spacing-07;
   padding-inline: spacing.$spacing-07;
-  background-image: linear-gradient(transparent 40%, brand.$image-band-scrim);
+  z-index: 2;
   text-align: center;
   translate: 0 $cta-shift;
   transition: translate brand.$duration-base brand.$ease-default;
@@ -158,9 +169,14 @@ $cta-shift: spacing.$spacing-09;
 }
 
 // Con el cursor propio a la vista, "Ver caso" lo dice el cursor: dos pildoras iguales a
-// la vez sobran.
+// la vez sobran. Sin la pildora el nombre se queda quieto al pie: subir para dejar sitio
+// a algo que no esta lo dejaba descolgado y saltando al pasar el raton.
 :global(:root[data-custom-cursor]) .cta {
   display: none;
+}
+
+:global(:root[data-custom-cursor]) .caption {
+  translate: none;
 }
 
 // Sin cursor que pase por encima, la pildora va siempre visible y en flujo.

@@ -329,6 +329,12 @@ $image-band-scrim: color.change(colors.$black, $alpha: 0.66);
 /// toque llevar la imagen.
 $image-band-scrim-stop: 58%;
 
+/// El vinetado de las tarjetas del indice de trabajo: mas alto y mas denso que el de la
+/// banda, porque el nombre va mas grande y sobre fotos que no se eligieron para llevar
+/// texto. Arranca a media tarjeta y llega entero al pie.
+$project-card-scrim: color.change(colors.$black, $alpha: 0.82);
+$project-card-scrim-start: 45%;
+
 /// El panel de contacto, de zapiensdesign.com: una tarjeta fija a la derecha con 8 de
 /// aire a cada canto, sobre el velo del menu abierto. El ancho crece en proporcion
 /// inversa a la pantalla: en movil es toda, y en escritorio deja ver la pagina.
