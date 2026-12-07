@@ -43,11 +43,13 @@ $card-block-size-compact: 25rem;
 
 .people {
   display: flex;
+  justify-content: center;
   margin-block-end: spacing.$spacing-06;
 }
 
 .cta {
   display: flex;
+  justify-content: center;
   margin-block-start: spacing.$spacing-07;
 }
 

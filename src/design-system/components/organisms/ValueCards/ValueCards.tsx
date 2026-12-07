@@ -160,7 +160,7 @@ export function ValueCards({
           titleHighlight={titleHighlight}
           intro={intro}
           titleId={titleId}
-          highlightFamily={highlightFamily}
+          align="center" highlightFamily={highlightFamily}
         />
         {cta ? (
           <ScrollReveal by="block">
