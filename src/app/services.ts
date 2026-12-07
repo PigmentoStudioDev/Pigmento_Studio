@@ -17,7 +17,10 @@ export type ServiceContents = Partial<Record<ServiceKey, ServicePageContent | nu
 
 export function getServices(t: Translate, contents: ServiceContents = {}): ServicesProps {
   return {
+    label: t("label"),
     title: t("title"),
+    titleHighlight: t("titleHighlight"),
+    intro: t("intro"),
     services: SERVICES.map((key) => {
       const page = contents[key];
       return {

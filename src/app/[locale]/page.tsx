@@ -145,7 +145,11 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         theme={{ light: "raised", dark: "raised" }}
         labelledBy={SERVICES_TITLE_ID}
       >
-        <Services {...getServices(tServices, { branding, web, motion, marketing })} titleId={SERVICES_TITLE_ID} />
+        <Services
+          {...getServices(tServices, { branding, web, motion, marketing })}
+          titleId={SERVICES_TITLE_ID}
+          highlightFamily="lime"
+        />
       </Section>
 
       {/* La banda con la foto del equipo se fue a /nosotros (ronda 2 de Pigmento,

@@ -140,6 +140,7 @@
     "services": {
       "label": "Servicios",
       "title": "Cuatro disciplinas que trabajan juntas.",
+      "titleHighlight": "juntas",
       "items": {
         "branding": {
           "name": "Branding",

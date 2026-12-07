@@ -1,18 +1,22 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import type { CycledCandyFamily } from "../../../theme/candy";
 import { useWorkCases } from "../../../motion/useWorkCases";
+import { Heading } from "../../atoms/Heading/Heading";
+import { SectionChip } from "../../atoms/SectionChip/SectionChip";
+import { Subheading } from "../../atoms/Subheading/Subheading";
+import { ScrollHighlight } from "../../layout/ScrollHighlight/ScrollHighlight";
+import { ScrollReveal } from "../../layout/ScrollReveal/ScrollReveal";
 import styles from "./Services.module.scss";
 
 /**
  * Las cuatro disciplinas como zapiensdesign.com/services (extract del 2026-12-07,
- * medidas tomadas del mirror): un indice pegado a la izquierda que marca la disciplina
- * que se esta leyendo, y por disciplina un bloque bajo un filete con el nombre y su
- * frase en dos tonos, el texto abajo y, a la derecha, lo que se contrata en placas.
+ * medidas tomadas del mirror): por disciplina un bloque bajo un filete con el nombre y
+ * su frase en dos tonos, el texto abajo y, a la derecha, lo que se contrata en placas.
  *
- * El marcador del indice es la muestra del color del servicio: el cuadrado de Zapiens
- * con el pigmento de cada disciplina.
+ * La columna fija de Zapiens se quito (decision de Karen, 2026-12-07): la seccion abre
+ * con la cabecera del hero —chip, titular con resalte y entradilla, al centro— para
+ * que las dos piezas grandes de la home hablen igual.
  */
 export interface ServiceItem {
   key: string;
@@ -27,83 +31,53 @@ export interface ServiceItem {
 }
 
 export interface ServicesProps {
+  label?: string;
   title: string;
+  /** El trozo del titular que se resalta con el scroll, como en el hero. */
+  titleHighlight?: string;
+  highlightFamily?: CycledCandyFamily;
+  intro?: string;
   services: ServiceItem[];
   titleId?: string;
 }
 
-const SWATCH: Record<CycledCandyFamily, string> = {
-  periwinkle: styles.swatchPeriwinkle,
-  tangerine: styles.swatchTangerine,
-  pink: styles.swatchPink,
-  lime: styles.swatchLime,
-};
 
-const anchorOf = (key: string) => `servicio-${key}`;
-
-/** El bloque cuenta como "el que se lee" cuando su filete cruza el tercio alto. */
-const READING_BAND = "-30% 0px -60% 0px";
-
-function useActiveKey(keys: string[]) {
-  const [active, setActive] = useState(keys[0]);
-  const listRef = useRef<HTMLOListElement>(null);
-
-  useEffect(() => {
-    const list = listRef.current;
-    if (!list || typeof IntersectionObserver === "undefined") return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const hit = entries.find((entry) => entry.isIntersecting);
-        const key = hit ? (hit.target as HTMLElement).dataset.serviceKey : undefined;
-        if (key) setActive(key);
-      },
-      { rootMargin: READING_BAND },
-    );
-    list.querySelectorAll<HTMLElement>("[data-service-key]").forEach((block) => observer.observe(block));
-    return () => observer.disconnect();
-  }, [keys.length]);
-
-  return { active, listRef };
-}
-
-export function Services({ title, services, titleId }: ServicesProps) {
+export function Services({ label, title, titleHighlight, highlightFamily, intro, services, titleId }: ServicesProps) {
   const rootRef = useWorkCases<HTMLDivElement>({ columnLead: false });
-  const { active, listRef } = useActiveKey(services.map((service) => service.key));
 
   if (services.length === 0) return null;
 
   return (
     <div ref={rootRef} className={styles.root}>
-      <nav className={styles.index} aria-labelledby={titleId}>
-        <h2 id={titleId} className={styles.indexTitle}>
-          {title}
-        </h2>
-        <ul className={styles.indexList}>
-          {services.map((service) => (
-            <li key={service.key}>
-              <a
-                className={styles.indexLink}
-                href={`#${anchorOf(service.key)}`}
-                aria-current={active === service.key ? "true" : undefined}
-              >
-                <span className={`${styles.swatch} ${SWATCH[service.family]}`} aria-hidden="true" />
-                {service.name}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <header className={styles.header}>
+        {label ? (
+          <ScrollReveal by="block">
+            <SectionChip>{label}</SectionChip>
+          </ScrollReveal>
+        ) : null}
 
-      <ol ref={listRef} className={styles.list}>
+        <div className={styles.title}>
+          <ScrollHighlight>
+            <ScrollReveal by="lines">
+              <Heading level={2} size="heading" id={titleId} highlight={titleHighlight} highlightFamily={highlightFamily}>
+                {title}
+              </Heading>
+            </ScrollReveal>
+          </ScrollHighlight>
+        </div>
+
+        {intro ? (
+          <div className={styles.intro}>
+            <ScrollReveal by="lines">
+              <Subheading size="lead">{intro}</Subheading>
+            </ScrollReveal>
+          </div>
+        ) : null}
+      </header>
+
+      <ol className={styles.list}>
         {services.map((service) => (
-          <li
-            key={service.key}
-            id={anchorOf(service.key)}
-            className={styles.block}
-            data-service-key={service.key}
-            data-case-card=""
-          >
+          <li key={service.key} className={styles.block} data-case-card="">
             <div className={styles.copy} data-case-line="">
               <h3 className={styles.heading}>
                 {service.name}.

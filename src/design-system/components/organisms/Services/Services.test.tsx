@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { Services, type ServicesProps } from "./Services";
 
 const PROPS: ServicesProps = {
-  title: "Servicios",
+  title: "Cuatro disciplinas que trabajan juntas.",
   services: [
     {
       key: "branding",
@@ -20,12 +20,11 @@ const PROPS: ServicesProps = {
 };
 
 describe("Services", () => {
-  it("el indice se nombra con el titular de la seccion y salta a cada disciplina", () => {
-    render(<Services {...PROPS} />);
+  it("abre con la cabecera del hero: titular h2 con el id de la seccion y su entradilla", () => {
+    render(<Services {...PROPS} label="Servicios" intro="Una marca no vive en una sola pieza." />);
 
     expect(screen.getByRole("heading", { level: 2 })).toHaveAttribute("id", "servicios");
-    const index = screen.getByRole("navigation", { name: "Servicios" });
-    expect(index.querySelectorAll("a")[1]).toHaveAttribute("href", "#servicio-motion");
+    expect(screen.getByText("Una marca no vive en una sola pieza.")).toBeInTheDocument();
   });
 
   it("cada disciplina lleva su nombre y su frase en el mismo titular", () => {
@@ -39,7 +38,7 @@ describe("Services", () => {
     render(<Services {...PROPS} />);
 
     expect(screen.getByText("Identidad de marca")).toBeInTheDocument();
-    const motion = document.getElementById("servicio-motion");
+    const motion = screen.getAllByRole("heading", { level: 3 })[1].closest("li");
     expect(motion?.querySelectorAll("ul")).toHaveLength(0);
   });
 
