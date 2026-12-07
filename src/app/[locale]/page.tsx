@@ -7,7 +7,7 @@ import { Section } from "@/design-system/components/layout/Section/Section";
 import { Manifesto } from "@/design-system/components/organisms/Manifesto/Manifesto";
 import { Services } from "@/design-system/components/organisms/Services/Services";
 import { ValueStack } from "@/design-system/components/organisms/ValueStack/ValueStack";
-import { TestimonialGrid } from "@/design-system/components/organisms/TestimonialGrid/TestimonialGrid";
+import { TestimonialSpiral } from "@/design-system/components/organisms/TestimonialSpiral/TestimonialSpiral";
 import { getHomeTestimonials } from "../testimonials";
 import { Marquee } from "@/design-system/components/molecules/Marquee/Marquee";
 import { WorkCases } from "@/design-system/components/organisms/WorkCases/WorkCases";
@@ -164,8 +164,8 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
 
       {/* Lo que dice el estudio, quien lo confirma y, en la tira, para quien se hizo.
           Con marcadores hasta que lleguen las resenas reales (Karen, 2026-12-07). */}
-      <Section width="measure" spacing="loose" labelledBy={TESTIMONIALS_TITLE_ID}>
-        <TestimonialGrid {...getHomeTestimonials(tTestimonials)} titleId={TESTIMONIALS_TITLE_ID} />
+      <Section width="wide" spacing="loose" labelledBy={TESTIMONIALS_TITLE_ID}>
+        <TestimonialSpiral {...getHomeTestimonials(tTestimonials)} titleId={TESTIMONIALS_TITLE_ID} />
       </Section>
 
       {/* La tira de logos, ahora con los clientes reales (ronda 2 de Pigmento,

@@ -332,6 +332,11 @@ $radius-stack-card: $radius-06;
 /// Lo minimo que mide una tarjeta de servicio antes de bajar de fila (por debajo de
 /// lg): con menos, el indice y el nombre ya no caben en una linea.
 $service-card-min: 16rem;
+/// La espiral de resenas de thelonelypixel.co.uk (2026-12-07): tarjeta de 18 de ancho
+/// en proporcion 4/5 y una perspectiva de 75, sus mismas cifras en em pasadas a rem
+/// para que el texto siga la escala de tipo y no el ancho de la ventana.
+$spiral-card-width: 18rem;
+$spiral-perspective: 75rem;
 /// El cuadrado de las pildoras de thelonelypixel: 5px, en la tinta.
 $pill-dot-size: 0.3125rem;
 /// Lo que crece la portada con el puntero encima: el gesto de "Next project" de obscura.
