@@ -33,6 +33,8 @@
   justify-content: space-between;
   gap: spacing.$spacing-05;
   margin-block-end: spacing.$spacing-07;
+  padding-block-end: spacing.$spacing-05;
+  border-block-end: 1px solid theme.$border-subtle;
 }
 
 // Dos columnas parejas con el gutter de 8 de la pagina y aire de bloque entre filas.
@@ -91,6 +93,8 @@
   align-items: baseline;
   gap: spacing.$spacing-04;
   margin-block-start: spacing.$spacing-05;
+  padding-block-start: spacing.$spacing-04;
+  border-block-start: 1px solid theme.$border-subtle;
 }
 
 .client,

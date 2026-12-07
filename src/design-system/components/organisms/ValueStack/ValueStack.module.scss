@@ -84,16 +84,15 @@
 
 // La tarjeta de thelonelypixel.co.uk/pricing: se pega arriba y la siguiente sube por
 // encima. Solo sticky, sin escala ni fundido: el gesto es tapar, no alejar. Dentro,
-// la rejilla de doce del bloque de zapiensdesign.com/services.
+// la rejilla con filetes del pie y de las resenas: carril con el numero, nombre y
+// texto en columnas separadas por una linea.
 .card {
   position: sticky;
   inset-block-start: brand.$stack-card-top;
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: spacing.$spacing-03;
-  row-gap: spacing.$spacing-05;
+  grid-template-columns: auto minmax(0, 5fr) minmax(0, 7fr);
   margin-block-end: spacing.$spacing-08;
-  padding: spacing.$spacing-07;
+  overflow: clip;
   border: 1px solid theme.$border-subtle;
   border-radius: brand.$radius-stack-card;
   background-color: theme.$layer-01;
@@ -104,27 +103,30 @@
   }
 
   @include breakpoint.breakpoint-down('md') {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 1fr);
   }
 
   @include breakpoint.breakpoint('lg') {
     inset-block-start: brand.$stack-card-top-lg;
-    padding: spacing.$spacing-10;
   }
+}
+
+// El carril de las resenas: el numero arriba, separado por su filete.
+.rail {
+  grid-row: 1 / span 2;
+  padding: spacing.$spacing-05 spacing.$spacing-04;
+  border-inline-end: 1px solid theme.$border-subtle;
 }
 
 .head {
-  grid-column: 1 / 6;
-  display: flex;
-  flex-direction: column;
-  gap: spacing.$spacing-05;
+  padding: spacing.$spacing-07;
 
-  @include breakpoint.breakpoint-down('md') {
-    grid-column: 1 / -1;
+  @include breakpoint.breakpoint('lg') {
+    padding: spacing.$spacing-09 spacing.$spacing-07;
   }
 }
 
-// Cifras de ancho fijo: con las proporcionales "[01]" cambia de ancho entre tarjetas.
+// Cifras de ancho fijo: con las proporcionales "01" cambia de ancho entre tarjetas.
 .index {
   @include brandtype.style('label');
 
@@ -142,12 +144,18 @@
 .text {
   @include brandtype.style('body');
 
-  grid-column: 8 / -1;
   margin: 0;
+  padding: spacing.$spacing-07;
+  border-inline-start: 1px solid theme.$border-subtle;
   color: theme.$text-secondary;
 
   @include breakpoint.breakpoint-down('md') {
-    grid-column: 1 / -1;
+    border-inline-start: 0;
+    border-block-start: 1px solid theme.$border-subtle;
+  }
+
+  @include breakpoint.breakpoint('lg') {
+    padding: spacing.$spacing-09 spacing.$spacing-07;
   }
 }
 
