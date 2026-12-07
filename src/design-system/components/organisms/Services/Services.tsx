@@ -10,11 +10,11 @@ import { ScrollReveal } from "../../layout/ScrollReveal/ScrollReveal";
 import styles from "./Services.module.scss";
 
 /**
- * Las cuatro disciplinas como las tarjetas apiladas de thelonelypixel.co.uk/pricing
- * (extract del 2026-12-07, reglas tomadas del mirror): cada tarjeta se pega arriba y
- * la siguiente sube encima, solo con `position: sticky`. A la izquierda la marca de
- * la disciplina, su nombre y su frase en su color, con el numero fantasma de fondo; a
- * la derecha el texto y lo que se contrata, en las pildoras de ese mismo sitio.
+ * Las cuatro disciplinas en las tarjetas apiladas de thelonelypixel.co.uk/pricing
+ * (extract del 2026-12-07, reglas del mirror): cada tarjeta se pega arriba y la
+ * siguiente sube encima, solo con `position: sticky`. Dentro, el bloque de
+ * zapiensdesign.com/services: nombre y frase en dos tonos, el texto abajo y, a la
+ * derecha, lo que se contrata en placas.
  *
  * La columna fija de Zapiens se quito (decision de Karen, 2026-12-07): la seccion abre
  * con la cabecera del hero —chip, titular con resalte y entradilla, al centro— para
@@ -43,13 +43,6 @@ export interface ServicesProps {
   titleId?: string;
 }
 
-
-const FAMILY: Record<CycledCandyFamily, string> = {
-  periwinkle: styles.familyPeriwinkle,
-  tangerine: styles.familyTangerine,
-  pink: styles.familyPink,
-  lime: styles.familyLime,
-};
 
 export function Services({ label, title, titleHighlight, highlightFamily, intro, services, titleId }: ServicesProps) {
   const rootRef = useWorkCases<HTMLDivElement>({ columnLead: false });
@@ -85,30 +78,25 @@ export function Services({ label, title, titleHighlight, highlightFamily, intro,
       </header>
 
       <ol className={styles.list}>
-        {services.map((service, index) => (
-          <li key={service.key} className={`${styles.card} ${FAMILY[service.family]}`} data-case-card="">
-            <div className={styles.lead}>
-              <span className={styles.mark} aria-hidden="true" />
-              <h3 className={styles.name}>{service.name}</h3>
-              {service.claim ? <p className={styles.claim}>{service.claim}</p> : null}
-              <span className={styles.ghost} aria-hidden="true">
-                {String(index + 1).padStart(2, "0")}
-              </span>
+        {services.map((service) => (
+          <li key={service.key} className={styles.card} data-case-card="">
+            <div className={styles.copy} data-case-line="">
+              <h3 className={styles.heading}>
+                {service.name}.
+                {service.claim ? <span className={styles.claim}> {service.claim}</span> : null}
+              </h3>
+              <p className={styles.text}>{service.text}</p>
             </div>
 
-            <div className={styles.body} data-case-line="">
-              <p className={styles.text}>{service.text}</p>
-              {service.deliverables.length > 0 ? (
-                <ul className={styles.pills}>
-                  {service.deliverables.map((item) => (
-                    <li key={item} className={styles.pill}>
-                      <span className={styles.pillDot} aria-hidden="true" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-            </div>
+            {service.deliverables.length > 0 ? (
+              <ul className={styles.plates}>
+                {service.deliverables.map((item) => (
+                  <li key={item} className={styles.plate}>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </li>
         ))}
       </ol>

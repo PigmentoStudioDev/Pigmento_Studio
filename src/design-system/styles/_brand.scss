@@ -325,16 +325,10 @@ $work-case-drift-block: 135%;
 /// A lo que encoge el texto que sale de un enlace y de donde crece su copia (obscura).
 $work-case-slide-scale: 0.8;
 /// Las tarjetas apiladas de thelonelypixel.co.uk/pricing (2026-12-07): se pegan a
-/// 100px de arriba y a 200 desde lg (sus valores, que su rem es de 10px); radio 12;
-/// el numero fantasma de fondo al 4% de la tinta, asomando por abajo.
+/// 100px de arriba y a 200 desde lg (sus valores, que su rem es de 10px); radio 12.
 $stack-card-top: 6.25rem;
 $stack-card-top-lg: 12.5rem;
 $radius-stack-card: $radius-06;
-$stack-ghost-drop: -5rem;
-$stack-ghost-ink: 4%;
-/// El recuadro de la izquierda de cada tarjeta: 80, y 120 desde md.
-$stack-mark-size: 5rem;
-$stack-mark-size-md: 7.5rem;
 /// El cuadrado de las pildoras de thelonelypixel: 5px, en la tinta.
 $pill-dot-size: 0.3125rem;
 /// Lo que crece la portada con el puntero encima: el gesto de "Next project" de obscura.

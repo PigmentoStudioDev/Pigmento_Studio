@@ -4,7 +4,6 @@
 @use '../../../styles/carbon-config';
 
 @use '../../../styles/brand' as brand;
-@use '../../../styles/candy';
 @use '../../../styles/type' as brandtype;
 @use '@carbon/react/scss/breakpoint';
 @use '@carbon/react/scss/spacing';
@@ -58,14 +57,18 @@
 }
 
 // La tarjeta de thelonelypixel: se pega arriba y la siguiente sube por encima. Solo
-// sticky, sin escala ni fundido: el gesto es tapar, no alejar.
+// sticky, sin escala ni fundido: el gesto es tapar, no alejar. Dentro, la rejilla de
+// doce del bloque de Zapiens.
 .card {
   position: sticky;
   inset-block-start: brand.$stack-card-top;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: spacing.$spacing-03;
+  row-gap: spacing.$spacing-07;
   overflow: hidden;
   margin-block-end: spacing.$spacing-08;
+  padding: spacing.$spacing-07;
   border: 1px solid theme.$border-subtle;
   border-radius: brand.$radius-stack-card;
   background-color: theme.$layer-01;
@@ -75,153 +78,68 @@
     margin-block-end: 0;
   }
 
-  @include breakpoint.breakpoint('md') {
-    flex-direction: row;
+  @include breakpoint.breakpoint-down('md') {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   @include breakpoint.breakpoint('lg') {
     inset-block-start: brand.$stack-card-top-lg;
-  }
-}
-
-.lead,
-.body {
-  padding: spacing.$spacing-07 spacing.$spacing-07 0;
-
-  @include breakpoint.breakpoint('md') {
-    flex: 1 1 0;
-    padding: spacing.$spacing-07;
-  }
-
-  @include breakpoint.breakpoint('lg') {
     padding: spacing.$spacing-10;
   }
 }
 
-.body {
-  position: relative;
-  z-index: 1;
+.copy {
+  grid-column: 1 / 6;
   display: flex;
   flex-direction: column;
-  gap: spacing.$spacing-07;
-  padding-block-end: spacing.$spacing-07;
-}
+  gap: spacing.$spacing-12;
 
-.lead {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-}
-
-// Su recuadro de icono, con el pigmento de la disciplina en vez de un dibujo.
-.mark {
-  inline-size: brand.$stack-mark-size;
-  block-size: brand.$stack-mark-size;
-  margin-block-end: spacing.$spacing-07;
-
-  @include breakpoint.breakpoint('md') {
-    inline-size: brand.$stack-mark-size-md;
-    block-size: brand.$stack-mark-size-md;
-    margin-block-end: spacing.$spacing-09;
+  @include breakpoint.breakpoint-down('md') {
+    grid-column: 1 / -1;
+    gap: spacing.$spacing-07;
   }
 }
 
-.name {
-  @include brandtype.style('heading');
+// Nombre y frase en un solo titular, en dos tonos: lo que es y lo que promete.
+.heading {
+  @include brandtype.style('subtitle');
 
-  margin: 0 0 spacing.$spacing-05;
+  margin: 0;
   font-weight: inherit;
 }
 
-// El precio de su tarjeta: aqui la frase del servicio, en la tinta de su color.
 .claim {
-  @include brandtype.style('lead');
-
-  margin: 0;
-  text-wrap: balance;
-
-  @include breakpoint.breakpoint('lg') {
-    margin-block-end: spacing.$spacing-12;
-  }
-}
-
-// El numero fantasma de su fondo. El cuerpo es el 'display' de la escala y no sus
-// 200px sueltos: a 1190 de ventana da 119.
-.ghost {
-  @include brandtype.style('display');
-
-  position: absolute;
-  inset-block-end: brand.$stack-ghost-drop;
-  color: color-mix(in srgb, #{theme.$text-primary} #{brand.$stack-ghost-ink}, transparent);
-  pointer-events: none;
-}
-
-.familyPink .mark {
-  @include candy.surface('pink');
-}
-
-.familyPink .claim {
-  @include candy.ink('pink');
-}
-
-.familyLime .mark {
-  @include candy.surface('lime');
-}
-
-.familyLime .claim {
-  @include candy.ink('lime');
-}
-
-.familyPeriwinkle .mark {
-  @include candy.surface('periwinkle');
-}
-
-.familyPeriwinkle .claim {
-  @include candy.ink('periwinkle');
-}
-
-.familyTangerine .mark {
-  @include candy.surface('tangerine');
-}
-
-.familyTangerine .claim {
-  @include candy.ink('tangerine');
+  color: theme.$text-secondary;
 }
 
 .text {
-  @include brandtype.style('lead');
+  @include brandtype.style('body');
 
   margin: 0;
   color: theme.$text-secondary;
 }
 
-.pills {
+// Las placas de Zapiens, una debajo de otra con 8 entre ellas. Alla son blancas sobre
+// gris; aqui la tarjeta ya es la capa blanca y van una capa por encima.
+.plates {
+  grid-column: 8 / -1;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: spacing.$spacing-03;
   margin: 0;
   padding: 0;
   list-style: none;
+
+  @include breakpoint.breakpoint-down('md') {
+    grid-column: 1 / -1;
+  }
 }
 
-// La pildora del hero de thelonelypixel: filete fino, fondo de pagina, radio de
-// pildora y un cuadrado de 5px en la tinta.
-.pill {
+.plate {
   @include brandtype.style('label');
 
-  display: inline-flex;
-  align-items: center;
-  gap: spacing.$spacing-03;
-  padding: spacing.$spacing-02 spacing.$spacing-04 spacing.$spacing-02 spacing.$spacing-03;
-  border: 1px solid theme.$border-subtle;
-  border-radius: brand.$radius-chip;
-  background-color: theme.$background;
+  padding: spacing.$spacing-04 spacing.$spacing-05;
+  border-radius: brand.$radius-piece;
+  background-color: theme.$layer-02;
   color: theme.$text-primary;
-}
-
-.pillDot {
-  flex: none;
-  inline-size: brand.$pill-dot-size;
-  block-size: brand.$pill-dot-size;
-  background-color: theme.$text-primary;
 }
