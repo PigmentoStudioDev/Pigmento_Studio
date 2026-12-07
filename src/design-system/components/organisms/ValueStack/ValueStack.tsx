@@ -68,7 +68,7 @@ export function ValueStack({ label, title, titleHighlight, highlightFamily, intr
         ) : null}
 
         <ScrollReveal by="block">
-          <Button href={cta.href} emphasis="secondary" icon="arrow-right">
+          <Button href={cta.href} icon="arrow-right">
             {cta.label}
           </Button>
         </ScrollReveal>
