@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
-import { useScrollReveal } from "../../../motion/useScrollReveal";
+import { cursorAttributes } from "../../../motion/cursor";
+import { useWorkCases } from "../../../motion/useWorkCases";
 import type { WorkGridRow } from "./workGrid";
 import styles from "./ProjectGrid.module.scss";
 
@@ -10,8 +11,9 @@ import styles from "./ProjectGrid.module.scss";
  * El indice de trabajo: filas de tres columnas con el nombre del proyecto dentro de la
  * imagen y una pildora que sube al pasar el cursor. Cada pieza es UN enlace a su caso.
  *
- * El ritmo de las filas lo decide `buildWorkGridRows`; aqui solo se pinta. Cada fila
- * entra por scroll como bloque, escalonada, con el gesto comun del sitio.
+ * El ritmo de las filas lo decide `buildWorkGridRows`; aqui solo se pinta. Las piezas
+ * entran y se mueven como las de Trabajo destacado en la home —cortina, foto que se
+ * asienta y parallax— y el cursor dice "Ver caso" encima, como alli.
  */
 export interface ProjectGridItem {
   slug: string;
@@ -33,7 +35,8 @@ const WIDE_SIZES = "(max-width: 809px) 100vw, 67vw";
 const HERO_SIZES = "100vw";
 
 export function ProjectGrid({ rows, labels }: ProjectGridProps) {
-  const rootRef = useScrollReveal<HTMLDivElement>({ by: "block" });
+  // Sin desfase de columna: en filas de tres con piezas anchas no hay "columna derecha".
+  const rootRef = useWorkCases<HTMLDivElement>({ columnLead: false });
 
   return (
     <div className={styles.root}>
@@ -51,9 +54,17 @@ export function ProjectGrid({ rows, labels }: ProjectGridProps) {
               const sizes = row.kind === "hero" ? HERO_SIZES : wide ? WIDE_SIZES : SIZES;
 
               return (
-                <li key={item.slug} className={styles.item} data-wide={wide || undefined}>
-                  <Link href={`/trabajo/${item.slug}`} className={styles.link} draggable={false}>
-                    <Image
+                <li key={item.slug} className={styles.item} data-wide={wide || undefined} data-case-card="">
+                  <Link
+                    href={`/trabajo/${item.slug}`}
+                    className={styles.link}
+                    draggable={false}
+                    data-case-frame=""
+                    {...cursorAttributes("scramble", labels.viewCase)}
+                  >
+                    {/* El parallax mueve esta capa y la entrada escala la foto: dos nodos. */}
+                    <span className={styles.drift} data-case-drift="">
+                      <Image
                       className={styles.image}
                       src={item.image.src}
                       // El nombre ya da nombre al enlace: con el alt del CMS el lector
@@ -62,7 +73,8 @@ export function ProjectGrid({ rows, labels }: ProjectGridProps) {
                       fill
                       sizes={sizes}
                       preload={rowIndex < 2}
-                    />
+                      />
+                    </span>
                     <span className={styles.caption}>
                       <span className={styles.name}>{item.title}</span>
                       <span className={styles.cta} aria-hidden="true">

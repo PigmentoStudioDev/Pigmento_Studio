@@ -101,6 +101,13 @@ $cta-shift: spacing.$spacing-09;
   }
 }
 
+// Mas alta que el marco: el parallax la baja de -20% a 0 mientras el marco cruza la pantalla.
+.drift {
+  position: absolute;
+  inset: 0 0 auto;
+  block-size: brand.$work-case-drift-block;
+}
+
 .image {
   object-fit: cover;
 }
@@ -148,6 +155,12 @@ $cta-shift: spacing.$spacing-09;
 .link:hover .cta,
 .link:focus-visible .cta {
   opacity: 1;
+}
+
+// Con el cursor propio a la vista, "Ver caso" lo dice el cursor: dos pildoras iguales a
+// la vez sobran.
+:global(:root[data-custom-cursor]) .cta {
+  display: none;
 }
 
 // Sin cursor que pase por encima, la pildora va siempre visible y en flujo.
