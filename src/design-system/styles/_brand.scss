@@ -160,7 +160,8 @@ $radius-full: 100rem;
 // Lo vigila radius-contract.test.ts: mismo rol, mismo radio.
 
 /// Una pieza de imagen, en tira, reticula o rueda: la unidad visual del portafolio.
-$radius-piece: $radius-06;
+/// A 8 desde 2026-12-07, como zapiensdesign.com: 8 la media, 16 la tarjeta.
+$radius-piece: $radius-05;
 
 /// Una tarjeta de contenido o una columna destacada: texto sobre fondo propio.
 $radius-card: $radius-07;

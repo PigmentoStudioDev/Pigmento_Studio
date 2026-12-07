@@ -16,7 +16,8 @@ $centered-measure: 60ch;
 .band {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: spacing.$spacing-05;
+  // El gutter de 8 de toda la pagina: asi la entradilla cae en la columna 3 de las rejillas de 4.
+  gap: spacing.$spacing-03;
   margin-block-start: spacing.$spacing-07;
   padding-block: spacing.$spacing-07;
   border-block-start: 1px solid theme.$border-subtle;

@@ -155,7 +155,7 @@
 // alturas distintas, que es como un cliente ve "esto no esta alineado". La tarjeta se
 // estira a la altura de la fila y las citas cortas reparten ese aire por dentro.
 .item:has(.quoteCard) {
-  padding-inline-end: spacing.$spacing-05;
+  padding-inline-end: spacing.$spacing-03;
   align-self: stretch;
 }
 
