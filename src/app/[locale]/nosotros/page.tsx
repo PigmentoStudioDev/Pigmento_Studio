@@ -85,6 +85,8 @@ export default async function Nosotros({ params }: PageProps<"/[locale]/nosotros
         <AboutIntro
           title={t("intro.title")}
           subtitle={t("intro.subtitle")}
+          titleHighlight={t("intro.titleHighlight")}
+          highlightFamily="periwinkle"
           paragraphs={[t("intro.p1"), t("intro.p2"), t("intro.p3"), t("intro.p4")]}
           titleId={INTRO_TITLE_ID}
         />

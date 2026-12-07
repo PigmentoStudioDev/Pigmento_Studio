@@ -114,7 +114,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
           carriles con anchos libres no caian en ninguna columna de la pagina. La frase
           del manifiesto hace de titular; aqui solo queda la linea, como en sylvain.co. */}
       <Section width="measure" spacing="loose" labelledBy={WORK_TITLE_ID}>
-        <WorkCases {...work} header="line" titleId={WORK_TITLE_ID} />
+        <WorkCases {...work} header="line" titleId={WORK_TITLE_ID} highlightFamily="tangerine" />
       </Section>
 
       {/* ACTO III — la oferta y como se trabaja. Empieza aqui: quien acaba de ver las
