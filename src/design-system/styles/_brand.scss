@@ -681,13 +681,16 @@ $marquee-logo-ratio-exponent: -0.5;
 /// debajo del pivote y salgan negros en vez de grises lavados sobre la tira blanca.
 $marquee-logo-color-filter: grayscale(1) brightness(0.75) contrast(2.5);
 
-/// El filete punteado (styles/_rule.scss): punto, paso y cuanta tinta del tema lleva.
-/// El paso es el de la referencia (Portfolio27); 28% es su tinta "faint".
+/// El filete punteado (styles/_rule.scss): punto y paso de thelonelypixel.co.uk (el
+/// original que Portfolio27 porta 1:1). El color del punto es SOLIDO, su `--faint` por
+/// modo, no un porcentaje de la tinta: mezclado salia mas lavado. index.scss lo
+/// publica por zona como --pg-dot-faint.
 $rule-dot-size: 1px;
 $rule-dot-pitch: spacing.$spacing-02;
-$rule-dot-ink: 28%;
+$dot-faint-light: #b9b9b9;
+$dot-faint-dark: #5c5b57;
 
-/// La trama de las bandas (rule.dot-grid): el punto del filete cada 16px, una celda
+/// La trama de las bandas (rule.dot-grid): el punto redondo del original (.7px), cada 16px, una celda
 /// de la rejilla de spacing. Hace que el fondo de una banda deje de ser un plano
 /// (Karen, 2026-12-07) sin volver al grano, que agrisaba lo claro.
 $surface-dot-pitch: spacing.$spacing-05;

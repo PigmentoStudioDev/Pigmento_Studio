@@ -10,9 +10,8 @@
 @use 'sass:list';
 @use 'sass:map';
 @use './brand';
-@use '@carbon/react/scss/theme';
 
-$-ink: color-mix(in srgb, #{theme.$text-primary} brand.$rule-dot-ink, transparent);
+$-ink: var(--pg-dot-faint);
 $-dot: brand.$rule-dot-size;
 $-pitch: brand.$rule-dot-pitch;
 
@@ -28,7 +27,7 @@ $-sides: (
 /// la zona sin redeclarar nada. Fija al origen de la caja: dos bandas seguidas
 /// arrancan su trama en su propio borde.
 @mixin dot-grid {
-  background-image: radial-gradient(circle, $-ink $-dot * 0.5, transparent $-dot * 0.5 + 0.5px);
+  background-image: radial-gradient(circle at 50% 50%, $-ink 0.7px, transparent $-dot);
   background-size: brand.$surface-dot-pitch brand.$surface-dot-pitch;
 }
 
