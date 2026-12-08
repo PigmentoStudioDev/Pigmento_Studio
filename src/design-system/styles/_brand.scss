@@ -291,6 +291,13 @@ $preloader-stack-gap: 33svh;
 /// Aire sobre la apertura de Nosotros: el titular respira bajo la cabecera fija.
 $about-intro-top: 15svh;
 
+/// Aire del recorte de cada linea revelada: lo que la caja de la fuente sobresale de
+/// una linea de interlineado 1, para que la placa de un resalte no pierda sus esquinas.
+$line-mask-bleed: 0.12em;
+
+/// Columna del numero en las filas de la FAQ (thelonelypixel: 38px de indice).
+$faq-index-track: spacing.$spacing-08;
+
 /// Alto de una foto en la tira del hero: un tercio de pantalla, pero acotado.
 ///
 /// En svh puro la tira no tenia techo ni suelo: 410px en un 1080, mas de 1200 en un

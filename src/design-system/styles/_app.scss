@@ -169,8 +169,13 @@ body {
 // salen, y reafinar el ritmo obligaria a recalcularlos a mano.
 // El recorte de cada linea, que crea SplitText clonando la linea. Va a bloque por lo
 // mismo que la linea: es un <span>, y un span en linea no puede contener un bloque.
+// El recorte deja aire arriba y abajo (y lo devuelve con margen, asi que no mueve
+// nada): la placa de un resalte mide la caja de la fuente, mas alta que la linea, y
+// sin este aire el recorte le cortaba las esquinas redondeadas.
 .pg-line-mask {
   display: block;
+  margin-block: calc(-1 * #{brand.$line-mask-bleed});
+  padding-block: brand.$line-mask-bleed;
 }
 
 .pg-line,
@@ -180,7 +185,8 @@ body {
   // quieto y parece que el efecto no existe. Es la misma trampa que ya documenta
   // pg-char, y aqui vuelve a morder porque los trozos salen como <span>.
   display: block;
-  translate: 0 110%;
+  // El aire del recorte se suma a la salida: sin el, la linea en espera asoma por el.
+  translate: 0 calc(110% + 2 * #{brand.$line-mask-bleed});
   transition: translate brand.$duration-onehalf brand.$ease-default;
   // `--pg-reveal-step` y `--pg-reveal-offset` los pone un organismo que necesite otro
   // ritmo entre lineas o retrasar el bloque entero.

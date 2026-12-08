@@ -4,49 +4,36 @@
 @use '../../../styles/carbon-config';
 
 @use '../../../styles/brand' as brand;
+@use '../../../styles/rule';
 @use '../../../styles/type' as brandtype;
 @use '@carbon/react/scss/spacing';
 @use '@carbon/react/scss/theme';
 
-/// Lado del chevron. En em contra la pregunta: si un dia la fila cambia de cuerpo, el
-/// icono le sigue sin tocar nada.
-$icon-size: 0.9em;
-
-/// Medida de la respuesta. Ancha —el doble de una columna de lectura normal, que es
-/// lo que pide una FAQ a sangre— pero no a sangre del todo: la referencia deja correr
-/// la linea hasta unos 160 caracteres, y ahi el ojo ya no encuentra el renglon de
-/// vuelta. A 120 la respuesta sigue llenando media pantalla y se lee de un tiron.
-$answer-inline-size: 120ch;
+/// Medida de la respuesta: la de una columna de lectura, alineada con la pregunta.
+$answer-inline-size: 64ch;
 
 /// Cuanto tarda la respuesta en asomar respecto a la apertura del panel. La
 /// referencia arranca su texto a un tercio del recorrido: antes, el texto sale
 /// cuando todavia no hay hueco donde ponerlo.
 $answer-delay: brand.$duration-quarter;
 
-// Las preguntas van CONTENIDAS en una tarjeta y no sueltas sobre la pagina. Una lista
-// de filas con filete sobre fondo liso es la forma de un indice de documento, que es
-// justo lo que esta pagina venia pareciendo; metida en una caja con su capa, su filete
-// y su radio, se lee como un bloque de la pagina.
-//
-// `layer-01` y la seccion en `raised`: sobre esa zona la capa es BLANCA, asi que la
-// tarjeta sale blanca sobre gris. Al reves —tarjeta sobre la base del sitio— seria
-// gris sobre blanco, que tambien separa pero deja las preguntas en el fondo en vez de
-// delante. El par zona + capa es lo que decide el color; aqui no hay ninguno escrito.
+// Las filas de la FAQ de thelonelypixel.co.uk (extract del 2026-12-07): sueltas sobre
+// la pagina, cada una bajo su filete punteado, con el numero, la pregunta y un mas que
+// se vuelve menos. La respuesta cuelga alineada con la pregunta, no con el numero.
+// Antes iban en una tarjeta con borde: dentro de una seccion de la home se leia como
+// un formulario, y era la unica caja del sitio alrededor de una lista.
+// El mismo lateral que los organismos de la home: el contenido arranca en la misma
+// linea de una seccion a la siguiente.
 .root {
-  padding: spacing.$spacing-07 spacing.$spacing-06;
-  border: 1px solid theme.$border-subtle;
-  border-radius: brand.$radius-card;
-  background-color: theme.$layer-01;
+  padding-inline: spacing.$spacing-06;
 }
 
 .row {
-  border-block-start: 1px solid theme.$border-subtle;
+  @include rule.dotted(block-end);
 }
 
-// El ultimo filete cierra la lista: sin el, la ultima fila se queda abierta contra el
-// aire y la seccion parece cortada.
-.row:last-child {
-  border-block-end: 1px solid theme.$border-subtle;
+.row:first-child {
+  @include rule.dotted(block-start, block-end);
 }
 
 // El titular no aporta caja: la fila entera la dibuja el boton. Sin esto, el h3 trae
@@ -58,22 +45,20 @@ $answer-delay: brand.$duration-quarter;
 
 // El area de pulsacion es la FILA ENTERA y no lo que mide el texto: en una lista a
 // sangre, un blanco del ancho de la pregunta deja media pantalla muerta.
-// El estilo de tipo va AQUI y no en la pregunta, y no es indiferente: el chevron se
-// mide en em, y un em vale lo que vale el cuerpo del elemento que lo contiene. Con el
-// estilo una capa mas abajo, el icono se medía contra el cuerpo heredado del
-// documento y salia a 14px — la mitad de lo que le toca.
 .trigger {
-  @include brandtype.style('lead');
+  @include brandtype.style('body');
 
   display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
+  grid-template-columns: brand.$faq-index-track minmax(0, 1fr) auto;
+  align-items: baseline;
   gap: spacing.$spacing-05;
   inline-size: 100%;
-  padding-block: spacing.$spacing-06;
+  // Sin el padding lateral del boton del navegador: la respuesta se alinea con la
+  // pregunta contando columnas, y 6px de mas la descuadraban.
+  padding: spacing.$spacing-05 0;
   border: none;
   background-color: transparent;
-  color: inherit;
+  color: theme.$text-primary;
   text-align: start;
   cursor: pointer;
 }
@@ -83,18 +68,36 @@ $answer-delay: brand.$duration-quarter;
   outline-offset: -2px;
 }
 
-.icon {
-  display: flex;
-  inline-size: $icon-size;
+// Cifras de ancho fijo: con las proporcionales "01" y "11" no miden lo mismo.
+.index {
+  @include brandtype.style('label');
+
   color: theme.$text-secondary;
-  // Gira al abrirse. La apertura es decidida y el cierre mas calmado, igual que el
-  // panel: si los dos usan la misma curva, cerrar se lee como un rebote.
-  transition: rotate brand.$duration-half brand.$ease-natural;
+  font-variant-numeric: tabular-nums;
 }
 
-.icon svg {
-  inline-size: 100%;
-  block-size: auto;
+// El mas de ServicesList: dos trazos, y el vertical se tumba al abrir.
+.plus {
+  position: relative;
+  align-self: center;
+  inline-size: spacing.$spacing-04;
+  block-size: spacing.$spacing-04;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 0;
+    inline-size: 100%;
+    block-size: 1px;
+    background-color: theme.$text-secondary;
+    transition: rotate brand.$duration-half brand.$ease-natural;
+  }
+
+  &::after {
+    rotate: 90deg;
+  }
 }
 
 // El panel se abre de `0fr` a `1fr` y NO midiendo su alto en JS.
@@ -117,12 +120,14 @@ $answer-delay: brand.$duration-quarter;
 .answer {
   @include brandtype.style('body');
 
+  // Bajo la pregunta y no bajo el numero: la columna del indice mas su hueco.
+  padding-inline-start: calc(#{brand.$faq-index-track} + #{spacing.$spacing-05});
   display: flex;
   flex-direction: column;
   gap: spacing.$spacing-05;
   margin: 0;
   max-inline-size: $answer-inline-size;
-  padding-block-end: spacing.$spacing-07;
+  padding-block-end: spacing.$spacing-06;
   color: theme.$text-secondary;
   // Sube desde detras del borde del panel, no aparece en su sitio: es el mismo gesto
   // que el revelado por lineas del resto de la pagina, un nivel mas arriba.
@@ -169,8 +174,8 @@ $answer-delay: brand.$duration-quarter;
   transition: grid-template-rows brand.$duration-base brand.$ease-default;
 }
 
-.row[data-faq-open='true'] .icon {
-  rotate: 180deg;
+.row[data-faq-open='true'] .plus::after {
+  rotate: 0deg;
   transition: rotate brand.$duration-base brand.$ease-default;
 }
 
@@ -186,10 +191,11 @@ $answer-delay: brand.$duration-quarter;
 // detras del borde del panel — mucho peor que la animacion que se pidio evitar.
 @media (prefers-reduced-motion: reduce) {
   .panel,
-  .icon,
+  .plus::before,
+  .plus::after,
   .answer,
   .row[data-faq-open='true'] .panel,
-  .row[data-faq-open='true'] .icon,
+  .row[data-faq-open='true'] .plus::after,
   .row[data-faq-open='true'] .answer {
     transition: none;
   }
