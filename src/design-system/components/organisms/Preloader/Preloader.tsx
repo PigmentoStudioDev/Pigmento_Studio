@@ -32,7 +32,13 @@ export interface PreloaderProps {
 
 /** Las que caben en la columna desplegada sin salirse de la pantalla. */
 const MAX_IMAGES = 7;
-const STACK_SIZES = "18rem";
+/**
+ * `$preloader-stack-size` es clamp(4rem, 6.5vw, 18rem) y la foto de arriba de la pila
+ * crece hasta 1.9 veces. sizes no admite clamp() en todos los navegadores: por debajo de
+ * 985px manda el suelo de 4rem, y con "18rem" fijo el movil pedia fotos de 1200px para
+ * una caja de 64.
+ */
+const STACK_SIZES = "(max-width: 985px) 8rem, 13vw";
 
 // Oscuro en los dos modos: es un telon, no una seccion que se invierta con el sitio.
 const PANEL_ZONE = "g100";

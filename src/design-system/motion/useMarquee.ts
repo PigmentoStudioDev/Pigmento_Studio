@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { MOTION_BREAKPOINTS, REDUCED_MOTION } from "./breakpoints";
+import { MOTION_BREAKPOINTS, REDUCED_MOTION, TOUCH } from "./breakpoints";
 import { loadMotion, type MatchMedia } from "./gsap";
 import { pauseOnIntent } from "./pauseOnIntent";
 import { EASE_LINEAR } from "./tokens";
@@ -123,9 +123,9 @@ export function useMarquee<T extends HTMLElement, U extends HTMLElement>({
       mm.add(
         // El juego ENTERO, aunque aqui solo se lean tres: lo que hace falta es que
         // algun ancho coincida siempre, o gsap no llama al callback. Ver breakpoints.ts.
-        { ...MOTION_BREAKPOINTS, isReduced: REDUCED_MOTION },
+        { ...MOTION_BREAKPOINTS, isReduced: REDUCED_MOTION, isTouch: TOUCH },
         (context) => {
-          const { isReduced } = context.conditions ?? {};
+          const { isReduced, isTouch } = context.conditions ?? {};
 
           // Decorativo y en bucle infinito: el caso de manual de esta preferencia.
           // Sin animacion la tira se queda quieta con sus items a la vista, que es
@@ -141,8 +141,11 @@ export function useMarquee<T extends HTMLElement, U extends HTMLElement>({
           // El carril se ensancha y se recentra para tener margen por los dos lados:
           // el empujon del scroll lo mueve, y sin ese sobrante descubriria un hueco
           // en el extremo hacia el que empuja.
-          scroll.style.marginLeft = `${-scrollSpeed}%`;
-          scroll.style.width = `${scrollSpeed * 2 + 100}%`;
+          // En tactil no hay empujon (breakpoints.ts, TOUCH), y sin empujon no hace falta margen.
+          if (!isTouch) {
+            scroll.style.marginLeft = `${-scrollSpeed}%`;
+            scroll.style.width = `${scrollSpeed * 2 + 100}%`;
+          }
 
           const loop = gsap
             .to(collections, {
@@ -180,21 +183,23 @@ export function useMarquee<T extends HTMLElement, U extends HTMLElement>({
           // trigger que nazca fuerza ese refresh desde su propio bucle, y ese camino es
           // el que reventaba la pagina (ver el motivo largo en `useNumberRoll`). Un
           // tween calcula su final en el acto.
-          const push = gsap.fromTo(
-            scroll,
-            { x: `${from}vw` },
-            {
-              x: `${-from}vw`,
-              // atado al scrub, la curva la pone la barra de scroll.
-              ease: EASE_LINEAR,
-              scrollTrigger: {
-                trigger: root,
-                start: "0% 100%",
-                end: "100% 0%",
-                scrub: 0,
-              },
-            },
-          );
+          const push = isTouch
+            ? undefined
+            : gsap.fromTo(
+                scroll,
+                { x: `${from}vw` },
+                {
+                  x: `${-from}vw`,
+                  // atado al scrub, la curva la pone la barra de scroll.
+                  ease: EASE_LINEAR,
+                  scrollTrigger: {
+                    trigger: root,
+                    start: "0% 100%",
+                    end: "100% 0%",
+                    scrub: 0,
+                  },
+                },
+              );
 
           // El interruptor de WCAG 2.2.2. La tira son logos enlazados o no, asi que
           // el foco puede caer dentro: las dos maneras de acercarse la paran.
@@ -203,7 +208,7 @@ export function useMarquee<T extends HTMLElement, U extends HTMLElement>({
           return () => {
             detachPause();
             directionTrigger.kill();
-            push.kill();
+            push?.kill();
             loop.kill();
             scroll.style.marginLeft = "";
             scroll.style.width = "";

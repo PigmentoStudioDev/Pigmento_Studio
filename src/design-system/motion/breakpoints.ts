@@ -32,6 +32,15 @@ export const MOTION_BREAKPOINTS = {
  */
 export const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
+/**
+ * Un dedo y no un raton: aparte de REDUCED_MOTION porque es capacidad del dispositivo y
+ * no preferencia de quien lo usa. En tactil el scroll va en el hilo del compositor y un
+ * tween atado con scrub se recalcula en el principal, un fotograma por detras: el fondo
+ * que deberia acompañar el gesto tiembla. Lo que se apaga con esto es solo lo decorativo
+ * atado al scroll; las entradas y lo que cuenta algo se quedan.
+ */
+export const TOUCH = "(hover: none) and (pointer: coarse)";
+
 export type MotionConditions = Partial<
-  Record<keyof typeof MOTION_BREAKPOINTS | "isReduced", boolean>
+  Record<keyof typeof MOTION_BREAKPOINTS | "isReduced" | "isTouch", boolean>
 >;
