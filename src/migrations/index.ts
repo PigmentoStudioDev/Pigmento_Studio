@@ -13,6 +13,7 @@ import * as migration_20260924_233622_team_members from './20260924_233622_team_
 import * as migration_20261201_172510_add_project_case_fields from './20261201_172510_add_project_case_fields';
 import * as migration_20261201_180834_set_chapters_locale_tool from './20261201_180834_set_chapters_locale_tool';
 import * as migration_20261201_191152_services_and_service_locale_tool from './20261201_191152_services_and_service_locale_tool';
+import * as migration_20261208_120000_locales_parent_index from './20261208_120000_locales_parent_index';
 
 export const migrations = [
   {
@@ -88,6 +89,11 @@ export const migrations = [
   {
     up: migration_20261201_191152_services_and_service_locale_tool.up,
     down: migration_20261201_191152_services_and_service_locale_tool.down,
-    name: '20261201_191152_services_and_service_locale_tool'
+    name: '20261201_191152_services_and_service_locale_tool',
+  },
+  {
+    up: migration_20261208_120000_locales_parent_index.up,
+    down: migration_20261208_120000_locales_parent_index.down,
+    name: '20261208_120000_locales_parent_index',
   },
 ];
