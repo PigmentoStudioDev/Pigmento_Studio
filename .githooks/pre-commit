@@ -1,0 +1,8 @@
+#!/bin/sh
+# Secretos fuera del commit. CI no los ve hasta que ya estan en el historial remoto,
+# y de ahi no se borran: se rotan.
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "pre-commit: falta gitleaks (brew install gitleaks)." >&2
+  exit 1
+fi
+exec gitleaks git --staged --redact --no-banner
