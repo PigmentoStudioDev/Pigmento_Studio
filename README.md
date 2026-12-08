@@ -37,6 +37,22 @@ The design system preview lives at **`/ds`**: a token explorer that reads the se
 tokens from the live element, foundations (type scale, spacing, motion) and a component
 gallery. It is a development tool, not a page of the site.
 
+### Local database
+
+Develop against a local SQLite file, never against production: every dev reload re-runs
+the CMS queries, and Turso bills each row read. `.env` already points `DATABASE_URI` at
+`file:./pigmento.db`; keep any production credentials out of `.env.local`.
+
+To get production content, clone it once (reads each row a single time):
+
+```bash
+SOURCE_DATABASE_URI=libsql://... SOURCE_DATABASE_AUTH_TOKEN=... node scripts/db-clone.mjs pigmento.db
+pnpm payload migrate   # applies migrations newer than production
+```
+
+Pass the source credentials inline or from `~/.config/pigmento/`; the script never prints
+them and writes to `pigmento.db.partial` first, so a failed clone keeps the old copy.
+
 ## Verifying
 
 ```bash
