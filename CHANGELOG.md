@@ -5,6 +5,53 @@ El proyecto todavia no versiona: hasta el primer release todo entra en `Unreleas
 
 ## [Unreleased]
 
+### Puesta al dia (2026-09-24 a 2026-12-08)
+
+El changelog se dejo de escribir tres meses (0 de 60 commits lo tocaban). Lo que entro
+en ese tramo, agrupado; desde aqui cada PR anade su linea.
+
+#### Added
+
+- **Paginas del sitio completas**: home, trabajo (indice con filtros por disciplina y
+  sector, vista en rejilla o lista), caso por proyecto con capitulos y galeria, cuatro
+  paginas de servicio editables desde Payload, nosotros, contacto y legales.
+- **Equipo desde el CMS**: coleccion `team-members`, roster filtrable y panel por persona.
+- **Panel de contacto lateral** ("Hablemos") fijo al bajar, y formulario en filas.
+- **Preloader de pila** que espera a la carga real de imagenes, fuentes y documento, con
+  contador de progreso; se fuerza con `?preloader`.
+- **SEO**: sitemap, robots, Open Graph, hreflang y revalidacion al editar en el CMS.
+- **Clon local de la base** (`scripts/db-clone.mjs`) para desarrollar sin leer produccion.
+- **Hooks locales** (`.githooks/`): gitleaks antes de cada commit y formato de mensaje.
+- **Skill de dependencias** y regla de 72 horas minimas de publicacion en el lockfile.
+
+#### Changed
+
+- **Marca**: un gradiente candy por servicio; botones solidos, primario si es el unico.
+- **Transicion entre paginas** como cortina, y cursor que sigue al puntero 1:1.
+- **En tactil** no corren los efectos atados al scroll decorativos ni ningun `:hover`;
+  `hover-contract.test.ts` impide que vuelva uno suelto.
+- **Contacto**: el envio devuelve sus fallos como valor con codigo cerrado.
+- **Previews de Vercel** compilan contra un SQLite vacio (`DATABASE_URI` de Preview),
+  no contra la base de produccion.
+
+#### Fixed
+
+- Motion: triggers colgados de lineas de tiempo y recalculada por fuentes que tiraban la
+  pagina; parallax que arrancaba desplazado.
+- i18n: hero, 404, error de ruta y descripcion salian siempre en espanol.
+- MCP: publicar por idioma y refrescar el sitio tras escribir.
+- Resaltes partidos o recortados por SplitText en los titulares.
+
+#### Performance
+
+- **Indices por `_parent_id` en las tablas de traduccion**: SQLite recorria cada tabla
+  `*_locales` entera por fila padre; un build pasa de 492 recorridos completos a 0. Era
+  la causa principal de la cuota de Turso agotada.
+- El layout y el strip leen solo los campos que pintan (`select`) y `cache()` comparte la
+  lectura entre `generateMetadata` y la pagina.
+- LCP del hero sin esperar a la coreografia; miniaturas y fotos del preloader pedidas a
+  su tamano real en movil.
+
 ### Added
 
 - **Pagina publica de legales** en `/[locale]/legales/[slug]`, con el indice pegajoso al lado
