@@ -16,11 +16,12 @@
     "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
     "start": "next start",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "knip": "knip --no-exit-code",
+    "knip:prod": "knip --production --no-exit-code"
   },
   "dependencies": {
     "@carbon/react": "^1.114.0",
-    "@gsap/react": "^2.1.2",
     "@payloadcms/db-sqlite": "3.88.0",
     "@payloadcms/next": "3.88.0",
     "@payloadcms/plugin-mcp": "3.88.0",
@@ -34,7 +35,6 @@
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "sharp": "^0.35.4",
-    "uisfx": "^0.4.0",
     "zod": "^3.25.76"
   },
   "devDependencies": {
@@ -52,6 +52,7 @@
     "eslint-config-next": "16.3.5",
     "jest-axe": "^11.0.0",
     "jsdom": "^30.0.1",
+    "knip": "6.52.0",
     "postcss": "^8.5.26",
     "sass": "^1.103.1",
     "typescript": "^5",
