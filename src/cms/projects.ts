@@ -1,5 +1,6 @@
 import config from '@payload-config';
 import { getPayload } from 'payload';
+import { cache } from 'react';
 import type { Media, Project } from '@/payload-types';
 import type { Locale } from '@/i18n/routing';
 
@@ -58,7 +59,7 @@ export function toImagePiece(media: Media | number | null | undefined): ProjectP
  * acceso por defecto, asi que sin esta linea un `find` devuelve tambien los
  * borradores — sin error y sin que ningun tipo se queje.
  */
-export async function getFeaturedPieces(locale: Locale): Promise<ProjectPiece[]> {
+export const getFeaturedPieces = cache(async (locale: Locale): Promise<ProjectPiece[]> => {
   const payload = await getPayload({ config });
 
   const find = (featuredOnly: boolean) =>
@@ -71,6 +72,9 @@ export async function getFeaturedPieces(locale: Locale): Promise<ProjectPiece[]>
       // 2 para que `cover` llegue poblado; con 1 vendria como id y no habria medidas.
       depth: 2,
       limit: featuredOnly ? 50 : FALLBACK_PIECES,
+      // Solo la portada: lo llama el layout en cada pagina, y sin select arrastraba los
+      // capitulos, sus parrafos y la galeria de cada proyecto para no usarlos.
+      select: { cover: true },
     });
 
   // Sin ninguno marcado, los primeros del portfolio en el orden del CMS: con `featured`
@@ -79,8 +83,8 @@ export async function getFeaturedPieces(locale: Locale): Promise<ProjectPiece[]>
   const featured = await find(true);
   const { docs } = featured.docs.length > 0 ? featured : await find(false);
 
-  return docs.map((doc: Project) => toImagePiece(doc.cover)).filter((p): p is ProjectPiece => p !== null);
-}
+  return docs.map((doc) => toImagePiece(doc.cover)).filter((p): p is ProjectPiece => p !== null);
+});
 
 /** Cuantas piezas toma el respaldo: las que caben en la corona del menu sin repetirse. */
 const FALLBACK_PIECES = 14;
@@ -130,7 +134,7 @@ export function toWorkProject(doc: Project): WorkProject | null {
 }
 
 /** Todo el portfolio publicado, en el orden que marca el CMS. */
-export async function getWorkProjects(locale: Locale): Promise<WorkProject[]> {
+export const getWorkProjects = cache(async (locale: Locale): Promise<WorkProject[]> => {
   const payload = await getPayload({ config });
 
   const { docs } = await payload.find({
@@ -140,10 +144,22 @@ export async function getWorkProjects(locale: Locale): Promise<WorkProject[]> {
     sort: 'order',
     depth: 2,
     limit: 100,
+    // Lo que lee toWorkProject y nada mas: los capitulos no salen en el strip.
+    select: {
+      slug: true,
+      title: true,
+      client: true,
+      discipline: true,
+      year: true,
+      summary: true,
+      sector: true,
+      cover: true,
+      gallery: true,
+    },
   });
 
-  return docs.map(toWorkProject).filter((p): p is WorkProject => p !== null);
-}
+  return docs.map((doc) => toWorkProject(doc as Project)).filter((p): p is WorkProject => p !== null);
+});
 
 /**
  * Los casos en profundidad, con su galeria y el texto que el CMS ya tiene escrito.
@@ -298,7 +314,8 @@ export function toProjectDetail(doc: Project): ProjectDetail | null {
  * Local API devolveria el documento sin error. `depth: 2` para que `cover` y cada
  * imagen de la galeria lleguen con sus medidas.
  */
-export async function getProjectBySlug(slug: string, locale: Locale): Promise<ProjectDetail | null> {
+// cache(): generateMetadata y la pagina piden el mismo proyecto en el mismo render.
+export const getProjectBySlug = cache(async (slug: string, locale: Locale): Promise<ProjectDetail | null> => {
   const payload = await getPayload({ config });
 
   const { docs } = await payload.find({
@@ -312,7 +329,7 @@ export async function getProjectBySlug(slug: string, locale: Locale): Promise<Pr
 
   const doc = docs[0];
   return doc ? toProjectDetail(doc) : null;
-}
+});
 
 /**
  * Las direcciones de los proyectos publicados, para prerenderizar la ruta. El slug no
