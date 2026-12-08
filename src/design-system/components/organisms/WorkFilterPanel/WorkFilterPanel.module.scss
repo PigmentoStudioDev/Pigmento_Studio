@@ -1,4 +1,5 @@
 @use '../../../styles/carbon-config';
+@use '../../../styles/hover';
 
 @use '../../../styles/a11y';
 @use '../../../styles/brand' as brand;
@@ -50,8 +51,10 @@
     display: none;
   }
 
-  &:hover .summaryLabel {
-    color: theme.$text-secondary;
+  @include hover.when {
+    &:hover .summaryLabel {
+      color: theme.$text-secondary;
+    }
   }
 
   &:focus-visible {
@@ -155,8 +158,11 @@
   cursor: pointer;
   transition: color brand.$duration-tint brand.$ease-tint;
 
-  &:hover,
   &:has(.radio:checked) {
+    color: theme.$text-primary;
+  }
+
+  @include hover.on {
     color: theme.$text-primary;
   }
 
@@ -213,7 +219,7 @@
   text-underline-offset: 0.2em;
   cursor: pointer;
 
-  &:hover {
+  @include hover.on {
     text-decoration-thickness: 2px;
   }
 

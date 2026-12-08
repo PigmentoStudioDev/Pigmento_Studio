@@ -1,6 +1,7 @@
 @use '../../../styles/carbon-config';
 
 @use '../../../styles/brand' as brand;
+@use '../../../styles/hover';
 @use '../../../styles/candy';
 @use '../../../styles/roll' as roll;
 @use '../../../styles/type' as brandtype;
@@ -169,8 +170,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .icon,
-  .link:not(.isDisabled):hover .icon {
+  .icon {
     transition: none;
+  }
+
+  @include hover.when {
+    .link:not(.isDisabled):hover .icon {
+      transition: none;
+    }
   }
 }

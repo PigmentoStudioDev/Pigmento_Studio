@@ -1,6 +1,7 @@
 @use '../../../styles/carbon-config';
 
 @use '../../../styles/brand' as brand;
+@use '../../../styles/hover';
 @use '../../../styles/roll' as roll;
 @use '../../../styles/type' as brandtype;
 @use '../../../styles/component-tokens' as component;
@@ -195,8 +196,10 @@
   color: theme.$link-primary;
 }
 
-.emphasisGhost:hover:not(:disabled) .bg {
-  background-color: theme.$background-hover;
+@include hover.when {
+  .emphasisGhost:hover:not(:disabled) .bg {
+    background-color: theme.$background-hover;
+  }
 }
 
 // La medida va en .inner, que es quien tiene el texto: asi la placa hereda el

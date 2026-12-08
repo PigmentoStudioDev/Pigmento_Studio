@@ -1,6 +1,7 @@
 @use '../../../styles/carbon-config';
 
 @use '../../../styles/brand' as brand;
+@use '../../../styles/hover';
 @use '../../../styles/type' as brandtype;
 @use '@carbon/react/scss/breakpoint';
 @use '@carbon/react/scss/spacing';
@@ -34,7 +35,7 @@
   text-decoration: none;
   transition: color brand.$duration-tint brand.$ease-tint;
 
-  &:hover {
+  @include hover.on {
     color: brand.$case-text-secondary;
   }
 
@@ -179,7 +180,7 @@
     display: none;
   }
 
-  &:hover {
+  @include hover.on {
     background-color: brand.$surface-case-hover;
   }
 
@@ -267,7 +268,7 @@
   text-decoration: none;
   transition: background-color brand.$duration-tint brand.$ease-tint;
 
-  &:hover {
+  @include hover.on {
     background-color: brand.$surface-case-hover;
   }
 
@@ -285,10 +286,12 @@
   border-radius: brand.$radius-03;
   transition: inline-size brand.$duration-half brand.$ease-exit;
 
-  .next:hover & {
-    // 128 como en la referencia: la escala de Carbon salta de 96 a 160.
-    inline-size: calc(spacing.$spacing-12 + spacing.$spacing-07);
-    transition: inline-size brand.$duration-case brand.$ease-case;
+  @include hover.when {
+    .next:hover & {
+      // 128 como en la referencia: la escala de Carbon salta de 96 a 160.
+      inline-size: calc(spacing.$spacing-12 + spacing.$spacing-07);
+      transition: inline-size brand.$duration-case brand.$ease-case;
+    }
   }
 }
 
@@ -308,9 +311,14 @@
 
 @media (prefers-reduced-motion: reduce) {
   .next,
-  .nextThumb,
-  .next:hover .nextThumb {
+  .nextThumb {
     transition: none;
+  }
+
+  @include hover.when {
+    .next:hover .nextThumb {
+      transition: none;
+    }
   }
 
   .back,

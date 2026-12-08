@@ -2,6 +2,7 @@
 // asi que sin este partial este archivo carga Carbon sin configurar y emite el
 // literal 'IBM Plex Sans' que next/font no registra.
 @use '../../../styles/carbon-config';
+@use '../../../styles/hover';
 
 @use '../../../styles/brand' as brand;
 @use '../../../styles/type' as brandtype;
@@ -116,9 +117,11 @@ $shot-max-block-size: 70svh;
     border-color brand.$duration-tint brand.$ease-tint;
 }
 
-.chip:hover {
-  border-color: theme.$border-strong;
-  color: theme.$text-primary;
+.chip {
+  @include hover.on {
+    border-color: theme.$border-strong;
+    color: theme.$text-primary;
+  }
 }
 
 .chip[aria-pressed='true'] {
@@ -302,9 +305,14 @@ $shot-max-block-size: 70svh;
   }
 }
 
-.card[data-open='true'] .photo,
-.card[data-open='true']:hover .photo {
+.card[data-open='true'] .photo {
   filter: brightness($open-brightness);
+}
+
+@include hover.when {
+  .card[data-open='true']:hover .photo {
+    filter: brightness($open-brightness);
+  }
 }
 
 // El boton cubre solo la foto: los enlaces del pie siguen siendo sus propios objetivos

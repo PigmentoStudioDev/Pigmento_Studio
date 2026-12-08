@@ -1,6 +1,7 @@
 @use '../../../styles/carbon-config';
 
 @use '../../../styles/brand' as brand;
+@use '../../../styles/hover';
 @use '../../../styles/type' as brandtype;
 @use '@carbon/react/scss/spacing';
 @use '@carbon/react/scss/theme';
@@ -32,8 +33,10 @@
     gap brand.$duration-half brand.$ease-default;
 }
 
-.root:hover {
-  background-color: theme.$layer-hover-01;
+.root {
+  @include hover.on {
+    background-color: theme.$layer-hover-01;
+  }
 }
 
 // El foco es de Carbon: mismo grosor y mismo token que cualquier control suyo, o

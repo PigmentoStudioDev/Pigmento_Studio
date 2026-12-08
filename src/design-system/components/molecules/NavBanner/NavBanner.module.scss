@@ -1,6 +1,7 @@
 @use '../../../styles/carbon-config';
 
 @use '../../../styles/brand' as brand;
+@use '../../../styles/hover';
 @use '../../../styles/type' as brandtype;
 @use '@carbon/react/scss/spacing';
 @use '@carbon/react/scss/theme';
@@ -30,12 +31,17 @@
   transition: background-color brand.$duration-tint brand.$ease-tint;
 }
 
-.root:hover {
-  background-color: theme.$layer-hover-01;
+// En oscuro la placa sube un material; el hover la devuelve al de Carbon. Sin hover
+// (tactil) se queda siempre en el elevado.
+:global(:root.cds--g100) .root {
+  background-color: brand.$surface-raised-dark;
 }
 
-:global(:root.cds--g100) .root:not(:hover) {
-  background-color: brand.$surface-raised-dark;
+@include hover.when {
+  .root:hover,
+  :global(:root.cds--g100) .root:hover {
+    background-color: theme.$layer-hover-01;
+  }
 }
 
 .root:focus-visible {

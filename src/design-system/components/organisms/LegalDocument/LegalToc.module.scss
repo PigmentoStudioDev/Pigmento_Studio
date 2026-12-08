@@ -1,4 +1,5 @@
 @use '../../../styles/carbon-config';
+@use '../../../styles/hover';
 
 @use '../../../styles/type' as brandtype;
 @use '@carbon/react/scss/breakpoint';
@@ -55,8 +56,11 @@
    * una clase paralela que pueda quedar desincronizada del atributo que anuncia
    * el lector de pantalla.
    */
-  &:hover,
   &[aria-current='true'] {
+    color: theme.$text-primary;
+  }
+
+  @include hover.on {
     color: theme.$text-primary;
   }
 }

@@ -2,6 +2,7 @@
 // asi que sin este partial este archivo carga Carbon sin configurar y emite el
 // literal 'IBM Plex Sans' que next/font no registra.
 @use '../../../styles/carbon-config';
+@use '../../../styles/hover';
 
 @use '../../../styles/brand' as brand;
 @use '../../../styles/rule';
@@ -74,8 +75,10 @@
   transition: color brand.$duration-tint brand.$ease-tint;
 }
 
-.top:hover {
-  color: theme.$text-primary;
+.top {
+  @include hover.on {
+    color: theme.$text-primary;
+  }
 }
 
 .top:focus-visible {
