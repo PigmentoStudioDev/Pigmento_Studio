@@ -1,3 +1,8 @@
+# Ninguna version con menos de 72 horas publicada entra al lockfile, ni directa ni
+# transitiva (Karen, 2026-12-08): la mayoria de paquetes comprometidos se retiran en ese
+# plazo. Procedimiento en .claude/skills/actualizar-dependencias.
+minimumReleaseAge: 4320
+
 ignoredBuiltDependencies:
   # sharp SALE de la lista: Payload lo necesita compilado para procesar uploads,
   # y el template oficial lo pone en onlyBuiltDependencies. Los @carbon/* y @ibm/*
