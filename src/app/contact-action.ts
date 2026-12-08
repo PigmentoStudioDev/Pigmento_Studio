@@ -5,6 +5,7 @@ import {
   MAX_MESSAGE,
   validateContact,
   type ContactMessage,
+  type ContactResult,
 } from "@/design-system/components/molecules/ContactForm/validate";
 
 // Cada pagina de servicio trae su lista de temas (ronda 2 de Pigmento), asi que el
@@ -34,7 +35,7 @@ function optionalText(value: unknown): string | undefined | null {
  * de fingir que el mensaje llego. Se sustituye cuando se decida a donde van los
  * mensajes, antes de publicar el formulario.
  */
-export async function sendContact(input: ContactMessage): Promise<void> {
+export async function sendContact(input: ContactMessage): Promise<ContactResult> {
   const message: ContactMessage = {
     name: String(input?.name ?? "").trim(),
     email: String(input?.email ?? "").trim(),
@@ -55,10 +56,10 @@ export async function sendContact(input: ContactMessage): Promise<void> {
     website === null ||
     message.message.length > MAX_MESSAGE
   ) {
-    throw new Error("Mensaje de contacto invalido");
+    return { ok: false, code: "invalid" };
   }
 
-  if (process.env.NODE_ENV === "production") {
-    throw new Error("El formulario de contacto todavia no tiene destino");
-  }
+  if (process.env.NODE_ENV === "production") return { ok: false, code: "unavailable" };
+
+  return { ok: true };
 }

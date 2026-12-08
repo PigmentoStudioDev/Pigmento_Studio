@@ -90,7 +90,7 @@ describe("ContactForm", () => {
   });
 
   it("envia el mensaje con el tema elegido y confirma con el nombre de pila", async () => {
-    const onSubmit = vi.fn().mockResolvedValue(undefined);
+    const onSubmit = vi.fn().mockResolvedValue({ ok: true });
     render(<ContactForm {...PROPS} onSubmit={onSubmit} />);
     fill();
     fireEvent.change(screen.getByLabelText("Telefono"), { target: { value: "5512345678" } });
@@ -105,6 +105,17 @@ describe("ContactForm", () => {
   /** Un envio fallido no puede tirar lo que la persona escribio. */
   it("si el envio falla se queda el formulario con lo escrito y un aviso", async () => {
     render(<ContactForm {...PROPS} onSubmit={vi.fn().mockRejectedValue(new Error("red"))} />);
+    fill();
+
+    submit();
+
+    await waitFor(() => expect(screen.getByText(PROPS.copy.failure)).toBeInTheDocument());
+    expect(screen.getByLabelText("Mensaje")).toHaveValue(MESSAGE);
+  });
+
+  /** Un rechazo devuelto por la accion deja el formulario igual que uno lanzado. */
+  it("si la accion devuelve un fallo se queda el formulario con lo escrito y un aviso", async () => {
+    render(<ContactForm {...PROPS} onSubmit={vi.fn().mockResolvedValue({ ok: false, code: "unavailable" })} />);
     fill();
 
     submit();
@@ -140,7 +151,7 @@ describe("ContactForm", () => {
     expect(await axe(container)).toHaveNoViolations();
   });
   it("los campos de servicio se piden y viajan en el mensaje; sin telefono no se pregunta", async () => {
-    const onSubmit = vi.fn().mockResolvedValue(undefined);
+    const onSubmit = vi.fn().mockResolvedValue({ ok: true });
     render(
       <ContactForm
         {...PROPS}
