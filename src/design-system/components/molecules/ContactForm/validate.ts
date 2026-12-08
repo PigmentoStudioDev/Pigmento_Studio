@@ -25,6 +25,13 @@ export type ContactErrorCode = "nameRequired" | "emailRequired" | "emailInvalid"
 
 export type ContactErrors = Partial<Record<keyof ContactValues, ContactErrorCode>>;
 
+/**
+ * Lo que responde el envio. Los fallos esperados vuelven como valor y con codigo cerrado
+ * (guia de errores de Next): un throw desde una accion de servidor llega al cliente sin
+ * su mensaje en produccion y no se puede distinguir de una red caida.
+ */
+export type ContactResult = { ok: true } | { ok: false; code: "invalid" | "unavailable" };
+
 // Lo justo para atrapar el error de dedo. Validar correos de verdad con una expresion
 // es una carrera perdida; el unico que sabe si existe es el buzon.
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;

@@ -14,6 +14,7 @@ import {
   type ContactErrorCode,
   type ContactErrors,
   type ContactMessage,
+  type ContactResult,
   type ContactValues,
 } from "./validate";
 
@@ -90,8 +91,12 @@ export interface ContactFormProps {
   locale: string;
   topics: ContactTopic[];
   fields?: ContactFormFields;
-  /** Resuelve y se ve la confirmacion; rechaza y el formulario se queda con un aviso. */
-  onSubmit?: (message: ContactMessage) => Promise<void>;
+  /**
+   * `ok` y se ve la confirmacion; un fallo, devuelto o lanzado, deja el formulario con un
+   * aviso. Lanzado es lo que no controla la accion: red caida o "Failed to find Server
+   * Action" tras un despliegue.
+   */
+  onSubmit?: (message: ContactMessage) => Promise<ContactResult>;
 }
 
 type Phase = "editing" | "sending" | "sent";
@@ -170,7 +175,12 @@ export function ContactForm({ copy, locale, topics, fields = {}, onSubmit }: Con
 
     setPhase("sending");
     try {
-      await onSubmit(message);
+      const result = await onSubmit(message);
+      if (!result.ok) {
+        setPhase("editing");
+        setFailed(true);
+        return;
+      }
       setFirstName(message.name.split(/\s+/)[0] ?? message.name);
       setMorphed(true);
       setPhase("sent");
