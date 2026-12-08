@@ -9,28 +9,27 @@ import { AboutIntro } from "@/design-system/components/organisms/AboutIntro/Abou
 import { AboutNumbers } from "@/design-system/components/organisms/AboutNumbers/AboutNumbers";
 import { ImageBand } from "@/design-system/components/organisms/ImageBand/ImageBand";
 import { Faq } from "@/design-system/components/organisms/Faq/Faq";
-import { FinalCta } from "@/design-system/components/organisms/FinalCta/FinalCta";
 import { ServicesList } from "@/design-system/components/organisms/ServicesList/ServicesList";
 import { Team } from "@/design-system/components/organisms/Team/Team";
-import { Testimonials } from "@/design-system/components/organisms/Testimonials/Testimonials";
+import { TestimonialCards } from "@/design-system/components/organisms/TestimonialCards/TestimonialCards";
+import { Marquee } from "@/design-system/components/molecules/Marquee/Marquee";
 import { routing } from "@/i18n/routing";
 import { getServicesList } from "@/app/about";
-import { sendContact } from "@/app/contact-action";
-import { getFinalCta } from "@/app/cta";
 import { BAND_IMAGE_FILENAME } from "@/app/band";
 import { getSiteImage } from "@/cms/media";
 import { getFaq } from "@/app/faq";
 import { getFigures } from "@/app/figures";
 import { alternatesFor } from "@/app/seo";
 import { getTeam } from "@/app/team";
-import { getTestimonials } from "@/app/testimonials";
+import { getHomeTestimonials } from "@/app/testimonials";
+import { CLIENT_LOGOS } from "@/app/client-logos";
 
 const INTRO_TITLE_ID = "nosotros-titulo";
 const SERVICES_ID = "servicios";
 const NUMBERS_ID = "numeros";
 const TEAM_TITLE_ID = "equipo";
 const FAQ_TITLE_ID = "faq";
-const CTA_TITLE_ID = "contacto";
+const TESTIMONIALS_TITLE_ID = "testimonios";
 
 /**
  * Nosotros. Parte de la estructura de la pagina About de la referencia (byhuman.mx/about)
@@ -38,7 +37,8 @@ const CTA_TITLE_ID = "contacto";
  * frecuentes.
  *
  * Orden (ronda 2 de Pigmento, 2026-11-23): apertura, foto del equipo, numeros,
- * servicios, equipo, testimonios, preguntas y contacto. La comparacion con agencia y
+ * servicios, equipo, testimonios y preguntas. El contacto es el panel del "Hablemos",
+ * como en la home. La comparacion con agencia y
  * freelance salio: el cliente no la incluyo en el orden nuevo. El proceso salio en la
  * ronda 3 (2026-12-07): el cliente lo ve repetido; sigue en la home.
  *
@@ -64,7 +64,7 @@ export default async function Nosotros({ params }: PageProps<"/[locale]/nosotros
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
 
-  const [t, tServices, tFigures, tTeam, tTestimonials, tFaq, tCta, members, bandImage] =
+  const [t, tServices, tFigures, tTeam, tTestimonials, tFaq, members, bandImage] =
     await Promise.all([
       getTranslations("about"),
       getTranslations("home.services"),
@@ -72,17 +72,20 @@ export default async function Nosotros({ params }: PageProps<"/[locale]/nosotros
       getTranslations("home.team"),
       getTranslations("home.testimonials"),
       getTranslations("home.faq"),
-      getTranslations("home.cta"),
       getTeamMembers(locale),
       getSiteImage(BAND_IMAGE_FILENAME, locale),
     ]);
   const team = getTeam(tTeam, members);
-  const testimonials = getTestimonials(tTestimonials);
+  const testimonials = getHomeTestimonials(tTestimonials);
 
   return (
     <main id="main">
-      <Section width="strip" spacing="none" labelledBy={INTRO_TITLE_ID}>
+      {/* Con el ritmo de la home (2026-12-07): todo a la medida de la frase del
+          manifiesto y con el mismo aire entre bloques. La apertura no lleva aire
+          arriba porque ya trae el suyo bajo la cabecera fija. */}
+      <Section width="measure" spacing="loose" spacingStart="none" labelledBy={INTRO_TITLE_ID}>
         <AboutIntro
+          label={t("title")}
           title={t("intro.title")}
           subtitle={t("intro.subtitle")}
           titleHighlight={t("intro.titleHighlight")}
@@ -100,36 +103,46 @@ export default async function Nosotros({ params }: PageProps<"/[locale]/nosotros
         </Section>
       ) : null}
 
-      <Section width="strip" spacing="none">
+      <Section width="measure" spacing="loose">
         <AboutSection label={t("sections.numbers")} labelId={NUMBERS_ID}>
           <AboutNumbers figures={getFigures(tFigures).figures} />
         </AboutSection>
       </Section>
 
-      <Section width="strip" spacing="none">
+      <Section width="measure" spacing="loose" spacingStart="none">
         <AboutSection label={t("sections.services")} labelId={SERVICES_ID}>
           <ServicesList items={getServicesList(tServices)} />
         </AboutSection>
       </Section>
 
       {team ? (
-        <Section width="strip" spacing="loose" labelledBy={TEAM_TITLE_ID}>
-          <Team {...team} titleId={TEAM_TITLE_ID} quietHeader />
+        <Section width="measure" spacing="loose" labelledBy={TEAM_TITLE_ID}>
+          <Team {...team} titleId={TEAM_TITLE_ID} />
         </Section>
       ) : null}
 
+      {/* Las resenas y la tira de clientes como en la home: mismo bloque, mismos
+          marcadores hasta que lleguen las reales (Karen, 2026-12-07). */}
       {testimonials.testimonials.length > 0 ? (
-        <Section width="full" spacing="loose">
-          <Testimonials {...testimonials} />
+        <Section width="full" spacing="loose" spacingEnd="none" labelledBy={TESTIMONIALS_TITLE_ID}>
+          <TestimonialCards {...testimonials} titleId={TESTIMONIALS_TITLE_ID} highlightFamily="pink" />
         </Section>
       ) : null}
 
-      <Section width="strip" spacing="loose" labelledBy={FAQ_TITLE_ID}>
-        <Faq {...getFaq(tFaq)} titleId={FAQ_TITLE_ID} quietHeader />
+      <Section width="full" spacing="none">
+        <Marquee
+          kind="logos"
+          direction="left"
+          theme={{ light: "light", dark: "dark" }}
+          logoTone="color"
+          items={[...CLIENT_LOGOS]}
+        />
       </Section>
 
-      <Section width="strip" spacing="loose" theme={{ light: "dark", dark: "dark" }} labelledBy={CTA_TITLE_ID}>
-        <FinalCta {...getFinalCta(tCta, locale)} titleId={CTA_TITLE_ID} highlightFamily="pink" onSubmit={sendContact} />
+      {/* Con la cabecera entera, como en las paginas de servicio. La llamada final ya
+          no es un formulario: el "Hablemos" abre el panel de contacto, como en la home. */}
+      <Section width="measure" spacing="loose" labelledBy={FAQ_TITLE_ID}>
+        <Faq {...getFaq(tFaq)} titleId={FAQ_TITLE_ID} highlightFamily="lime" />
       </Section>
     </main>
   );

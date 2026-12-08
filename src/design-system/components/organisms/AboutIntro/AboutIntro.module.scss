@@ -1,62 +1,70 @@
 @use '../../../styles/carbon-config';
 
+@use '../../../styles/brand' as brand;
+@use '../../../styles/rule';
 @use '../../../styles/type' as brandtype;
 @use '@carbon/react/scss/breakpoint';
 @use '@carbon/react/scss/spacing';
 @use '@carbon/react/scss/theme';
 
+// El mismo lateral que los organismos de la home, y el aire de arriba para que el
+// titular respire bajo la cabecera fija: es la primera seccion de la pagina.
 .root {
-  // El mismo lateral que los organismos del resto de la pagina: el contenido de una
-  // tira a la siguiente arranca en la misma linea.
   padding-inline: spacing.$spacing-06;
+  padding-block-start: brand.$about-intro-top;
+}
+
+// La cabecera de Services en la home: chip, titular y entradilla apilados al centro.
+.header {
   display: flex;
   flex-direction: column;
-  gap: spacing.$spacing-07;
-  // El espacio de arriba deja respirar al titular bajo la cabecera fija.
-  padding-block: 15svh spacing.$spacing-12;
+  align-items: center;
+  gap: spacing.$spacing-05;
+  margin-block-end: spacing.$spacing-11;
+  text-align: center;
 }
 
 .title {
-  @include brandtype.style('title');
+  --pg-reveal-step: #{brand.$duration-quarter};
 
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  color: theme.$text-primary;
+  text-wrap: balance;
 }
 
-.subtitle {
-  color: theme.$text-secondary;
+.title h1 {
+  max-inline-size: 18ch;
 }
 
-// Cuatro columnas de las que solo se usan las dos primeras: el hueco de la derecha es
-// lo que hace que el texto no llegue al borde.
+.intro {
+  --pg-reveal-offset: calc(8 * #{brand.$stagger-slice});
+
+  text-wrap: balance;
+}
+
+.intro p {
+  max-inline-size: 48ch;
+}
+
+// Los cuatro parrafos en la reticula de la medida, cada uno bajo su filete, como el
+// texto al pie de las tarjetas de servicios.
 .columns {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: spacing.$spacing-05;
+  gap: spacing.$spacing-07 spacing.$spacing-05;
+
+  @include breakpoint.breakpoint-down('lg') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include breakpoint.breakpoint-down('md') {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .text {
   @include brandtype.style('body');
 
-  grid-column: span 1;
   margin: 0;
-  color: theme.$text-primary;
-
-  &:first-child {
-    grid-column: 1 / span 1;
-  }
-}
-
-@include breakpoint.breakpoint-down('lg') {
-  .columns {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@include breakpoint.breakpoint-down('md') {
-  .columns {
-    grid-template-columns: minmax(0, 1fr);
-  }
+  padding-block-start: spacing.$spacing-05;
+  color: theme.$text-secondary;
+  @include rule.dotted(block-start);
 }

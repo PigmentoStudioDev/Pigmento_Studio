@@ -288,6 +288,9 @@ $preloader-stack-size: clamp(4rem, 6.5vw, 18rem);
 /// Hueco entre palabras y pila cuando se apilan en columna: deja sitio a la pila desplegada.
 $preloader-stack-gap: 33svh;
 
+/// Aire sobre la apertura de Nosotros: el titular respira bajo la cabecera fija.
+$about-intro-top: 15svh;
+
 /// Alto de una foto en la tira del hero: un tercio de pantalla, pero acotado.
 ///
 /// En svh puro la tira no tenia techo ni suelo: 410px en un 1080, mas de 1200 en un
