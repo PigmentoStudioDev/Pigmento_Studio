@@ -22,7 +22,6 @@
   },
   "dependencies": {
     "@carbon/react": "^1.114.0",
-    "@gsap/react": "^2.1.2",
     "@payloadcms/db-sqlite": "3.88.0",
     "@payloadcms/next": "3.88.0",
     "@payloadcms/plugin-mcp": "3.88.0",
@@ -36,7 +35,6 @@
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "sharp": "^0.35.4",
-    "uisfx": "^0.4.0",
     "zod": "^3.25.76"
   },
   "devDependencies": {
