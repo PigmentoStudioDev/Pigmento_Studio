@@ -59,6 +59,32 @@ export interface ScrollRevealOptions {
 const LINE_CLASS = "pg-line";
 const WORD_CLASS = "pg-word";
 
+/**
+ * SplitText mide las lineas palabra a palabra y, al hacerlo, parte un `<mark>` de
+ * varias palabras en una marca por palabra: el resalte salia en placas sueltas con un
+ * hueco entre ellas. Dentro de una misma linea se vuelven a juntar; entre lineas la
+ * marca sigue partida, que es lo que pide `box-decoration-break: clone`.
+ */
+export function mergeSplitMarks(line: Element): void {
+  line.querySelectorAll("mark").forEach((mark) => {
+    let next = mark.nextSibling;
+    while (next) {
+      const after: ChildNode | null = next.nextSibling;
+      const isGap = next.nodeType === Node.TEXT_NODE && !next.textContent?.trim();
+      const isTwin = next instanceof HTMLElement && next.tagName === "MARK" && next.className === mark.className;
+      if (isGap && after instanceof HTMLElement && after.tagName === "MARK" && after.className === mark.className) {
+        mark.append(next);
+      } else if (isTwin) {
+        mark.append(...Array.from(next.childNodes));
+        next.remove();
+      } else {
+        break;
+      }
+      next = mark.nextSibling;
+    }
+  });
+}
+
 /** El estado, legible desde el CSS: `idle` esperando su turno, `revealed` dentro. */
 const STATE_ATTRIBUTE = "data-reveal";
 
@@ -240,6 +266,7 @@ export function useScrollReveal<T extends HTMLElement>({
                * aria, el texto se sigue leyendo de sus propios trozos.
                */
               aria: "none",
+              onSplit: (split) => split.lines.forEach(mergeSplitMarks),
             }),
           );
 

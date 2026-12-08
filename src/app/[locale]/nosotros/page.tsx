@@ -142,7 +142,7 @@ export default async function Nosotros({ params }: PageProps<"/[locale]/nosotros
       {/* Con la cabecera entera, como en las paginas de servicio. La llamada final ya
           no es un formulario: el "Hablemos" abre el panel de contacto, como en la home. */}
       <Section width="measure" spacing="loose" labelledBy={FAQ_TITLE_ID}>
-        <Faq {...getFaq(tFaq)} titleId={FAQ_TITLE_ID} highlightFamily="lime" />
+        <Faq {...getFaq(tFaq)} titleId={FAQ_TITLE_ID} quietHeader />
       </Section>
     </main>
   );

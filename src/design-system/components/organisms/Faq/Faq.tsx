@@ -2,7 +2,6 @@
 
 import type { CycledCandyFamily } from "../../../theme/candy";
 import { useCallback, useId, useRef, useState } from "react";
-import { Icon } from "../../atoms/Icon/Icon";
 import { Prose } from "../../atoms/Prose/Prose";
 import { ScrollReveal } from "../../layout/ScrollReveal/ScrollReveal";
 import { StripHeader } from "../../molecules/StripHeader/StripHeader";
@@ -166,10 +165,9 @@ export function Faq({
                   onClick={() => toggle(index)}
                   onKeyDown={(event) => handleKeyDown(event, index)}
                 >
+                  <span className={styles.index}>{String(index + 1).padStart(2, "0")}</span>
                   <span>{item.question}</span>
-                  <span className={styles.icon}>
-                    <Icon name="chevron" />
-                  </span>
+                  <span className={styles.plus} aria-hidden="true" />
                 </button>
               </h3>
 
