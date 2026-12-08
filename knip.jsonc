@@ -1,0 +1,20 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  // payload.config.ts lanza al cargarse sin las variables del ambiente: el plugin sigue activo (conserva sus
+  // exclusiones de migraciones y tipos generados) pero el archivo entra como entrada a mano
+  // (knip.dev/reference/known-issues, "Exceptions from config files").
+  "payload": { "config": [] },
+  "entry": [
+    "src/payload.config.ts!",
+    "src/migrations/index.ts!",
+    "scripts/**/*.{mjs,ts}"
+  ],
+  // El alcance se acota aqui y no con `ignore`, que solo oculta resultados (knip.dev/guides/configuring-project-files).
+  "project": [
+    "src/**/*.{ts,tsx}!",
+    "scripts/**/*.{mjs,ts}",
+    "!src/payload-types.ts"
+  ],
+  // Solo se consume desde Sass (@use '@carbon/react/scss/...'); knip no lee .scss.
+  "ignoreDependencies": ["@carbon/react"]
+}
