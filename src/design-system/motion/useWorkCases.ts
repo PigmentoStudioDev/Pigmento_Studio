@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { MOTION_BREAKPOINTS, REDUCED_MOTION } from "./breakpoints";
+import { MOTION_BREAKPOINTS, REDUCED_MOTION, TOUCH } from "./breakpoints";
 import { loadMotion, whenIdle, type MatchMedia } from "./gsap";
 import { BRAND_EASE, EASE_LINEAR, REVEAL_EASE, duration } from "./tokens";
 
@@ -65,8 +65,8 @@ export function useWorkCases<T extends HTMLElement>({ columnLead = true }: WorkC
         mm = gsap.matchMedia();
         const cards = gsap.utils.toArray<HTMLElement>(SELECTOR.card, root);
 
-        mm.add({ ...MOTION_BREAKPOINTS, isReduced: REDUCED_MOTION }, (context) => {
-          const { isReduced, isMobileLandscape } = context.conditions ?? {};
+        mm.add({ ...MOTION_BREAKPOINTS, isReduced: REDUCED_MOTION, isTouch: TOUCH }, (context) => {
+          const { isReduced, isMobileLandscape, isTouch } = context.conditions ?? {};
           if (isReduced) return;
 
           cards.forEach((card) => {
@@ -100,6 +100,9 @@ export function useWorkCases<T extends HTMLElement>({ columnLead = true }: WorkC
                 { clipPath: "inset(0% 0% 0% 0%)", duration: duration("double"), ease: BRAND_EASE },
               )
               .fromTo(image, { scale: ENTRY_SCALE }, { scale: 1, duration: duration("onehalf", 2), ease: REVEAL_EASE }, "<");
+
+            // La entrada se queda; la deriva y el adelanto van con scrub (breakpoints.ts, TOUCH).
+            if (isTouch) return;
 
             gsap.fromTo(
               drift,

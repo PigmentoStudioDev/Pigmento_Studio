@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { MOTION_BREAKPOINTS, REDUCED_MOTION } from "./breakpoints";
+import { MOTION_BREAKPOINTS, REDUCED_MOTION, TOUCH } from "./breakpoints";
 import { loadMotion, type MatchMedia } from "./gsap";
 import { EASE_LINEAR } from "./tokens";
 
@@ -94,15 +94,15 @@ export function useParallax<T extends HTMLElement, U extends HTMLElement>({
       mm.add(
         // El juego ENTERO, incluido isDesktop: sin una condicion abierta por arriba
         // gsap no llama al callback en escritorio. Ver breakpoints.ts.
-        { ...MOTION_BREAKPOINTS, isReduced: REDUCED_MOTION },
+        { ...MOTION_BREAKPOINTS, isReduced: REDUCED_MOTION, isTouch: TOUCH },
         (context) => {
-          const { isMobile, isMobileLandscape, isTablet, isReduced } = context.conditions ?? {};
+          const { isMobile, isMobileLandscape, isTablet, isReduced, isTouch } = context.conditions ?? {};
 
           // Decorativo puro: mover el fondo al ritmo del scroll es exactamente lo
           // que esta preferencia pide evitar. Entra como una condicion mas del
           // matchMedia en vez de como una rama aparte, asi que si alguien la
           // cambia en pleno uso el tween se revierte solo.
-          if (isReduced) return;
+          if (isReduced || isTouch) return;
 
           if (
             (disable === "mobile" && isMobile) ||
