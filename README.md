@@ -89,6 +89,17 @@ git config core.hooksPath .githooks
 - `commit-msg` — Conventional Commits, subject of 72 characters at most, no AI
   attribution.
 
+Local hooks catch what CI would only see once it is in the remote history. Enable them
+once per clone (needs `gitleaks`):
+
+```bash
+git config core.hooksPath .githooks
+```
+
+- `pre-commit` — `gitleaks` over the staged diff.
+- `commit-msg` — Conventional Commits, subject of 72 characters at most, no AI
+  attribution.
+
 Before touching Sass or the theme, read the hard rules in [`CLAUDE.md`](./CLAUDE.md).
 Each one exists because its failure already happened, and none of them produced a
 build error.
