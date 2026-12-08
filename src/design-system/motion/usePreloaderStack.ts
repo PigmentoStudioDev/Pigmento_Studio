@@ -15,7 +15,7 @@ import { BRAND_EASE, REVEAL_EASE, duration, stagger } from "./tokens";
  * - Espera: la linea de tiempo se para ahi hasta que las fotos estan decodificadas, las
  *   fuentes listas y el documento cargado. El contador enseña ese progreso.
  * - Salida: la pila se despliega en columna, las palabras se van, las fotos se apagan
- *   desde la ultima y el panel se funde. La pagina arranca en cuanto se apagan.
+ *   desde la ultima y el panel se funde. La pagina arranca con ese fundido.
  */
 const ENTRY_RISE = 500;
 const STACK_GROWTH = 0.15;
@@ -189,9 +189,11 @@ export function usePreloaderStack<T extends HTMLElement>(
               duration: duration("base"),
               ease: REVEAL_EASE,
             })
-            .call(() => callbacks.current.onReveal())
             .to(frames, { opacity: 0, duration: duration("base"), stagger: { each: stagger("slice"), from: "end" }, ease: REVEAL_EASE }, "<")
-            .to(root, { opacity: 0, duration: duration("base"), ease: REVEAL_EASE, onComplete: () => callbacks.current.onDone() }, "<50%");
+            // La pagina arranca con el fundido del panel y no antes: con el panel aun
+            // opaco, la cabecera y el titular hacian su entrada sin que nadie la viera.
+            .call(() => callbacks.current.onReveal(), [], "<50%")
+            .to(root, { opacity: 0, duration: duration("base"), ease: REVEAL_EASE, onComplete: () => callbacks.current.onDone() }, "<");
 
           return () => clearTimeout(safety);
         }, root);
