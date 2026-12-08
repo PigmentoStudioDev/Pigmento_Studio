@@ -1,5 +1,6 @@
 import config from '@payload-config';
 import { getPayload } from 'payload';
+import { cache } from 'react';
 import type { Legal } from '@/payload-types';
 import type { Locale } from '@/i18n/routing';
 import { lines, paragraphs } from './text';
@@ -77,25 +78,25 @@ export function toLegalView(doc: Legal): LegalDocumentView {
  * borradores activados, asi que aqui eso significa publicar un texto legal que
  * nadie aprobo todavia.
  */
-export async function getLegalBySlug(
-  slug: string,
-  locale: Locale,
-): Promise<LegalDocumentView | null> {
-  const payload = await getPayload({ config });
+// cache(): generateMetadata y la pagina piden el mismo documento en el mismo render.
+export const getLegalBySlug = cache(
+  async (slug: string, locale: Locale): Promise<LegalDocumentView | null> => {
+    const payload = await getPayload({ config });
 
-  const { docs } = await payload.find({
-    collection: 'legal',
-    locale,
-    overrideAccess: false,
-    where: { slug: { equals: slug } },
-    // 0: este documento no referencia a ningun otro, asi que poblar no traeria nada.
-    depth: 0,
-    limit: 1,
-  });
+    const { docs } = await payload.find({
+      collection: 'legal',
+      locale,
+      overrideAccess: false,
+      where: { slug: { equals: slug } },
+      // 0: este documento no referencia a ningun otro, asi que poblar no traeria nada.
+      depth: 0,
+      limit: 1,
+    });
 
-  const doc = docs[0];
-  return doc ? toLegalView(doc) : null;
-}
+    const doc = docs[0];
+    return doc ? toLegalView(doc) : null;
+  },
+);
 
 /**
  * Las direcciones de todos los legales publicados, para prerenderizar la ruta.
@@ -132,7 +133,7 @@ export interface LegalLink {
  * coleccion esta vacia llega `[]` y el pie no pinta la fila: no hay enlace roto
  * posible.
  */
-export async function getLegalLinks(locale: Locale): Promise<LegalLink[]> {
+export const getLegalLinks = cache(async (locale: Locale): Promise<LegalLink[]> => {
   const payload = await getPayload({ config });
 
   const { docs } = await payload.find({
@@ -146,7 +147,7 @@ export async function getLegalLinks(locale: Locale): Promise<LegalLink[]> {
   });
 
   return docs.map((doc) => ({ slug: doc.slug, title: doc.title }));
-}
+});
 
 /** Un legal para el sitemap: su direccion y cuando cambio, que es lo que `lastModified` pide. */
 export interface LegalSitemapEntry {
