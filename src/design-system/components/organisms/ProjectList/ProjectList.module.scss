@@ -1,4 +1,5 @@
 @use '../../../styles/carbon-config';
+@use '../../../styles/hover';
 
 @use '../../../styles/brand' as brand;
 @use '../../../styles/type' as brandtype;
@@ -55,10 +56,16 @@ $row-width: 70rem;
     translate brand.$duration-base brand.$ease-default;
 }
 
-.link:hover .line,
 .link:focus-visible .line {
   scale: 1 1;
   translate: 0 0;
+}
+
+@include hover.when {
+  .link:hover .line {
+    scale: 1 1;
+    translate: 0 0;
+  }
 }
 
 .content {

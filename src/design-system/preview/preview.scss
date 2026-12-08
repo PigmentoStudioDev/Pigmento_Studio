@@ -11,6 +11,7 @@
 // 'IBM Plex Sans' en vez de las variables de next/font. Bug real, encontrado en
 // auditoria: los 4 estilos serif y los 2 de code caian al fallback del sistema.
 @use '../styles/carbon-config';
+@use '../styles/hover';
 
 @use 'sass:map';
 @use '@carbon/react/scss/type';
@@ -198,8 +199,10 @@ $durations: (
   padding: spacing.$spacing-05;
   background: theme.$layer-01;
 
-  &:hover .pg-motion__dot {
-    transform: translateX(calc(100% * 6));
+  @include hover.when {
+    &:hover .pg-motion__dot {
+      transform: translateX(calc(100% * 6));
+    }
   }
 }
 

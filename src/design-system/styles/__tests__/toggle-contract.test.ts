@@ -17,13 +17,20 @@ const SASS: Options<'sync'> = { loadPaths: ['node_modules'], quietDeps: true };
 
 const TOGGLES = ['ThemeToggle', 'LanguageToggle'] as const;
 
-/** Las declaraciones de un selector de primer nivel, sin las de dentro de @media. */
+/**
+ * Las declaraciones de un selector de primer nivel, sin las de dentro de @media salvo la
+ * guarda de hover (hover-contract): el hover solo existe ahi.
+ */
 function declarations(name: string, selector: string, props: readonly string[]): Record<string, string> {
   const css = compile(join(MOLECULES, name, `${name}.module.scss`), SASS).css;
   const found: Record<string, string> = {};
 
   postcss.parse(css).walkRules((rule) => {
-    if (rule.parent?.type !== 'root' || rule.selector !== selector) return;
+    const parent = rule.parent;
+    const top =
+      parent?.type === 'root' ||
+      (parent?.type === 'atrule' && /hover:\s*hover/.test((parent as { params?: string }).params ?? ''));
+    if (!top || rule.selector !== selector) return;
     rule.walkDecls((decl) => {
       if (props.includes(decl.prop)) found[decl.prop] = decl.value;
     });

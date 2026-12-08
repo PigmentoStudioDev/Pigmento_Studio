@@ -1,6 +1,7 @@
 @use '../../../styles/carbon-config';
 
 @use '../../../styles/brand' as brand;
+@use '../../../styles/hover';
 @use '../../../styles/type' as brandtype;
 @use '@carbon/react/scss/breakpoint';
 @use '@carbon/react/scss/spacing';
@@ -154,10 +155,12 @@ $portrait: '(max-aspect-ratio: 5/4)';
   transition: transform brand.$duration-quarter brand.$ease-exit;
 }
 
-.row:hover::after {
-  transform: scale3d(1, 1, 1);
-  transform-origin: top left;
-  transition: transform brand.$duration-quarter brand.$ease-default;
+@include hover.when {
+  .row:hover::after {
+    transform: scale3d(1, 1, 1);
+    transform-origin: top left;
+    transition: transform brand.$duration-quarter brand.$ease-default;
+  }
 }
 
 .discipline {
@@ -214,12 +217,17 @@ $portrait: '(max-aspect-ratio: 5/4)';
 
 @media (prefers-reduced-motion: reduce) {
   .row::after,
-  .row:hover::after,
   .list[data-armed]::before,
   .list[data-armed] .row::before,
   .list[data-armed] .name,
   .list[data-armed] .discipline,
   .list[data-armed] .anchor {
     transition: none;
+  }
+
+  @include hover.when {
+    .row:hover::after {
+      transition: none;
+    }
   }
 }

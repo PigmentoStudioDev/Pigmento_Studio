@@ -4,6 +4,7 @@
 @use '../../../styles/carbon-config';
 
 @use '../../../styles/brand' as brand;
+@use '../../../styles/hover';
 @use '../../../styles/rule';
 @use '../../../styles/type' as brandtype;
 @use '@carbon/react/scss/breakpoint';
@@ -85,8 +86,10 @@ $column-min-inline-size: 10rem;
   transition: color brand.$duration-tint brand.$ease-tint;
 }
 
-.home:hover {
-  color: theme.$text-secondary;
+.home {
+  @include hover.on {
+    color: theme.$text-secondary;
+  }
 }
 
 .home:focus-visible {

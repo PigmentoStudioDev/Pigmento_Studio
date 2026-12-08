@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { REDUCED_MOTION } from "./breakpoints";
+import { FINE_POINTER } from "./useCustomCursor";
 import { loadMotion, type MatchMedia } from "./gsap";
 import { duration, EASE_LINEAR } from "./tokens";
 
@@ -105,7 +106,9 @@ export function useShowcase<T extends HTMLElement>() {
       pending.push(window.setTimeout(() => restore(row), step * SHUFFLES));
       timers.set(row, pending);
     };
-    const listeners = rows.map((row) => {
+    // En tactil un toque dispara mouseenter y el barajado se quedaria a medias bajo el dedo.
+    const hoverable = window.matchMedia(FINE_POINTER).matches ? rows : [];
+    const listeners = hoverable.map((row) => {
       const enter = () => shuffle(row);
       const leave = () => restore(row);
       row.addEventListener("mouseenter", enter);

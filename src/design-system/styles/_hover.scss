@@ -1,0 +1,35 @@
+// Hover solo con raton. En tactil :hover se queda pegado tras el toque y deja la UI en un
+// estado que nadie pidio, asi que ningun :hover del proyecto va fuera de estos mixins o de
+// la media query escrita a mano (__tests__/hover-contract.test.ts).
+$hover-query: '(hover: hover) and (pointer: fine)';
+
+// &:hover { ... } pasa a @include hover.on { ... }
+@mixin on {
+  @media #{$hover-query} {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+// El foco de teclado queda siempre, el hover solo con raton.
+// &:is(:hover, :focus-visible) pasa a @include hover.or-focus { ... }
+@mixin or-focus {
+  &:focus-visible {
+    @content;
+  }
+
+  @media #{$hover-query} {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+// Para reglas que dependen del hover de un ancestro (.photo:hover .image): envuelve el
+// bloque entero. @include hover.when { .photo:hover .image { ... } }
+@mixin when {
+  @media #{$hover-query} {
+    @content;
+  }
+}

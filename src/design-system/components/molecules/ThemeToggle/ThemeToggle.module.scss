@@ -1,6 +1,7 @@
 @use '../../../styles/carbon-config';
 
 @use '../../../styles/brand' as brand;
+@use '../../../styles/hover';
 @use '@carbon/react/scss/theme';
 
 // Mide como los botones de icono de su fila: misma caja y mismo radio. Es el cuarto
@@ -23,9 +24,11 @@
     color brand.$duration-tint brand.$ease-tint;
 }
 
-.root:hover {
-  background-color: theme.$interactive;
-  color: theme.$text-inverse;
+.root {
+  @include hover.on {
+    background-color: theme.$interactive;
+    color: theme.$text-inverse;
+  }
 }
 
 .root:focus-visible {
