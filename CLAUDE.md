@@ -570,7 +570,7 @@ propio barrel — una molecula que solo compone Carbon se queda server component
 
 El CMS se puede poblar desde Claude Code o cualquier cliente MCP: `POST /api/mcp`, sobre
 el plugin oficial `@payloadcms/plugin-mcp` (misma version pinneada que Payload). Que
-expone y con que reglas vive en `src/mcp/`; el programa entero en `specs/mcp/`.
+expone y con que reglas vive en `src/mcp/`; el programa entero en la rama `context` (`.context/specs/mcp/`).
 
 - **Superficie**: `find/create/update/delete` de `media`, `projects`, `proposals` y
   `team-members`, y
