@@ -1,7 +1,10 @@
 import { render, screen } from "@testing-library/react";
 import { axe } from "jest-axe";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { Services, type ServicesProps } from "./Services";
+
+// gsap no se carga en el test: un import que acaba despues del entorno lo tumba en CI.
+vi.mock("../../../motion/gsap", () => ({ loadMotion: () => new Promise(() => undefined), whenIdle: () => new Promise(() => undefined) }));
 
 const PROPS: ServicesProps = {
   title: "Cuatro disciplinas que trabajan juntas.",

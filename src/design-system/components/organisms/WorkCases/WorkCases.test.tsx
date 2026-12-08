@@ -1,6 +1,9 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { WorkCases, type WorkCasesProps } from "./WorkCases";
+
+// gsap no se carga en el test: un import que acaba despues del entorno lo tumba en CI.
+vi.mock("../../../motion/gsap", () => ({ loadMotion: () => new Promise(() => undefined), whenIdle: () => new Promise(() => undefined) }));
 
 const IMAGE = { src: "/portfolio/01.png", width: 500, height: 500 };
 
