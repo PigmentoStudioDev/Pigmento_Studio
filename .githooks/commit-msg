@@ -1,0 +1,24 @@
+#!/bin/sh
+# Conventional Commits con asunto de 72 como maximo, y sin atribucion a IA (decision
+# de Karen, 2026-12-08): el autor del commit es quien lo firma.
+file="$1"
+subject=$(grep -v '^#' "$file" | head -n 1)
+
+case "$subject" in
+  Merge\ *|Revert\ *|fixup!\ *|squash!\ *) exit 0 ;;
+esac
+
+if ! printf '%s' "$subject" | grep -Eq '^(feat|fix|refactor|docs|test|chore|perf|ci|style|build|revert)(\([a-z0-9._/-]+\))?!?: .+'; then
+  echo "commit-msg: el asunto no es Conventional Commits: tipo(scope): descripcion" >&2
+  exit 1
+fi
+
+if [ "${#subject}" -gt 72 ]; then
+  echo "commit-msg: el asunto mide ${#subject}, el maximo es 72." >&2
+  exit 1
+fi
+
+if grep -v '^#' "$file" | grep -Eiq 'co-authored-by:.*(claude|anthropic|openai|copilot|cursor)|generated with \[?claude'; then
+  echo "commit-msg: sin atribucion a IA en el mensaje." >&2
+  exit 1
+fi
